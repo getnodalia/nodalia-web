@@ -312,3 +312,18 @@ console.log('✓ Portal y veinticinco productos en getnodalia.com/<app>/, redire
   for (const rule of ['.lightbox::backdrop', '.lightbox-close', '.lightbox-previous', '.lightbox-next', '.lightbox-button:focus-visible']) assert.ok(css.includes(rule), `Falta el estilo ${rule}`);
   console.log('✓ Visor de capturas: navegación circular, clics modificados, páginas con y sin capturas, textos traducidos.');
 }
+
+{
+  // A script that imports a sibling the build does not publish breaks in the browser, not here.
+  const { readdir } = await import('node:fs/promises');
+  const site = path.join(root, 'dist', 'portal');
+  const stamped = await readFile(path.join(site, 'index.html'), 'utf8');
+  assert.match(stamped, /<meta name="nodalia-built-at" content="\d{4}-\d{2}-\d{2}T[\d:.]+Z"\/>/, 'las páginas llevan la hora de generación');
+  for (const file of (await readdir(site)).filter((name) => name.endsWith('.js'))) {
+    const source = await readFile(path.join(site, file), 'utf8');
+    for (const [, target] of source.matchAll(/from\s+'\.\/([\w.-]+\.js)'/g)) {
+      await stat(path.join(site, target)).catch(() => assert.fail(`${file} importa ${target}, que la build no publica`));
+    }
+  }
+  console.log('✓ Los módulos de las páginas solo importan archivos publicados, y las páginas llevan su hora de generación.');
+}

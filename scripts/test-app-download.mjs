@@ -120,6 +120,28 @@ const v21 = { ...v2, tag_name: 'v2.1.0', html_url: 'https://github.com/getnodali
   assert.match(q.els['app-primary-download'].href, /v0\.1\.2\/Vinilo-0\.1\.2-native-macos-arm64\.dmg$/);
   assert.match(q.els['app-card-linux'].href, /v0\.1\.1\/Vinilo-0\.1\.1-x86_64\.AppImage$/);
 }
+// A page built within the last hours already carries the latest release: GitHub's API is not asked,
+// so the visitor's 60 requests an hour are left alone. An older page asks as before.
+{
+  const { builtRecently, FRESH_FOR } = await import('../assets/built.js');
+  const stamped = (builtAt) => ({ querySelector: (sel) => (sel === 'meta[name="nodalia-built-at"]' && builtAt ? { content: builtAt } : null) });
+  const now = Date.parse('2026-12-03T12:00:00Z');
+  assert.equal(builtRecently(stamped('2026-12-03T11:30:00Z'), now), true);
+  assert.equal(builtRecently(stamped(new Date(now - FRESH_FOR - 1000).toISOString()), now), false);
+  assert.equal(builtRecently(stamped('mañana'), now), false);
+  assert.equal(builtRecently(stamped('2026-12-03T13:00:00Z'), now), false);
+  assert.equal(builtRecently({}, now), false);
+  let asked = 0;
+  const spy = async () => { asked += 1; return { ok: false }; };
+  const fresh = page({ ...vinilo, release: v2 }, linux);
+  fresh.doc.querySelector = stamped(new Date().toISOString()).querySelector;
+  assert.equal(await bootAppDownload({ document: fresh.doc, navigator: fresh.nav, fetch: spy }), true);
+  assert.equal(asked, 0, 'a freshly built page does not ask the API');
+  const old = page({ ...vinilo, release: v2 }, linux);
+  old.doc.querySelector = stamped('2020-01-01T00:00:00Z').querySelector;
+  await bootAppDownload({ document: old.doc, navigator: old.nav, fetch: spy });
+  assert.equal(asked, 1, 'a stale page still asks');
+}
 let p = page({ ...vinilo, release: v2 }, mac);
 assert.equal(await bootAppDownload({ document: p.doc, navigator: p.nav, fetch: async () => ({ ok: true, json: async () => v21 }) }), true);
 assert.match(p.els['app-primary-download'].href, /v2\.1\.0\/Vinilo-2\.1\.0-macos-arm64\.dmg$/);
