@@ -1,5 +1,6 @@
 import { t, lang } from './i18n.js';
 import { detectPlatform, detectArchitecture } from './platform.js';
+import { builtRecently } from './built.js';
 
 /* The main download button of an app page: it offers the installer for the visitor's system,
    with the corresponding platform icon, from the latest GitHub release that carries it.
@@ -194,7 +195,8 @@ async function bootSlot({ document: doc, fetch: fetchImpl }, slot, os, architect
   const get = (id) => doc.getElementById(id);
   // Keep the primary button safe while architecture detection is still pending.
   if (config.release) render(get, config.release, config, os, 'pending', slot.prefix);
-  const latestPromise = Promise.resolve().then(() => fetchImpl(
+  // A page built within the last hours already carries the latest release: no API request needed.
+  const latestPromise = builtRecently(doc) ? Promise.resolve(null) : Promise.resolve().then(() => fetchImpl(
     `https://api.github.com/repos/${OWNER}/${encodeURIComponent(config.repo)}/releases?per_page=10`,
     { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-store' },
   )).catch(() => null);

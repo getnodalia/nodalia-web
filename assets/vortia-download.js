@@ -1,5 +1,6 @@
 import { t, formatNumber } from './i18n.js';
 import { detectPlatform, detectArchitecture } from './platform.js';
+import { builtRecently } from './built.js';
 
 export { detectPlatform, detectArchitecture };
 /* Vortia downloads: official GitHub Releases, platform-aware with safe fallback. */
@@ -199,7 +200,7 @@ export async function bootVortiaDownloads({
   renderRelease(get, built, os, 'pending', true);
 
   const architecturePromise = detectArchitecture(nav);
-  const latestPromise = fetchLatestRelease(fetchImpl).catch(() => null);
+  const latestPromise = builtRecently(doc) ? Promise.resolve(null) : fetchLatestRelease(fetchImpl).catch(() => null);
   const arch = await architecturePromise;
   renderRelease(get, built, os, arch, true);
   const latest = await latestPromise;

@@ -5,6 +5,7 @@
  * El JSON NO crea enlaces ficticios; solo debe incluir objetos ya subidos y verificados.
  */
 import { t, lang } from './i18n.js';
+import { builtRecently } from './built.js';
 
 export const REPO_URL = 'https://github.com/getnodalia/nodalix-os';
 export const RELEASES_API =
@@ -244,7 +245,7 @@ export async function bootNodalixReleases({
   try {
     const [manifestResult, githubResult] = await Promise.allSettled([
       fetchJson('/nodalix/releases.json', fetchImpl),
-      fetchJson(RELEASES_API, fetchImpl),
+      builtRecently(doc) ? Promise.reject(new Error('page built recently')) : fetchJson(RELEASES_API, fetchImpl),
     ]);
     const manifest = manifestResult.status === 'fulfilled' ? manifestResult.value : null;
     const releases = githubResult.status === 'fulfilled' ? githubResult.value : null;

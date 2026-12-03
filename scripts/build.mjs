@@ -43,6 +43,7 @@ const releaseRepos = [...new Set([...site.releases.map(([, repo]) => repo), ...a
 const { releases, live } = await loadReleases(releaseRepos);
 console.log(`· versiones: ${releaseRepos.map((repo) => `${repo} ${releases[repo]?.tag_name || '—'}${live.includes(repo) ? '' : ' (guardada)'}`).join(', ')}`);
 
+const builtAt = new Date().toISOString();
 const e = (s) => String(s ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
 const safeUrl = (s) => {
   const u = new URL(s);
@@ -237,7 +238,7 @@ const footer = () => `<footer class="footer"><div class="container">
 </div></footer>`;
 const shell = ({title, description, canonical, content, accent = '', preview = '', previewAlt = '', active = '', schema = null, scripts = '', identity = false}) => `<!doctype html>
 <html lang="${locale}"><head>
-<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="nodalia-built-at" content="${builtAt}"/>
 <meta name="theme-color" content="#E4E6EB" media="(prefers-color-scheme: light)"/><meta name="theme-color" content="#0B0C10" media="(prefers-color-scheme: dark)"/><meta name="color-scheme" content="light dark"/>
 <title>${e(title)}</title><meta name="description" content="${e(description)}"/>
 <link rel="canonical" href="${safeUrl(canonical + localePath(locale).slice(1))}"/>
@@ -718,7 +719,7 @@ async function build(site) {
 // Files every page shares, served once from the root of the site.
 async function shared() {
   await Promise.all(['fonts', 'app-icons', 'tutoriales'].map((name) => mkdir(path.join(out, name), { recursive: true })));
-  const scripts = ['i18n.js', 'theme.js', 'motion.js', 'scroll-story.js', 'identity.js', 'gallery.js', 'releases.js', 'vortia-download.js', 'app-download.js', 'nodalix-releases.js', 'platform.js', 'tutorial.js'];
+  const scripts = ['i18n.js', 'theme.js', 'motion.js', 'scroll-story.js', 'identity.js', 'gallery.js', 'releases.js', 'vortia-download.js', 'app-download.js', 'nodalix-releases.js', 'platform.js', 'built.js', 'tutorial.js'];
   const images = ['logo.svg', 'nodalia-wordmark.svg', 'nodalia-wordmark-black.svg', 'nodalia-mark.svg', 'favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'platform-apple.svg', 'platform-linux.svg', 'platform-windows.svg'];
   await Promise.all([
     ...[...scripts, ...images, 'styles.css', '_headers'].map((name) => copyAsset(name)),

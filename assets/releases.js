@@ -1,4 +1,5 @@
 import { lang } from './i18n.js';
+import { builtRecently } from './built.js';
 // Muestra la última versión publicada de cada proyecto. Si GitHub no responde se conserva el valor incluido en la página.
 const API = 'https://api.github.com/repos/';
 const PERSONAL_REPOS = new Set(['nodalia-cards', 'nodalia-cards-engine', 'apps-nodalia', 'nodalia-roborock-custom-map', 'studium']);
@@ -46,7 +47,7 @@ export async function latest(repo, { fetchImpl = globalThis.fetch, store = stora
   return release;
 }
 
-if (typeof document !== 'undefined') {
+if (typeof document !== 'undefined' && !builtRecently(document)) {
   for (const element of document.querySelectorAll('[data-release]')) {
     latest(element.dataset.release).then((release) => {
       if (!isTag(release.tag)) return;
