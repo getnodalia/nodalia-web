@@ -131,7 +131,7 @@ const offline = await simulate({
   userAgent: 'Mozilla/5.0 (X11; Linux x86_64)',
   fail: true,
 });
-assert.match(offline['vortia-primary-download'].href, /v0\.11\.0\/Vortia-0\.11\.0-linux-x86_64\.AppImage$/);
+assert.match(offline['vortia-primary-download'].href, /v0\.20\.1\/Vortia-0\.20\.1-linux-x86_64\.AppImage$/);
 assert.match(offline['vortia-release-source'].textContent, /Referencia local/);
 
 const universalRelease = {

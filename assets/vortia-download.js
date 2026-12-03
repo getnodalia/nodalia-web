@@ -13,28 +13,28 @@ export const ASSET_PREFIX = `https://github.com/${OWNER}/${REPO}/releases/downlo
 
 /** Last verified stable assets, used only when the public GitHub API is unavailable. */
 export const FALLBACK = {
-  tag_name: 'v0.11.0',
-  html_url: `${RELEASES}/tag/v0.11.0`,
+  tag_name: 'v0.20.1',
+  html_url: `${RELEASES}/tag/v0.20.1`,
   assets: [
     {
-      name: 'Vortia-0.11.0-linux-x86_64.AppImage',
-      size: 9837048,
-      browser_download_url: `${ASSET_PREFIX}v0.11.0/Vortia-0.11.0-linux-x86_64.AppImage`,
+      name: 'Vortia-0.20.1-linux-x86_64.AppImage',
+      size: 27711992,
+      browser_download_url: `${ASSET_PREFIX}v0.20.1/Vortia-0.20.1-linux-x86_64.AppImage`,
     },
     {
-      name: 'Vortia-0.11.0-linux-x86_64.AppImage.sha256',
+      name: 'Vortia-0.20.1-linux-x86_64.AppImage.sha256',
       size: 102,
-      browser_download_url: `${ASSET_PREFIX}v0.11.0/Vortia-0.11.0-linux-x86_64.AppImage.sha256`,
+      browser_download_url: `${ASSET_PREFIX}v0.20.1/Vortia-0.20.1-linux-x86_64.AppImage.sha256`,
     },
     {
-      name: 'Vortia-0.11.0-macos-arm64.dmg',
-      size: 8696575,
-      browser_download_url: `${ASSET_PREFIX}v0.11.0/Vortia-0.11.0-macos-arm64.dmg`,
+      name: 'Vortia-0.20.1-macos-arm64.dmg',
+      size: 26146000,
+      browser_download_url: `${ASSET_PREFIX}v0.20.1/Vortia-0.20.1-macos-arm64.dmg`,
     },
     {
-      name: 'Vortia-0.11.0-macos-arm64.dmg.sha256',
+      name: 'Vortia-0.20.1-macos-arm64.dmg.sha256',
       size: 96,
-      browser_download_url: `${ASSET_PREFIX}v0.11.0/Vortia-0.11.0-macos-arm64.dmg.sha256`,
+      browser_download_url: `${ASSET_PREFIX}v0.20.1/Vortia-0.20.1-macos-arm64.dmg.sha256`,
     },
   ],
 };
