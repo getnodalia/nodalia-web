@@ -1939,11 +1939,12 @@ h1,h2,h3{letter-spacing:-.03em}
 
 /* A family's page. */
 .suite-hero{padding:72px 0 28px}
-.suite-hero-inner{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:center;gap:48px}
+.suite-hero-inner{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:center;gap:28px 48px}
+.suite-hero-head{grid-column:1 / -1;min-width:0}
 .suite-hero .kicker{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:20px}
 .suite-hero .kicker .crumb{color:var(--soft)}
 .suite-hero .kicker .crumb:hover{color:var(--ink)}
-.suite-title{font-size:clamp(54px,9vw,132px);line-height:.95;letter-spacing:-.045em;font-weight:680;overflow-wrap:anywhere}
+.suite-title{font-size:clamp(34px,10.5vw,128px);line-height:.98;letter-spacing:-.045em;font-weight:680;overflow-wrap:break-word;hyphens:auto}
 .suite-hero .hero-lead{max-width:560px}
 .suite-hero-icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:14px;padding:24px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);
   box-shadow:0 1px 2px rgb(var(--shade) / calc(.06 * var(--sh))),0 14px 32px -22px rgb(var(--shade) / calc(.35 * var(--sh)))}
@@ -1994,5 +1995,7 @@ h1,h2,h3{letter-spacing:-.03em}
 }
 @media (max-width:600px){
   .suite-hero{padding-top:40px}
-  .suite-title{font-size:clamp(46px,16vw,72px)}
 }
+
+/* A heading never overflows its column: long words hyphenate (the page language is set), and as a last resort wrap. */
+h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
