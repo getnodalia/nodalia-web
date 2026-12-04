@@ -447,9 +447,11 @@ async function suitePage(suite) {
     scripts: `<script type="module" src="/releases.js?v=${await assetVersion('releases.js')}"></script>`,
     schema: [{'@type':'CollectionPage',name:`${suite.label} — Nodalia`,url:suiteUrl(suite),isPartOf:{'@type':'WebSite',name:brand.name,url:brand.portal},mainEntity:{'@type':'ItemList',itemListElement:apps_.map((app, i) => ({'@type':'ListItem',position:i + 1,url:app.url,name:app.name}))}}],
     content: `<section class="suite-hero"><div class="container suite-hero-inner">
-      <div class="suite-hero-copy">
+      <div class="suite-hero-head">
         <p class="kicker" data-reveal>${A(`${brand.portal}/#aplicaciones`, 'Productos', 'crumb')} <span aria-hidden="true">/</span> ${e(suite.label)}</p>
         <h1 class="suite-title" data-reveal>${e(suite.label)}</h1>
+      </div>
+      <div class="suite-hero-copy">
         <p class="hero-lead" data-reveal>${e(suite.blurb)}</p>
         <div class="actions" data-reveal>${A(`${suiteUrl(suite)}#aplicaciones`, 'Ver las aplicaciones', 'btn btn-primary')}${A(`${suiteUrl(suite)}#instalar-con-launcher`, 'Instalar con Nodalia Launcher', 'btn btn-secondary')}</div>
       </div>
