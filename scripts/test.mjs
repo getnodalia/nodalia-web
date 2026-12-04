@@ -198,7 +198,7 @@ for (const id of ['vinilo', 'lienzo', 'forja', 'pluma', 'luz', 'toma', 'anima', 
   assert.match(html, /id="app-primary-download" class="btn btn-primary" href="https:\/\/github\.com\/getnodalia\//, `${id}: botón de descarga`);
   assert.match(html, /id="app-primary-icon"/);
   const downloadCards = html.match(/<article class="vortia-package"[^>]*>[\s\S]*?<\/article>/g) ?? [];
-  assert.equal(downloadCards.length, id === 'buzon' ? 1 : 3, `${id}: tarjetas de descarga`); // Buzón is Linux only.
+  assert.equal(downloadCards.length, id === 'buzon' ? 1 : id === 'vinilo' ? 2 : 3, `${id}: tarjetas de descarga`); // Buzón is Linux only; Vinilo has no Windows build.
   for (const card of downloadCards) assert.match(card, /<p class="vortia-package-desc">[^<]+<\/p>/);
   assert.match(html, /<script type="application\/json" id="app-download-config">\{"repo":/);
   assert.match(html, /src="\/app-download\.js\?v=[0-9a-f]{10}"/);
