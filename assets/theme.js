@@ -11,3 +11,13 @@ for (const button of document.querySelectorAll('[data-theme-toggle]')) {
     sync(button);
   });
 }
+
+// Menus (language, navigation) close with Escape, on a click outside, and when a link is followed on the same page.
+const menus = [...document.querySelectorAll('.menu, .lang')];
+const closeMenus = (except = null) => { for (const menu of menus) if (menu !== except) menu.open = false; };
+document.addEventListener('click', (event) => closeMenus(event.target.closest?.('.menu a, .lang a') ? null : event.target.closest?.('.menu, .lang')));
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape') return;
+  const open = menus.find((menu) => menu.open);
+  if (open) { open.open = false; open.querySelector('summary')?.focus(); }
+});

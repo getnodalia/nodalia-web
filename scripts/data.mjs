@@ -22,7 +22,7 @@ export const brand = {
 };
 
 function defineApp(entry) {
-  const { id, repo, icon, branch = 'main', previews = [], ...rest } = entry;
+  const { id, repo, branch = 'main', previews = [], ...rest } = entry;
   // Every product lives under the portal, getnodalia.com/<id>/, so a new app needs no DNS or Pages project.
   const domain = `${brand.portal}/${id}`;
   // A preview that starts with "/" is served by the product's own page (assets/screens/<id>/ → /<id>/screens/<id>/).
@@ -34,10 +34,12 @@ function defineApp(entry) {
     url: `${domain}/`,
     repoName: repo,
     repo: githubRepo(repo),
-    icon: asset(icon),
+    // Icons are self-hosted (assets/icons/<id>.webp, 192px): no third-party request, and they keep
+    // loading when GitHub's CDN is slow or blocked. `icon` in apps.json only records where each came from.
+    icon: `${brand.portal}/icons/${id}.webp`,
     previews: previews.map(([assetPath, alt]) => [asset(assetPath), alt]),
-    // A local icon is served the same way, for apps whose repository raw.githubusercontent.com cannot serve.
-    localScreens: [...previews.map(([assetPath]) => assetPath), icon].filter((assetPath) => assetPath.startsWith('/screens/')),
+    // Screenshots that start with /screens/ are served by the product's own page.
+    localScreens: previews.map(([assetPath]) => assetPath).filter((assetPath) => assetPath.startsWith('/screens/')),
   };
 }
 

@@ -10,7 +10,7 @@ import { scrollStory } from './scroll-story.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // One site: the portal at getnodalia.com and every product under getnodalia.com/<id>/.
-const sites = ['portal', ...apps.map((app) => app.id), 'aprender'];
+const sites = ['portal', ...apps.map((app) => app.id), 'aprender', 'sistema', 'oficina', 'creatividad', 'ingenieria', 'empresa', 'dia-a-dia'];
 // Tutorial videos (assets/tutorials/<id>.mp4 and .jpg), served at getnodalia.com/tutoriales/.
 const tutorials = JSON.parse(await readFile(path.join(root, 'data', 'tutorials.json'), 'utf8'));
 const out = path.join(root, 'dist', 'portal');
@@ -189,22 +189,45 @@ const langBoot = () => `<script>(function(){try{var s=${JSON.stringify(localeCod
 // Tema: sigue al sistema hasta que se elige uno; la elección se guarda y se aplica antes de pintar.
 const themeBoot = `<script>(function(){try{var t=localStorage.getItem('nodalia-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>`;
 const themeToggle = () => `<button type="button" class="theme-toggle" data-theme-toggle aria-label="Cambiar el tema" title="Cambiar el tema"><svg class="i theme-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg><svg class="i theme-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button>`;
-const nav = (active = '', base = brand.portal + '/') => `<header class="topbar"><div class="container topbar-inner">
+// Families of products: each has its own page (getnodalia.com/<id>/) that gathers its apps, what they
+// share and the Launcher. Home lists them as islands; the top bar and the menu link to them.
+const suiteList = [
+  { id: 'sistema', label: 'Sistema', blurb: 'Un sistema operativo y un navegador pensados juntos.', trait: 'Los dos nacen del mismo diseño: se actualizan, se ven y se manejan igual.', ids: ['nodalix', 'brujula'] },
+  { id: 'oficina', label: 'Oficina', blurb: 'Escribe, calcula, presenta y firma tus documentos.', trait: 'Mismo inicio, mismas preferencias y mismos atajos en las cuatro, y abren los formatos de siempre.', ids: ['letra', 'celdas', 'lamina', 'papel'] },
+  { id: 'creatividad', label: 'Creatividad', blurb: 'Imagen, vector, fotografía, vídeo, animación, interfaces, maquetación, movimiento y juegos.', trait: 'Una barra superior con selector de espacio de trabajo, el mismo inicio y los mismos diálogos: aprender una es aprender todas.', ids: ['lienzo', 'pluma', 'luz', 'toma', 'anima', 'trama', 'pliego', 'pulso', 'orbe'] },
+  { id: 'ingenieria', label: 'Ingeniería', blurb: 'Modela piezas, dibuja planos, simula fluidos, diseña circuitos, calcula y programa.', trait: 'Lienzo de trabajo a pantalla completa, menús y paneles compartidos, y motores propios escritos en Rust.', ids: ['torno', 'vortia', 'forja', 'circuito', 'abaco', 'codigo'] },
+  { id: 'empresa', label: 'Empresa', blurb: 'Habla con tu equipo y lleva el trabajo hasta el final, en tu propio servidor.', trait: 'Se instalan en tu servidor, cifran los mensajes de extremo a extremo y se conectan entre sí.', ids: ['agora', 'hito'] },
+  { id: 'dia-a-dia', label: 'Día a día', blurb: 'Escucha música y lee el correo.', trait: 'Aplicaciones de escritorio nativas para lo que haces cada día, con el mismo diseño que el resto.', ids: ['vinilo', 'buzon'] },
+];
+const suiteById = Object.fromEntries(suiteList.map((suite) => [suite.id, suite]));
+const suiteUrl = (suite) => `${brand.portal}/${suite.id}/`;
+const menuLink = (url, label, extra = '') => `<a href="${safeUrl(url)}"${extra}>${e(label)}</a>`;
+const nav = (active = '', base = brand.portal + '/') => {
+  const suiteLinks = suiteList.filter((suite) => suite.id !== 'sistema' && suite.id !== 'dia-a-dia');
+  return `<header class="topbar"><div class="container topbar-inner">
   ${A(brand.portal, brandImg(118, 30), 'brand')}
   <nav class="nav" aria-label="Navegación principal">
-    ${A(`${brand.portal}/#aplicaciones`, 'Productos', active === 'portal' ? '' : 'optional')}
+    ${A(`${brand.portal}/#aplicaciones`, 'Productos', 'optional')}
+    ${suiteLinks.map((suite) => A(suiteUrl(suite), suite.label, active === suite.id ? 'optional is-current' : 'optional')).join('\n    ')}
     ${A(`${brand.portal}/aprender/`, 'Aprender', active === 'aprender' ? '' : 'optional')}
-    ${A(byId.nodalix.url, 'Nodalix OS', 'optional')}
-    ${A(`${brand.portal}/#studium`, 'Studium', 'optional')}
-    ${A(`${brand.portal}/#ecosistema`, 'Home Assistant', 'optional')}
-    ${A(`${brand.portal}/#autor`, 'Autor', 'optional')}
     ${A(brand.github, `${icon.github}GitHub`, 'outline', true)}
   </nav>
-  <div class="topbar-tools">${themeToggle()}${langSelect(base)}</div>
+  <div class="topbar-tools">${themeToggle()}${langSelect(base)}
+    <details class="menu"><summary aria-label="Menú"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+      <div class="menu-panel" role="navigation" aria-label="Menú">
+        <p class="menu-title">Familias</p>
+        ${suiteList.map((suite) => `<a class="menu-suite" href="${safeUrl(suiteUrl(suite))}"><span>${e(suite.label)}</span><span class="menu-icons" aria-hidden="true">${suite.ids.slice(0, 4).map((id) => `<img src="${safeUrl(byId[id].icon)}" alt="" width="24" height="24" loading="lazy" decoding="async"/>`).join('')}</span></a>`).join('\n        ')}
+        <p class="menu-title">Más</p>
+        <div class="menu-links">${[[`${brand.portal}/launcher/`, 'Nodalia Launcher'], [`${brand.portal}/aprender/`, 'Aprender'], [`${brand.portal}/#ecosistema`, 'Home Assistant'], [`${brand.portal}/#studium`, 'Studium'], [`${brand.portal}/#autor`, 'Autor'], [`${brand.portal}/#apoyar`, 'Invitar a un café']].map(([url, label]) => menuLink(url, label)).join('')}</div>
+      </div>
+    </details>
+  </div>
 </div></header>`;
+};
 // The footer lists every product by suite, so a growing catalogue widens the band instead of
 // lengthening one column. An app missing from these groups still shows, under "Más".
 const footerSuites = [['Sistema', ['nodalix', 'brujula', 'launcher']], ['Oficina', ['letra', 'celdas', 'lamina', 'papel']], ['Creatividad', ['lienzo', 'pluma', 'luz', 'toma', 'anima', 'trama', 'pliego', 'pulso', 'orbe']], ['Ingeniería', ['torno', 'vortia', 'forja', 'circuito', 'abaco', 'codigo']], ['Empresa', ['agora', 'hito']], ['Más', ['vinilo', 'buzon']]];
+const suiteByLabel = Object.fromEntries(suiteList.map((suite) => [suite.label, suite]));
 const footerGroups = (() => {
   const grouped = new Set(footerSuites.flatMap(([, ids]) => ids));
   const link = (app) => [app.name, app.url];
@@ -232,7 +255,7 @@ const footer = () => `<footer class="footer"><div class="container">
     </nav></div>
   </div>
   <nav class="footer-products" aria-label="Productos"><h2>Productos</h2><div class="footer-suites">
-    ${footerGroups.map(([label, links]) => `<div class="footer-suite"><h3>${label}</h3><div class="footer-links">${links.map(([name, url]) => A(url, e(name))).join('')}</div></div>`).join('')}
+    ${footerGroups.map(([label, links]) => `<div class="footer-suite"><h3>${suiteByLabel[label] ? A(suiteUrl(suiteByLabel[label]), label) : label}</h3><div class="footer-links">${links.map(([name, url]) => A(url, e(name))).join('')}</div></div>`).join('')}
   </div></nav>
   <div class="footer-meta"><span>© <span>${new Date().getUTCFullYear()}</span> Nodalia · Creado por ${A(site.author.website, e(site.author.name), '', true)}</span><span>Sin cookies ni analítica propia.</span></div>
 </div></footer>`;
@@ -268,34 +291,34 @@ const support = () => brand.coffee ? `<section class="section support" id="apoya
       <div class="support-copy"><h2>Apoya Nodalia.</h2><p>Todo lo que ves aquí es gratuito y de código abierto. Si alguna de estas aplicaciones te resulta útil, puedes invitarme a un café: ayuda a dedicarle más horas.</p></div>
       ${A(brand.coffee, `${cup}Invitar a un café`, 'btn btn-coffee', true)}
     </div></div></section>` : '';
-// Familias de aplicaciones de la portada: cada una agrupa productos que comparten reglas y piezas de interfaz (NDL).
-const suiteList = [
-  { id: 'sistema', label: 'Sistema', blurb: 'Un sistema operativo y un navegador pensados juntos.', ids: ['nodalix', 'brujula'] },
-  { id: 'oficina', label: 'Oficina', blurb: 'Escribe, calcula, presenta y firma tus documentos.', ids: ['letra', 'celdas', 'lamina', 'papel'] },
-  { id: 'creatividad', label: 'Creatividad', blurb: 'Imagen, vector, fotografía, vídeo, animación, interfaces, maquetación, movimiento y juegos.', ids: ['lienzo', 'pluma', 'luz', 'toma', 'anima', 'trama', 'pliego', 'pulso', 'orbe'] },
-  { id: 'ingenieria', label: 'Ingeniería', blurb: 'Modela piezas, dibuja planos, simula fluidos, diseña circuitos, calcula y programa.', ids: ['torno', 'vortia', 'forja', 'circuito', 'abaco', 'codigo'] },
-  { id: 'empresa', label: 'Empresa', blurb: 'Habla con tu equipo y lleva el trabajo hasta el final, en tu propio servidor.', ids: ['agora', 'hito'] },
-  { id: 'dia-a-dia', label: 'Día a día', blurb: 'Escucha música y lee el correo.', ids: ['vinilo', 'buzon'] },
-];
+const previewUrl = (app, i = 0) => safeUrl(app.previews[i][0]);
+const headlines = {nodalix:'Tu ordenador. Con otra perspectiva.',brujula:'Tu rumbo en la web.',vortia:'Ingeniería de fluidos sin cajas negras.',vinilo:'Escucha como tú quieras.',lienzo:'Un espacio para crear.',forja:'Del primer trazo al plano.',pluma:'Cada curva, en su sitio.',letra:'Escribe sin distracciones.',celdas:'Tus números, en orden.',lamina:'Cuenta tu historia.',torno:'Cada pieza, paso a paso.',toma:'Cada corte, en su fotograma.',anima:'Cada dibujo, en movimiento.',trama:'Cada pantalla, bien tejida.',agora:'Tu equipo, en tu servidor.',pliego:'Cada página, en su retícula.',pulso:'Cada fotograma, con ritmo.',luz:'Cada foto, con su luz.',papel:'Cada página, en su sitio.',buzon:'Tu correo, en orden.',hito:'Cada tarea, hacia su hito.',codigo:'Escribe código sin esperas.',orbe:'Construye tu juego, nodo a nodo.',circuito:'Cada circuito, a la vista.',abaco:'Los números de tu proyecto, en orden.'};
+const tile = (app) => {
+  const release = releases[app.repoName];
+  const shot = app.previews.length
+    ? `<div class="tile-shot"><img src="${previewUrl(app)}" alt="${e(app.previews[0][1])}" loading="lazy" decoding="async"/></div>`
+    : `<div class="tile-shot tile-shot--icon"><img src="${safeUrl(app.icon)}" alt="" width="96" height="96" loading="lazy" decoding="async"/></div>`;
+  return `<article class="app-tile accent-${e(app.accent)}">
+    ${shot}
+    <div class="tile-body"><div class="tile-id">${iconImg(app, 'tile-icon', 44)}<div><strong translate="no">${e(app.name)}</strong><span>${e(app.category)}</span></div>${release ? `<b class="app-row-version" data-release="${e(app.repoName)}">${e(release.tag_name)}</b>` : ''}</div>
+    <h3>${e(headlines[app.id])}</h3><p>${e(app.description)}</p></div>
+    <div class="tile-foot"><span>${e(app.platforms)}</span><span class="view">Conocer ${e(app.name)} ${icon.arrow}</span></div>
+    <a class="cover-link" href="${safeUrl(app.url)}" aria-label="Conocer ${e(app.name)}"></a>
+  </article>`;
+};
+// Home: one compact row per app (icon, one line about it, version). The big tiles are for the suite pages.
+const appRow = (app) => {
+  const release = releases[app.repoName];
+  return `<li class="app-row accent-${e(app.accent)}"><a href="${safeUrl(app.url)}"><img src="${safeUrl(app.icon)}" alt="" width="52" height="52" loading="lazy" decoding="async"/>
+    <span class="app-row-text"><strong translate="no">${e(app.name)}</strong><span>${e(headlines[app.id])}</span></span>
+    <span class="app-row-meta">${release ? `<b class="app-row-version" data-release="${e(app.repoName)}">${e(release.tag_name)}</b>` : ''}</span>${icon.arrow}</a></li>`;
+};
+const suiteIsland = (suite) => `<div class="suite-island" id="${e(suite.id)}"><header class="suite-island-head"><div><h3>${e(suite.label)}</h3><p>${e(suite.blurb)}</p></div>${A(suiteUrl(suite), `Ver la familia ${icon.arrow}`, 'text-link')}</header>
+  <ul class="app-rows">${suite.ids.map((id) => appRow(byId[id])).join('')}</ul></div>`;
+const suiteIndex = `<nav class="suite-index" aria-label="Familias de aplicaciones">${suiteList.map((suite) => `<a class="suite-row" href="${safeUrl(suiteUrl(suite))}"><span class="suite-row-name">${e(suite.label)}</span><span class="suite-row-icons" aria-hidden="true">${suite.ids.slice(0, 5).map((id) => `<img src="${safeUrl(byId[id].icon)}" alt="" width="36" height="36" loading="lazy" decoding="async"/>`).join('')}</span>${icon.arrow}</a>`).join('')}</nav>`;
+
 async function home() {
   const vinilo = byId.vinilo, lienzo = byId.lienzo, nodalix = byId.nodalix;
-  const previewUrl = (app, i = 0) => safeUrl(app.previews[i][0]);
-  const headlines = {nodalix:'Tu ordenador. Con otra perspectiva.',brujula:'Tu rumbo en la web.',vortia:'Ingeniería de fluidos sin cajas negras.',vinilo:'Escucha como tú quieras.',lienzo:'Un espacio para crear.',forja:'Del primer trazo al plano.',pluma:'Cada curva, en su sitio.',letra:'Escribe sin distracciones.',celdas:'Tus números, en orden.',lamina:'Cuenta tu historia.',torno:'Cada pieza, paso a paso.',toma:'Cada corte, en su fotograma.',anima:'Cada dibujo, en movimiento.',trama:'Cada pantalla, bien tejida.',agora:'Tu equipo, en tu servidor.',pliego:'Cada página, en su retícula.',pulso:'Cada fotograma, con ritmo.',luz:'Cada foto, con su luz.',papel:'Cada página, en su sitio.',buzon:'Tu correo, en orden.',hito:'Cada tarea, hacia su hito.',codigo:'Escribe código sin esperas.',orbe:'Construye tu juego, nodo a nodo.',circuito:'Cada circuito, a la vista.',abaco:'Los números de tu proyecto, en orden.'};
-  const tile = (app) => {
-    const status = `<span class="tag ${e(app.statusKind)}">${e(app.statusKind === 'active' ? 'En desarrollo' : 'Experimental')}</span>`;
-    const shot = app.previews.length
-      ? `<div class="tile-shot"><img src="${previewUrl(app)}" alt="${e(app.previews[0][1])}" loading="lazy" decoding="async"/>${status}</div>`
-      : `<div class="tile-shot tile-shot--icon"><img src="${safeUrl(app.icon)}" alt="" width="96" height="96" loading="lazy" decoding="async"/>${status}</div>`;
-    return `<article class="app-tile accent-${e(app.accent)}">
-      ${shot}
-      <div class="tile-body"><div class="tile-id">${iconImg(app, 'tile-icon', 44)}<div><strong translate="no">${e(app.name)}</strong><span>${e(app.category)}</span></div></div>
-      <h3>${e(headlines[app.id])}</h3><p>${e(app.description)}</p></div>
-      <div class="tile-foot"><span>${e(app.platforms)}</span><span class="view">Conocer ${e(app.name)} ${icon.arrow}</span></div>
-      <a class="cover-link" href="${safeUrl(app.url)}" aria-label="Conocer ${e(app.name)}"></a>
-    </article>`;
-  };
-  const suiteBlock = (suite) => `<div class="suite" id="${e(suite.id)}"><header class="suite-head"><h3>${e(suite.label)}</h3><p>${e(suite.blurb)}</p></header><div class="tile-grid tile-grid--${suite.ids.length}">${suite.ids.map((id) => tile(byId[id])).join('')}</div></div>`;
-  const suiteIndex = `<nav class="suite-index" aria-label="Familias de aplicaciones">${suiteList.map((suite) => `<a class="suite-row" href="#${e(suite.id)}"><span class="suite-row-name">${e(suite.label)}</span><span class="suite-row-icons" aria-hidden="true">${suite.ids.map((id) => `<img src="${safeUrl(byId[id].icon)}" alt="" width="36" height="36" loading="lazy" decoding="async"/>`).join('')}</span>${icon.arrow}</a>`).join('')}</nav>`;
   const specs = [['Base', 'Arch Linux'], ['Escritorio', 'GNOME · Wayland'], ['Arquitectura', 'x86_64 · BIOS / UEFI'], ['Teléfono', 'Phone Link para iPhone'], ['Instalación', 'ISO verificada con SHA-256']];
   const eco = site.ecosystem, author = site.author;
   const studium = site.studium;
@@ -333,16 +356,9 @@ async function home() {
     </div></div></section>
     <div class="portraits" aria-hidden="true"><div class="portraits-track">${[0, 1].map((copy) => `<ul${copy ? ' class="dup"' : ''}>${portraitApps.map((app) => `<li><img src="${safeUrl(app.icon)}" alt="" width="104" height="104" loading="lazy" decoding="async"/></li>`).join('')}</ul>`).join('')}</div></div>
     <p class="portraits-note container">Cada icono es un personaje histórico ligado a lo que hace la aplicación.</p>
-    <div class="release-strip"><div class="container release-strip-inner"><span class="release-label">Últimas versiones</span>
-      <ul>${site.releases.map(([name, repo]) => {
-        // Un proyecto aún sin versión se incluye oculto: releases.js lo muestra en cuanto se publique.
-        const release = releases[repo];
-        return `<li${release ? '' : ' hidden'}><a href="${safeUrl(`${repoUrl(repo)}/releases/latest`)}" target="_blank" rel="noopener noreferrer"><span>${e(name)}</span><b data-release="${e(repo)}">${e(release?.tag_name || '')}</b><time${release?.published_at ? ` datetime="${e(release.published_at)}"` : ''}></time></a></li>`;
-      }).join('')}</ul>
-    </div></div>
     <section class="catalogue" id="aplicaciones"><div class="container">
-      <div class="section-head"><div data-reveal><h2 data-reveal>Veinticinco ideas.<br/>Una forma de hacerlas.</h2></div><p data-reveal>Un sistema operativo y veinticuatro aplicaciones, cada una con un problema concreto que resolver. Todas indican su estado real antes de que descargues nada.</p></div>
-      ${suiteList.map(suiteBlock).join('')}
+      <div class="section-head"><div data-reveal><h2 data-reveal>Veinticinco ideas.<br/>Una forma de hacerlas.</h2></div><p data-reveal>Un sistema operativo y veinticuatro aplicaciones, ordenadas por familias. Cada familia comparte diseño, atajos y piezas, y cada aplicación indica su estado real antes de que descargues nada.</p></div>
+      <div class="suite-islands">${suiteList.map(suiteIsland).join('')}</div>
     </div></section>
     <section class="section launcher-band" id="launcher"><div class="container">${launcherOffer()}</div></section>
     <section class="modes" id="modos"><div class="container">
@@ -414,6 +430,46 @@ async function home() {
     </div></section>`
   });
 }
+// A family's page: what its apps share, one tile per app and the Launcher.
+async function suitePage(suite) {
+  const apps_ = suite.ids.map((id) => byId[id]);
+  const others = suiteList.filter((item) => item.id !== suite.id);
+  const first = apps_[0];
+  const count = apps_.length;
+  return shell({
+    title: `${suite.label} — Nodalia`,
+    description: `${suite.blurb} Aplicaciones de escritorio de Nodalia, de código abierto y con el mismo diseño.`,
+    canonical: suiteUrl(suite),
+    preview: first.previews[0]?.[0] || '',
+    previewAlt: first.previews[0]?.[1] || '',
+    accent: first.accent,
+    active: suite.id,
+    scripts: `<script type="module" src="/releases.js?v=${await assetVersion('releases.js')}"></script>`,
+    schema: [{'@type':'CollectionPage',name:`${suite.label} — Nodalia`,url:suiteUrl(suite),isPartOf:{'@type':'WebSite',name:brand.name,url:brand.portal},mainEntity:{'@type':'ItemList',itemListElement:apps_.map((app, i) => ({'@type':'ListItem',position:i + 1,url:app.url,name:app.name}))}}],
+    content: `<section class="suite-hero"><div class="container suite-hero-inner">
+      <div class="suite-hero-copy">
+        <p class="kicker" data-reveal>${A(`${brand.portal}/#aplicaciones`, 'Productos', 'crumb')} <span aria-hidden="true">/</span> ${e(suite.label)}</p>
+        <h1 class="suite-title" data-reveal>${e(suite.label)}</h1>
+        <p class="hero-lead" data-reveal>${e(suite.blurb)}</p>
+        <div class="actions" data-reveal>${A(`${suiteUrl(suite)}#aplicaciones`, 'Ver las aplicaciones', 'btn btn-primary')}${A(`${suiteUrl(suite)}#instalar-con-launcher`, 'Instalar con Nodalia Launcher', 'btn btn-secondary')}</div>
+      </div>
+      <div class="suite-hero-icons" aria-hidden="true">${apps_.map((app) => `<img src="${safeUrl(app.icon)}" alt="" width="96" height="96" decoding="async"/>`).join('')}</div>
+    </div></section>
+    <section class="suite-trait"><div class="container"><div class="trait-island" data-reveal>
+      <span class="kicker">Lo que comparten</span><p>${e(suite.trait)}</p>
+      <ul class="chips">${apps_.map((app) => `<li class="chip" translate="no">${e(app.name)}</li>`).join('')}</ul>
+    </div></div></section>
+    <section class="catalogue suite-catalogue" id="aplicaciones"><div class="container">
+      <div class="tile-grid tile-grid--${count}">${apps_.map(tile).join('')}</div>
+    </div></section>
+    <section class="section launcher-band" id="launcher"><div class="container">${launcherOffer()}</div></section>
+    <section class="section suite-others"><div class="container">
+      <div class="section-head"><div data-reveal><h2>Otras familias.</h2></div><p data-reveal>Todas comparten el mismo lenguaje de diseño y se instalan con un solo programa.</p></div>
+      <nav class="suite-index suite-index--grid" aria-label="Otras familias de aplicaciones">${others.map((item) => `<a class="suite-row" href="${safeUrl(suiteUrl(item))}"><span class="suite-row-name">${e(item.label)}</span><span class="suite-row-icons" aria-hidden="true">${item.ids.slice(0, 5).map((id) => `<img src="${safeUrl(byId[id].icon)}" alt="" width="36" height="36" loading="lazy" decoding="async"/>`).join('')}</span>${icon.arrow}</a>`).join('')}</nav>
+    </div></section>`
+  });
+}
+
 // Botón de descarga de las apps con instaladores (Vinilo, Lienzo): la página sale con la versión
 // actual para Linux; app-download.js elige el paquete de tu sistema y comprueba si hay otra más nueva.
 const appDownloadConfig = (app) => {
@@ -685,7 +741,7 @@ function nodalixDownloads(app) {
 const copyAsset = (name, to = name) => copyFile(path.join(root, 'assets', name), path.join(out, to));
 // Every page of every product, in every language, in one sitemap.
 const sitemap = () => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${sites.flatMap((site) => {
-  const base = site === 'portal' ? `${brand.portal}/` : site === 'aprender' ? `${brand.portal}/aprender/` : apps.find((app) => app.id === site).url;
+  const base = site === 'portal' ? `${brand.portal}/` : site === 'aprender' ? `${brand.portal}/aprender/` : suiteById[site] ? suiteUrl(suiteById[site]) : apps.find((app) => app.id === site).url;
   return localeCodes.map((code) => `<url><loc>${e(base)}${localePath(code).slice(1)}</loc></url>`);
 }).join('')}</urlset>\n`;
 
@@ -693,13 +749,13 @@ const sitemap = () => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="ht
 async function build(site) {
   const app = apps.find((item) => item.id === site);
   const dir = site === 'portal' ? out : path.join(out, site);
-  const clientScripts = [...({ vortia: ['vortia-download.js'], nodalix: ['nodalix-releases.js'] }[site] || []), ...(app?.downloads || site === 'vortia' || site === 'portal' ? ['app-download.js'] : []), ...(app?.previews.length ? ['gallery.js'] : [])];
+  const clientScripts = [...({ vortia: ['vortia-download.js'], nodalix: ['nodalix-releases.js'] }[site] || []), ...(app?.downloads || site === 'vortia' || site === 'portal' || suiteById[site] ? ['app-download.js'] : []), ...(app?.previews.length ? ['gallery.js'] : [])];
   const keys = (await Promise.all(clientScripts.map((file) => readFile(path.join(root, 'assets', file), 'utf8')))).flatMap(clientKeys);
   const pages = [];
   for (const code of localeCodes) {
     locale = code;
     clientStrings = code === DEFAULT_LOCALE || !keys.length ? null : Object.fromEntries(keys.filter((key) => dictionaries[code][key] !== undefined).map((key) => [key, dictionaries[code][key]]));
-    const page = localize(site === 'portal' ? await home() : site === 'aprender' ? learn() : product(app), code);
+    const page = localize(site === 'portal' ? await home() : site === 'aprender' ? learn() : suiteById[site] ? await suitePage(suiteById[site]) : product(app), code);
     const absent = [...page.missing, ...(code === DEFAULT_LOCALE ? [] : keys.filter((key) => dictionaries[code][key] === undefined))];
     if (absent.length) missing[code] = [...new Set([...(missing[code] || []), ...absent])];
     pages.push([code, page.html]);
@@ -718,13 +774,14 @@ async function build(site) {
 
 // Files every page shares, served once from the root of the site.
 async function shared() {
-  await Promise.all(['fonts', 'app-icons', 'tutoriales'].map((name) => mkdir(path.join(out, name), { recursive: true })));
+  await Promise.all(['fonts', 'icons', 'app-icons', 'tutoriales'].map((name) => mkdir(path.join(out, name), { recursive: true })));
   const scripts = ['i18n.js', 'theme.js', 'motion.js', 'scroll-story.js', 'identity.js', 'gallery.js', 'releases.js', 'vortia-download.js', 'app-download.js', 'nodalix-releases.js', 'platform.js', 'built.js', 'tutorial.js'];
   const images = ['logo.svg', 'nodalia-wordmark.svg', 'nodalia-wordmark-black.svg', 'nodalia-mark.svg', 'favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'platform-apple.svg', 'platform-linux.svg', 'platform-windows.svg'];
   await Promise.all([
     ...[...scripts, ...images, 'styles.css', '_headers'].map((name) => copyAsset(name)),
     ...fontFiles.map((file) => copyAsset(path.join('fonts', file))),
     ...upcomingIcons.map((file) => copyAsset(path.join('app-icons', file))),
+    ...apps.map((app) => copyAsset(path.join('icons', `${app.id}.webp`))),
     ...Object.keys(tutorials).flatMap((id) => ['mp4', 'jpg'].map((ext) => copyAsset(path.join('tutorials', `${id}.${ext}`), path.join('tutoriales', `${id}.${ext}`)))),
     writeFile(path.join(out, cssFileName), cssSource),
     writeFile(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${brand.portal}/sitemap.xml\n`, 'utf8'),
