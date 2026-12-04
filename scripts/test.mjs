@@ -48,6 +48,23 @@ for (const id of SITES) {
   }
 }
 const portal=await readFile(path.join(root,'dist/portal/index.html'),'utf8');
+// Each family has a page that lists its apps, what they share and the Launcher.
+const SUITES = { sistema: ['nodalix', 'brujula'], oficina: ['letra', 'celdas', 'lamina', 'papel'], creatividad: ['lienzo', 'pluma', 'luz', 'toma', 'anima', 'trama', 'pliego', 'pulso', 'orbe'], ingenieria: ['torno', 'vortia', 'forja', 'circuito', 'abaco', 'codigo'], empresa: ['agora', 'hito'], 'dia-a-dia': ['vinilo', 'buzon'] };
+const listed = Object.values(SUITES).flat();
+assert.equal(new Set(listed).size, listed.length, 'una app está en dos familias');
+assert.deepEqual(SITES.filter((id) => !['portal', 'launcher'].includes(id)).filter((id) => !listed.includes(id)), [], 'apps sin familia');
+for (const [id, apps] of Object.entries(SUITES)) {
+  const html = await readFile(path.join(site, id, 'index.html'), 'utf8');
+  assert.ok(html.includes(`<link rel="canonical" href="https://getnodalia.com/${id}/"/>`), `${id}: canonical`);
+  assert.match(html, /class="suite-title"/);
+  assert.ok(html.includes('id="launcher-download-config"') && html.includes('id="aplicaciones"'), `${id}: sin Launcher o aplicaciones`);
+  assert.equal((html.match(/class="app-tile /g) ?? []).length, apps.length, `${id}: una tarjeta por app`);
+  for (const app of apps) assert.ok(html.includes(`href="https://getnodalia.com/${app}/"`), `${id} sin enlace a ${app}`);
+  assert.ok(sitemap.includes(`<loc>https://getnodalia.com/${id}/</loc>`), `${id} no está en el sitemap`);
+  assert.ok((await readFile(path.join(site, id, 'en', 'index.html'), 'utf8')).includes('lang="en"'), `${id}: sin versión en inglés`);
+  assert.ok(portal.includes(`href="https://getnodalia.com/${id}/"`), `El portal no enlaza a la familia ${id}`);
+}
+assert.match(portal, /class="menu"/, 'el menú de navegación para móviles');
 for(const name of ['Brújula','Vortia','Vinilo','Lienzo','Forja','Torno','Pluma','Letra','Nodalix OS'])assert.match(portal,new RegExp(name));
 // Products are linked by path, never by the old subdomains.
 for (const id of ['brujula','vortia','vinilo','lienzo','forja','pluma','luz','toma','anima','trama','pliego','pulso','agora','letra','celdas','lamina','papel','buzon','hito','codigo','orbe','circuito','abaco','torno','nodalix']) assert.ok(portal.includes(`href="https://getnodalia.com/${id}/"`), `Portal sin enlace a /${id}/`);
@@ -65,7 +82,8 @@ assert.match(sourceCss,/\.hero-title\{/);
 assert.match(portal,/width="120" height="120"/);
 assert.match(portal,/shot-main/);
 assert.match(portal,/shot-secondary/);
-assert.match(portal,/tile-grid/);
+assert.match(portal,/suite-island/);
+assert.doesNotMatch(portal,/release-strip/);
 assert.match(portal,/suite-index/);
 assert.match(portal,/data-theme-toggle/);
 assert.match(portal,/spotlight/);
@@ -258,10 +276,9 @@ for (const [id, accent] of [['anima', 'periwinkle'], ['trama', 'lilac'], ['plieg
   const html = await readFile(path.join(root, `dist/portal/${id}/index.html`), 'utf8');
   assert.match(html, new RegExp(`<body class="accent-${accent}">`));
   assert.ok(portal.includes(`data-release="${id}"`), `${id} no está en las últimas versiones`);
-  // Renamed whenever the artwork changes so browser caches drop the old file.
-  const iconFile = ['trama', 'pliego', 'hito', 'circuito', 'codigo', 'abaco', 'orbe'].includes(id) ? `${id}-icon-3.png` : ['anima', 'buzon', 'agora'].includes(id) ? `${id}-icon-2.png` : `${id}-icon.png`;
-  assert.ok((await stat(path.join(root, `dist/portal/${id}/screens/${id}/${iconFile}`))).size > 1000, `Falta el icono de ${id}`);
-  assert.ok(portal.includes(`https://getnodalia.com/${id}/screens/${id}/${iconFile}`), `El portal no usa el icono local de ${id}`);
+  // Icons are self-hosted, one 192 px WebP per app, so no page asks a third party for them.
+  assert.ok((await stat(path.join(root, `dist/portal/icons/${id}.webp`))).size > 1000, `Falta el icono de ${id}`);
+  assert.ok(portal.includes(`https://getnodalia.com/icons/${id}.webp`), `El portal no usa el icono local de ${id}`);
 }
 const brujulaHtml = await readFile(path.join(root, 'dist/portal/brujula/index.html'), 'utf8');
 assert.match(brujulaHtml, /<body class="accent-green">/);

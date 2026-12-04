@@ -86,7 +86,8 @@ channel variables (`--fg`, `--shade`, `--bg-rgb`) so they follow the theme.
 
 ## Imagery and icons
 
-- App icons are the Nodalia portraits (a historical figure per app) from `getnodalia/foundation/brand/`.
+- App icons are the Nodalia portraits (a historical figure per app), self-hosted as 192px WebP in `assets/icons/<id>.webp`
+  (source: each app's repository and `getnodalia/foundation/brand/`). No page requests an icon from a third party.
 - Screenshots are real, in Spanish, light and dark where the app has both, self-hosted in `assets/screens/<app>/`
   (1440px JPEG) with translated alt text. Demo content in them must be calm and beautiful.
 - UI icons are inline SVG, 24px grid, rounded line style at 1.6–2px stroke; filled for brand marks only.
@@ -109,10 +110,21 @@ Motion is native CSS, layered on top of a page that already reads without it. Ev
 - Durations are 200-500ms ease-out for hover and reveal. Nothing animates forever except the marquee,
   which stops under `prefers-reduced-motion`. Content is visible without JavaScript.
 
+## Information architecture
+
+Three levels, never more: **home** (the six families as islands, one compact row per app with its version),
+**family page** (`/oficina/`, `/creatividad/`, `/ingenieria/`, `/empresa/`, `/sistema/`, `/dia-a-dia/`: what the
+apps share, one large tile per app, the Launcher offer) and **app page** (`/<id>/`). Families are defined once, in
+`suiteList` in `scripts/build.mjs`; an app belongs to exactly one (a test enforces it). The top bar links the
+families on wide screens; below 1180px a `<details>` menu replaces those links (it works without JavaScript, and
+`theme.js` only adds Escape and click-away). Version chips (`data-release`) come from the build-time GitHub
+snapshot, and the browser only asks GitHub when the page is older than three hours.
+
 ## Home page rhythm
 
-Hero (giant Sora headline, suite index) → portrait strip → release strip → light/dark wipe over real
-Lienzo, Toma and Torno screenshots (radio tabs, `:has()`, no JavaScript) → facts → five families.
+Hero (Sora headline, the six families) → showcase tabs → portrait strip → family islands → Launcher offer →
+light/dark wipe over real Lienzo, Toma and Torno screenshots (radio tabs, `:has()`, no JavaScript) → facts →
+Nodalix → Home Assistant → Studium → principles → author → support → FAQ.
 
 ## Accessibility
 
