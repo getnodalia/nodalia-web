@@ -4,8 +4,8 @@ import { f, f2, rng, poly, joukowski, shapes, bezierPts, gridLines, label } from
 // Opening plate: potential flow past an aerofoil, an orbit carrying the portraits of the apps, a Bézier curve.
 export function heroPlate(portraits) {
   const W = 900, H = 820;
-  const jk = joukowski({ streams: 21, alpha: 0.13, eps: 0.12, delta: 0.08, span: 2.9 });
-  const s = 118, cx = 420, cy = 410;
+  const jk = joukowski({ streams: 27, alpha: 0.13, eps: 0.12, delta: 0.08, span: 4.8 });
+  const s = 100, cx = 462, cy = 394;
   const P = ([x, y]) => [cx + x * s, cy - y * s];
   let out = `<svg class="plate-svg hero-plate" viewBox="0 0 ${W} ${H}" role="img" aria-label="Ilustración: líneas de corriente alrededor de un perfil aerodinámico, una órbita con los retratos de las aplicaciones y una curva Bézier" focusable="false">`;
   out += gridLines(W, H, 50);
@@ -16,20 +16,19 @@ export function heroPlate(portraits) {
   });
   out += `<path class="a-fill2" d="${poly(jk.body.map(P), true)}"/>`;
   out += `<path class="a-line a-thick" d="${poly(jk.body.map(P), true)}"/>`;
-  // Orbit
-  const ox = 440, oy = 395, ra = 395, rb = 178, rot = -16;
-  out += `<g transform="rotate(${rot} ${ox} ${oy})">`;
-  out += `<ellipse class="a-line a-orbit" cx="${ox}" cy="${oy}" rx="${ra}" ry="${rb}"/>`;
-  out += `<path class="a-hair" d="M${ox - ra - 18} ${oy}H${ox + ra + 18}M${ox} ${oy - rb - 18}V${oy + rb + 18}"/>`;
+  // Orbit: a true circle with the portraits evenly spaced along it, so none crowd or overlap.
+  const ox = 450, oy = 394, R = 290;
+  out += `<circle class="a-line a-orbit" cx="${ox}" cy="${oy}" r="${R}"/>`;
+  out += `<path class="a-hair" d="M${ox - R - 18} ${oy}H${ox + R + 18}M${ox} ${oy - R - 18}V${oy + R + 18}"/>`;
   const n = portraits.length;
+  const r = Math.min(27, Math.floor((Math.PI * R) / n) - 5);
   portraits.forEach((p, i) => {
-    const a = ((i + 0.35) / n) * Math.PI * 2 - 0.5;
-    const x = ox + Math.cos(a) * ra, y = oy + Math.sin(a) * rb;
-    out += `<g transform="rotate(${-rot} ${f(x)} ${f(y)})"><circle class="a-medal-bg" cx="${f(x)}" cy="${f(y)}" r="30"/><image href="${p.href}" x="${f(x - 26)}" y="${f(y - 26)}" width="52" height="52" preserveAspectRatio="xMidYMid slice" clip-path="circle(26px at 26px 26px)" style="clip-path:circle(50%)" aria-hidden="true"/><circle class="a-ring a-medal" cx="${f(x)}" cy="${f(y)}" r="30"/></g>`;
+    const a = (i / n) * Math.PI * 2 - Math.PI / 2;
+    const x = ox + Math.cos(a) * R, y = oy + Math.sin(a) * R;
+    out += `<g><circle class="a-medal-bg" cx="${f(x)}" cy="${f(y)}" r="${r}"/><image href="${p.href}" x="${f(x - r + 1)}" y="${f(y - r + 1)}" width="${2 * r - 2}" height="${2 * r - 2}" preserveAspectRatio="xMidYMid slice" style="clip-path:circle(50%)" aria-hidden="true"/><circle class="a-ring a-medal" cx="${f(x)}" cy="${f(y)}" r="${r}"/></g>`;
   });
-  out += `</g>`;
   // Bézier
-  const b = [[40, 740], [260, 560], [500, 790], [860, 640]];
+  const b = [[40, 784], [260, 724], [500, 810], [860, 744]];
   out += `<path class="a-line a-st1 a-thick" d="M${b[0]}C${b[1]} ${b[2]} ${b[3]}"/><path class="a-hair" d="M${b[0]}L${b[1]}M${b[3]}L${b[2]}"/>`;
   out += `<circle class="a-knob" cx="${b[1][0]}" cy="${b[1][1]}" r="5"/><circle class="a-knob" cx="${b[2][0]}" cy="${b[2][1]}" r="5"/><rect class="a-anchor" x="${b[0][0] - 6}" y="${b[0][1] - 6}" width="12" height="12"/><rect class="a-anchor" x="${b[3][0] - 6}" y="${b[3][1] - 6}" width="12" height="12"/>`;
   out += label(36, 40, 'FIG. 1 — FLUJO POTENCIAL ALREDEDOR DE UN PERFIL', 'a-label') + label(36, 58, 'SOLUCIÓN ANALÍTICA · ILUSTRACIÓN, NO UNA SIMULACIÓN', 'a-label a-dim');
