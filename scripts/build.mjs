@@ -327,7 +327,8 @@ const suiteCard = (suite) => {
     ${shown ? `<div class="suite-card-shot" aria-hidden="true"><img src="${previewUrl(shown)}" alt="" loading="lazy" decoding="async"/></div>` : ''}
   </article>`;
 };
-const suiteIndex = `<nav class="suite-index" aria-label="Familias de aplicaciones">${suiteList.map((suite) => `<a class="suite-row" href="${safeUrl(suiteUrl(suite))}"><span class="suite-row-name">${e(suite.label)}</span><span class="suite-row-icons" aria-hidden="true">${suite.ids.slice(0, 5).map((id) => `<img src="${safeUrl(byId[id].icon)}" alt="" width="36" height="36" loading="lazy" decoding="async"/>`).join('')}</span>${icon.arrow}</a>`).join('')}</nav>`;
+const suiteRow = (suite) => `<a class="suite-row" href="${safeUrl(suiteUrl(suite))}"><span class="suite-row-name">${e(suite.label)}</span><span class="suite-row-icons" aria-hidden="true">${suite.ids.slice(0, 5).map((id) => `<img src="${safeUrl(byId[id].icon)}" alt="" width="36" height="36" loading="lazy" decoding="async"/>`).join('')}</span>${icon.arrow}</a>`;
+const suiteIndex = `<nav class="suite-index" aria-label="Familias de aplicaciones">${suiteList.map(suiteRow).join('')}</nav>`;
 
 async function home() {
   const vinilo = byId.vinilo, lienzo = byId.lienzo, nodalix = byId.nodalix;
@@ -480,7 +481,7 @@ async function suitePage(suite) {
     <section class="section launcher-band" id="launcher"><div class="container">${launcherOffer()}</div></section>
     <section class="section suite-others"><div class="container">
       <div class="section-head"><div data-reveal><h2>Otras familias.</h2></div><p data-reveal>Todas comparten el mismo lenguaje de diseño y se instalan con un solo programa.</p></div>
-      <nav class="suite-index suite-index--grid" aria-label="Otras familias de aplicaciones">${others.map((item) => `<a class="suite-row" href="${safeUrl(suiteUrl(item))}"><span class="suite-row-name">${e(item.label)}</span><span class="suite-row-icons" aria-hidden="true">${item.ids.slice(0, 5).map((id) => `<img src="${safeUrl(byId[id].icon)}" alt="" width="36" height="36" loading="lazy" decoding="async"/>`).join('')}</span>${icon.arrow}</a>`).join('')}</nav>
+      <nav class="suite-index suite-index--grid" aria-label="Otras familias de aplicaciones">${others.map(suiteRow).join('')}</nav>
     </div></section>`
   });
 }
@@ -630,6 +631,7 @@ function product(app) {
     ? `<section class="section install-section" id="instalacion"><div class="container"><h2 data-reveal>${e(app.install.title)}</h2><p class="iso-intro" data-reveal>${e(app.install.intro)}</p><pre class="code" data-reveal tabindex="0"><code>${app.install.commands.map((line) => e(line)).join('\n')}</code></pre><p class="small-label">Guía completa, actualización y otras distribuciones en ${A(app.repo + '#installation', 'el repositorio', 'text-link', true)}.</p></div></section>`
     : '';
   const others = [...ordered, ...(launcher ? [launcher] : [])].filter((item) => item.id !== app.id);
+  const home = suiteList.find((suite) => suite.ids.includes(app.id));
   return shell({
     title: `${app.name} — ${app.eyebrow} | Nodalia`,
     description: app.description,
@@ -657,7 +659,7 @@ function product(app) {
       ${app.previews.length ? `<section class="section" id="capturas"><div class="container"><h2 data-reveal>Capturas</h2><div class="gallery">${app.previews.map(([url,alt])=>`<figure data-reveal="scale"><a href="${safeUrl(url)}" target="_blank" rel="noopener noreferrer" aria-label="${e(alt)} (abrir imagen completa)"><img src="${safeUrl(url)}" alt="${e(alt)}" loading="lazy" decoding="async"/></a><figcaption>${e(alt)}</figcaption></figure>`).join('')}</div></div><script type="module" src="${gallerySrc}"></script></section>` : ''}
       ${faqBlock(app.faq)}
       <section class="section product-outro" id="codigo"><div class="container"><h2 data-reveal>Forma parte del desarrollo.</h2><p>Consulta el código, los cambios y las publicaciones reales en GitHub. La disponibilidad de paquetes instalables depende del estado de cada aplicación.</p><div class="actions">${A(app.repo,`Explorar repositorio ${icon.arrow}`,'btn btn-primary',true)}${A(`${app.repo}/releases`,'Versiones publicadas','btn btn-secondary',true)}</div></div></section>
-      <section class="section"><div class="container"><h2 data-reveal>Más de Nodalia</h2><div class="more-grid">${others.map((item) => `<a class="more-card" data-reveal href="${safeUrl(item.url)}">${iconImg(item, 'more-icon', 48)}<div><strong>${e(item.name)}</strong><span>${e(item.category)}</span></div>${icon.arrow}</a>`).join('')}</div></div></section>`
+      <section class="section"><div class="container"><h2 data-reveal>Más de Nodalia</h2>${home ? `<div class="more-family">${suiteCard(home)}<nav class="suite-index suite-index--stack" aria-label="Otras familias de aplicaciones">${suiteList.filter((item) => item.id !== home.id).map(suiteRow).join('')}</nav></div>` : `<div class="more-grid">${others.map((item) => `<a class="more-card" data-reveal href="${safeUrl(item.url)}">${iconImg(item, 'more-icon', 48)}<div><strong>${e(item.name)}</strong><span>${e(item.category)}</span></div>${icon.arrow}</a>`).join('')}</div>`}</div></section>`
   });
 }
 // getnodalia.com/aprender/: every tutorial on one page.
