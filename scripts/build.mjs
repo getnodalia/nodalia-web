@@ -128,7 +128,7 @@ const suiteById = familyById;
 const suiteUrl = (suite) => `${brand.portal}/${suite.id}/`;
 const familyOf = (app) => families.find((family) => family.ids.includes(app.id));
 const stageOf = (app) => statusWords[app.statusKind] || statusWords.early;
-const portraits = () => ordered.concat(byId.lumbre ? [] : []).filter(Boolean).map((app) => ({ href: safeUrl(app.icon) }));
+const portraits = () => ordered.filter(Boolean).map((app) => ({ href: safeUrl(app.icon) }));
 const shipped = () => apps.filter((app) => app.statusKind !== 'soon');
 
 const chevronDown = svg('<path d="m6 9 6 6 6-6"/>');
@@ -404,7 +404,7 @@ async function home() {
     </div></section>
     ${storySection()}
     <section class="chapters" id="familias"><div class="container">${secHead('Ocho familias', 'Un taller con ocho mesas de trabajo.', 'Cada familia comparte diseño, atajos y piezas. Cada aplicación dice su estado real antes de que descargues nada.')}</div>
-    ${families.map(chapter).join('')}</section>
+    ${families.map((family, i) => chapter(family, i)).join('')}</section>
     ${compareSection()}
     ${needsSection()}
     ${ecosystemSection()}
