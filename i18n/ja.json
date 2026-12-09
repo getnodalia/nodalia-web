@@ -2339,5 +2339,8 @@
  "Componentes para construir paneles de Home Assistant, el proyecto de Nodalia con más recorrido en la comunidad. Aplicaciones de Nodalia, de código abierto y con el mismo diseño.": "Home Assistant のダッシュボードを作るためのコンポーネント。Nodalia で最もコミュニティに根づいたプロジェクトです。オープンソースで、同じデザインの Nodalia のアプリです。",
  "Aprendizaje — Nodalia": "学習 — Nodalia",
  "Vídeos cortos con las aplicaciones reales y una herramienta para estudiar con tu propia IA. Aplicaciones de Nodalia, de código abierto y con el mismo diseño.": "実際のアプリを使った短い動画と、自分の AI で勉強するためのツール。オープンソースで、同じデザインの Nodalia のアプリです。",
- "Estudiar con tu propia IA.": "自分の AI で勉強する。"
+ "Estudiar con tu propia IA.": "自分の AI で勉強する。",
+ "AVISOS": "通知",
+ "FIRMADOS": "署名済み",
+ "DISCONTINUAS": "破線"
 }

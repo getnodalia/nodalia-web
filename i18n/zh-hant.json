@@ -2339,5 +2339,8 @@
  "Componentes para construir paneles de Home Assistant, el proyecto de Nodalia con más recorrido en la comunidad. Aplicaciones de Nodalia, de código abierto y con el mismo diseño.": "用來建構 Home Assistant 面板的元件，是 Nodalia 在社群中歷時最長的專案。Nodalia 應用程式，開放原始碼，設計一致。",
  "Aprendizaje — Nodalia": "學習 — Nodalia",
  "Vídeos cortos con las aplicaciones reales y una herramienta para estudiar con tu propia IA. Aplicaciones de Nodalia, de código abierto y con el mismo diseño.": "真實應用程式的短影片，以及一個用你自己的 AI 學習的工具。Nodalia 應用程式，開放原始碼，設計一致。",
- "Estudiar con tu propia IA.": "用你自己的 AI 學習。"
+ "Estudiar con tu propia IA.": "用你自己的 AI 學習。",
+ "AVISOS": "通知",
+ "FIRMADOS": "已簽署",
+ "DISCONTINUAS": "虛線"
 }

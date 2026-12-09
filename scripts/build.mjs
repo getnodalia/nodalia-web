@@ -31,7 +31,7 @@ const cssFileName = `styles.${cssHash}.css`;
 const assetVersion = async (name) => createHash('sha256').update(await readFile(path.join(root, 'assets', name))).digest('hex').slice(0, 10);
 const wordmarkSrc = `/nodalia-wordmark.svg?v=${await assetVersion('nodalia-wordmark.svg')}`;
 const wordmarkLightSrc = `/nodalia-wordmark-black.svg?v=${await assetVersion('nodalia-wordmark-black.svg')}`;
-const brandImg = (w, h, lazy = false) => `<img class="logo-on-dark" src="${wordmarkSrc}" alt="Nodalia" width="${w}" height="${h}"${lazy ? ' loading="lazy"' : ''}/><img class="logo-on-light" src="${wordmarkLightSrc}" alt="" width="${w}" height="${h}"${lazy ? ' loading="lazy"' : ''}/>`;
+const brandImg = (w, h, lazy = false) => `<img class="logo-on-dark" src="${wordmarkSrc}" alt="Nodalia" width="${w}" height="${h}"${lazy ? ' loading="lazy"' : ''}/><img class="logo-on-light" src="${wordmarkLightSrc}" alt="Nodalia" width="${w}" height="${h}"${lazy ? ' loading="lazy"' : ''}/>`;
 const faviconSrc = `/favicon.svg?v=${await assetVersion('favicon.svg')}`;
 const i18nSrc = `/i18n.js?v=${await assetVersion('i18n.js')}`;
 // Idioma de la página que se está generando. La plantilla se escribe en español; localize() traduce el resultado.
@@ -305,9 +305,9 @@ const ecosystemFigure = () => `<svg class="plate-svg eco-svg" viewBox="0 0 640 4
   <path class="a-line a-dash a-dim" d="M472 164 472 316M320 70 168 164M320 70 472 164"/>
   <circle class="a-fill3" cx="320" cy="240" r="30"/><circle class="a-ring2" cx="320" cy="240" r="30"/>
   ${[[168, 164, 'Ágora'], [168, 316, 'Hito'], [472, 164, 'Oficina'], [472, 316, 'Ingeniería'], [320, 70, 'Creatividad']].map(([x, y, name]) => `<circle class="a-paper a-ring2" cx="${x}" cy="${y}" r="26"/>${label(x, y + 4, name === 'Ingeniería' ? 'ING' : name === 'Creatividad' ? 'CRE' : name === 'Oficina' ? 'OFI' : name.toUpperCase().slice(0, 3), 'a-label a-ink-label', 'middle')}`).join('')}
-  ${label(320, 246, 'LAUNCHER', 'a-label a-ink-label', 'middle')}
-  ${label(60, 240, 'AVISOS FIRMADOS', 'a-label', 'start')}${label(60, 256, 'HITO → ÁGORA', 'a-label a-dim', 'start')}
-  ${label(580, 240, 'EN EL PLAN', 'a-label', 'end')}${label(580, 256, 'LÍNEAS DISCONTINUAS', 'a-label a-dim', 'end')}
+  ${label(320, 292, 'LAUNCHER', 'a-label a-ink-label', 'middle')}
+  ${label(20, 236, 'AVISOS', 'a-label', 'start')}${label(20, 252, 'FIRMADOS', 'a-label', 'start')}${label(20, 268, 'HITO → ÁGORA', 'a-label a-dim', 'start')}
+  ${label(620, 236, 'EN EL PLAN', 'a-label', 'end')}${label(620, 252, 'DISCONTINUAS', 'a-label a-dim', 'end')}
   ${label(24, 36, 'FIG. 2 — LO QUE ESTÁ CONECTADO Y LO QUE NO', 'a-label')}
 </svg>`;
 const ecosystemSection = () => `<section class="eco" id="ecosistema"><div class="container">
@@ -371,7 +371,7 @@ const communitySection = () => {
       ${A(`mailto:${brand.email}`, 'Escribir al equipo', 'btn btn-secondary')}
       ${brand.coffee ? A(brand.coffee, `${cup}Invitar a un café`, 'btn btn-secondary', true) : ''}
     </div>
-    <div class="author" id="autor" data-reveal><img src="${safeUrl(author.avatar)}" alt="Retrato de ${e(author.name)}" width="96" height="96" loading="lazy" decoding="async"/>
+    <div class="author" id="autor" data-reveal><span class="author-av"><span aria-hidden="true" translate="no">${e(author.name.split(" ").filter((w, i, all) => i === 0 || i === all.length - 1).map((w) => w[0]).join(""))}</span><img src="${safeUrl(author.avatar)}" alt="Retrato de ${e(author.name)}" width="96" height="96" loading="lazy" decoding="async"/></span>
       <div><strong>${e(author.name)}</strong><span class="lab">${e(author.role)}</span><p>${e(author.bio[0])}</p>${A(author.website, `danielmigueltejedor.com ${arrowRight}`, 'text-link', true)}</div></div>
   </div>
 </div></section>`;
