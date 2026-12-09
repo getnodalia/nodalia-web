@@ -22,9 +22,9 @@ const base = `http://127.0.0.1:${server.address().port}/`;
 let browser;
 try { browser = await pw.chromium.launch(); } catch (e) { console.log('layout: no browser, skipped'); server.close(); process.exit(0); }
 
-const open = async (w, h) => {
+const open = async (w, h, path = '') => {
   const page = await browser.newPage({ viewport: { width: w, height: h } });
-  await page.goto(base);
+  await page.goto(base + path);
   await page.waitForTimeout(300);
   return page;
 };
@@ -49,9 +49,14 @@ for (const [w, h] of [[1440, 900], [1920, 1080], [1024, 768]]) {
 // Phones and small tablets, both orientations: no sideways scroll, hero art and pinned story figure visible.
 const sizes = [[320, 568], [375, 667], [390, 844], [430, 932], [768, 1024], [1024, 768], [568, 320], [667, 375], [844, 390], [932, 430]];
 for (const [w, h] of sizes) {
-  const page = await open(w, h);
+  for (const lang of ['', 'ar/']) {
+  const page = await open(w, h, lang);
   const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   assert.ok(over <= 0, `${w}x${h}: horizontal overflow ${over}px`);
+  await page.click('.lang summary');
+  const menu = await box(page, '.lang ul');
+  assert.ok(menu.x >= 0 && menu.x + menu.w <= w + 1, `${w}x${h}: language menu inside the viewport`);
+  await page.click('.lang summary');
   const art = await box(page, '.hero-art');
   assert.ok(art.w > 200 && art.x >= 0 && art.x + art.w <= w + 1, `${w}x${h}: hero art fits the viewport`);
   const top = await box(page, '.story');
@@ -59,6 +64,7 @@ for (const [w, h] of sizes) {
   const fig = await page.evaluate(() => document.querySelector('.story-sticky').getBoundingClientRect());
   assert.ok(fig.top >= 0 && fig.top < 120 && fig.bottom > 0, `${w}x${h}: story figure pinned (top ${fig.top})`);
   await page.close();
+  }
 }
 await browser.close();
 server.close();
