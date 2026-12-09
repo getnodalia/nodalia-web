@@ -8,21 +8,29 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const load = (name) => JSON.parse(readFileSync(path.join(root, 'i18n', name), 'utf8'));
+const loadOptional = (name) => { try { return load(name); } catch { return {}; } };
 
 export const DEFAULT_LOCALE = 'es';
+// code = carpeta de la URL; tag = atributo lang (BCP 47); short = etiqueta del selector; rtl = escritura de derecha a izquierda.
+const L = (code, name, og, short = code.toUpperCase(), tag = code, rtl = false) => ({ code, name, og, short, tag, rtl });
 export const locales = [
-  { code: 'es', name: 'Español', og: 'es_ES' },
-  { code: 'en', name: 'English', og: 'en_US' },
-  { code: 'fr', name: 'Français', og: 'fr_FR' },
-  { code: 'de', name: 'Deutsch', og: 'de_DE' },
-  { code: 'pt', name: 'Português', og: 'pt_PT' },
+  L('es', 'Español', 'es_ES'), L('en', 'English', 'en_US'),
+  L('ar', 'العربية', 'ar_AR', 'AR', 'ar', true), L('bg', 'Български', 'bg_BG'), L('bs', 'Bosanski', 'bs_BA'), L('cs', 'Čeština', 'cs_CZ'),
+  L('da', 'Dansk', 'da_DK'), L('de', 'Deutsch', 'de_DE'), L('fi', 'Suomi', 'fi_FI'), L('fr', 'Français', 'fr_FR'),
+  L('he', 'עברית', 'he_IL', 'HE', 'he', true), L('hu', 'Magyar', 'hu_HU'), L('id', 'Bahasa Indonesia', 'id_ID'), L('it', 'Italiano', 'it_IT'),
+  L('ja', '日本語', 'ja_JP'), L('ka', 'ქართული', 'ka_GE'), L('ko', '한국어', 'ko_KR'), L('nb', 'Norsk bokmål', 'nb_NO'),
+  L('nl', 'Nederlands', 'nl_NL'), L('pl', 'Polski', 'pl_PL'), L('pt-br', 'Português (Brasil)', 'pt_BR', 'PT-BR', 'pt-BR'),
+  L('ro', 'Română', 'ro_RO'), L('ru', 'Русский', 'ru_RU'), L('sr', 'Српски', 'sr_RS', 'SR', 'sr-Cyrl'), L('sv', 'Svenska', 'sv_SE'),
+  L('tr', 'Türkçe', 'tr_TR'), L('uk', 'Українська', 'uk_UA'), L('vi', 'Tiếng Việt', 'vi_VN'),
+  L('zh-hans', '简体中文', 'zh_CN', '简体', 'zh-Hans'), L('zh-hant', '繁體中文', 'zh_TW', '繁體', 'zh-Hant'),
 ];
+export const localeInfo = (code) => locales.find((locale) => locale.code === code);
 export const localeCodes = locales.map((locale) => locale.code);
 export const localePath = (code) => (code === DEFAULT_LOCALE ? '/' : `/${code}/`);
 
 export const keep = new Set(load('keep.json'));
 export const dictionaries = Object.fromEntries(
-  localeCodes.filter((code) => code !== DEFAULT_LOCALE).map((code) => [code, load(`${code}.json`)]),
+  localeCodes.filter((code) => code !== DEFAULT_LOCALE).map((code) => [code, loadOptional(`${code}.json`)]),
 );
 
 const decode = (text) => text.replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&amp;', '&');

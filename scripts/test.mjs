@@ -25,7 +25,7 @@ for (const id of SITES) {
   const dir = dirOf(id);
   const page = await readFile(path.join(dir,'index.html'),'utf8');
   assert.ok(page.includes(`href="/${versionedCss}"`), `Stale or missing CSS reference in ${id}`);
-  assert.match(page,/<html lang="es">/);
+  assert.match(page,/<html lang="es"[ >]/);
   assert.match(page,/rel="canonical"/);
   assert.match(page,/<meta name="description"/);
   assert.match(page,/nodalia-wordmark\.svg/);
@@ -145,13 +145,13 @@ for (const code of i18n.localeCodes.filter((item) => item !== 'es')) {
 for (const id of SITES) {
   const base = baseOf(id);
   const spanish = await readFile(path.join(dirOf(id), 'index.html'), 'utf8');
-  assert.match(spanish, /<html lang="es">/);
+  assert.match(spanish, /<html lang="es"[ >]/);
   assert.ok(spanish.includes('class="lang"') && spanish.includes('nodalia-lang'), `Falta el selector de idioma en ${id}`);
   for (const code of i18n.localeCodes.filter((item) => item !== 'es')) {
     const page = await readFile(path.join(dirOf(id), code, 'index.html'), 'utf8');
-    assert.ok(page.includes(`<html lang="${code}">`), `${id}/${code} sin lang`);
+    assert.ok(page.includes(`<html lang="${i18n.localeInfo(code).tag}" data-locale="${code}"${i18n.localeInfo(code).rtl ? ' dir="rtl"' : ''}>`), `${id}/${code} sin lang`);
     assert.ok(page.includes(`<link rel="canonical" href="${base}/${code}/"/>`), `${id}/${code} sin canonical propio`);
-    for (const other of i18n.localeCodes) assert.ok(page.includes(`hreflang="${other}" href="${base}${i18n.localePath(other)}"`), `${id}/${code} sin alternate ${other}`);
+    for (const other of i18n.localeCodes) assert.ok(page.includes(`hreflang="${i18n.localeInfo(other).tag}" href="${base}${i18n.localePath(other)}"`), `${id}/${code} sin alternate ${other}`);
     assert.ok(page.includes(`hreflang="x-default" href="${base}/"`));
     assert.ok(!/href="https:\/\/getnodalia\.com(?:\/(?:vortia|vinilo|lienzo|forja|pluma|luz|toma|anima|trama|pliego|pulso|agora|letra|celdas|lamina|papel|buzon|hito|codigo|orbe|circuito|abaco|torno|launcher|nodalix))?\/(?:#[^"]*)?"/.test(page.split('<').filter((tag) => !tag.includes('hreflang')).join('<')), `${id}/${code} enlaza a la versión en español`);
     assert.notEqual(page.match(/<h1[^>]*>([^<]*)/)[1], spanish.match(/<h1[^>]*>([^<]*)/)[1], `${id}/${code} con titular sin traducir`);
@@ -206,7 +206,7 @@ for (const id of ['vinilo', 'lienzo', 'forja', 'pluma', 'luz', 'toma', 'anima', 
 assert.ok((await stat(path.join(site, 'app-download.js'))).size > 100);
 // Every product page offers Nodalia Launcher next to its own download, in every language; the Launcher's own page and the OS do not.
 for (const id of SITES.filter((name) => name !== 'portal')) {
-  for (const code of ['', 'en/', 'fr/', 'de/', 'pt/']) {
+  for (const code of ['', ...i18n.localeCodes.filter((name) => name !== 'es').map((name) => `${name}/`)]) {
     const html = await readFile(path.join(dirOf(id), code, 'index.html'), 'utf8');
     const offered = id !== 'launcher' && id !== 'nodalix';
     assert.equal(html.includes('id="instalar-con-launcher"'), offered, `${id}/${code}: oferta de Nodalia Launcher`);

@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { apps, brand, site, repoUrl } from './data.mjs';
-import { DEFAULT_LOCALE, locales, localeCodes, localePath, localize, dictionaries, clientKeys } from './i18n.mjs';
+import { DEFAULT_LOCALE, locales, localeInfo, localeCodes, localePath, localize, dictionaries, clientKeys } from './i18n.mjs';
 import { loadReleases } from './releases.mjs';
 import { choose, combine, detail, kind, megabytes, releasesUrl } from '../assets/app-download.js';
 import { scrollStory } from './scroll-story.mjs';
@@ -183,9 +183,9 @@ const ordered = order.map((id) => byId[id]);
 const cardRgb = { nodalix: '143,184,255', brujula: '95,217,161', vinilo: '185,168,255', vortia: '90,169,255', lienzo: '242,163,184', forja: '232,166,111', pluma: '255,154,87', letra: '108,182,236', celdas: '79,207,125', lamina: '238,125,157', torno: '227,182,90', toma: '234,111,198', anima: '175,173,241', trama: '199,165,242', agora: '92,194,191', pliego: '127,136,242', pulso: '158,219,101', papel: '172,180,193', luz: '255,178,61', buzon: '240,122,110', hito: '108,195,90', codigo: '43,202,169', orbe: '229,170,36', circuito: '222,173,35', abaco: '233,157,192' };
 
 const globe = svg('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 3.9 5.8 3.9 9s-1.3 6.2-3.9 9c-2.6-2.8-3.9-5.8-3.9-9S9.4 5.8 12 3z"/>');
-const langSelect = (base) => `<details class="lang"><summary aria-label="Idioma">${globe}<span>${locale.toUpperCase()}</span></summary><ul>${locales.map(({ code, name }) => `<li><a href="${safeUrl(base + localePath(code).slice(1))}" hreflang="${code}" lang="${code}" data-lang="${code}"${code === locale ? ' aria-current="true"' : ''}>${name}</a></li>`).join('')}</ul></details>`;
+const langSelect = (base) => `<details class="lang"><summary aria-label="Idioma">${globe}<span>${localeInfo(locale).short}</span></summary><ul>${locales.map(({ code, name }) => `<li><a href="${safeUrl(base + localePath(code).slice(1))}" hreflang="${localeInfo(code).tag}" lang="${localeInfo(code).tag}" data-lang="${code}"${code === locale ? ' aria-current="true"' : ''}>${name}</a></li>`).join('')}</ul></details>`;
 // Antes de pintar: guarda el idioma elegido (?hl=) y, solo en la portada en español y sin elección previa, lleva al idioma del navegador.
-const langBoot = () => `<script>(function(){try{var s=${JSON.stringify(localeCodes)},l=location,q=new URLSearchParams(l.search),h=q.get('hl'),k='nodalia-lang';if(h&&s.indexOf(h)!==-1){localStorage.setItem(k,h);q.delete('hl');var r=q.toString();history.replaceState(null,'',l.pathname+(r?'?'+r:'')+l.hash)}var p=localStorage.getItem(k);if(!p&&!/bot|crawl|spider|slurp|lighthouse|preview/i.test(navigator.userAgent)){(navigator.languages||[navigator.language]).some(function(n){var b=String(n||'').slice(0,2).toLowerCase();if(s.indexOf(b)!==-1){p=b;return true}return false})}if(${JSON.stringify(locale)}==='es'&&p&&p!=='es'&&s.indexOf(p)!==-1&&l.pathname==='/')l.replace('/'+p+'/'+l.search+l.hash)}catch(e){}})()</script>`;
+const langBoot = () => `<script>(function(){try{var s=${JSON.stringify(localeCodes)},l=location,q=new URLSearchParams(l.search),h=q.get('hl'),k='nodalia-lang';function m(n){n=String(n||'').toLowerCase().replace('_','-');if(s.indexOf(n)!==-1)return n;var b=n.split('-')[0];if(b==='pt')return 'pt-br';if(b==='zh')return /hant|tw|hk|mo/.test(n)?'zh-hant':'zh-hans';if(b==='no'||b==='nn')return 'nb';if(b==='iw')return 'he';if(b==='in')return 'id';return s.indexOf(b)!==-1?b:null}if(h&&m(h)){localStorage.setItem(k,m(h));q.delete('hl');var r=q.toString();history.replaceState(null,'',l.pathname+(r?'?'+r:'')+l.hash)}var p=m(localStorage.getItem(k));if(!p&&!/bot|crawl|spider|slurp|lighthouse|preview/i.test(navigator.userAgent)){(navigator.languages||[navigator.language]).some(function(n){p=m(n);return !!p})}if(${JSON.stringify(locale)}==='es'&&p&&p!=='es'&&l.pathname==='/')l.replace('/'+p+'/'+l.search+l.hash)}catch(e){}})()</script>`;
 // Tema: sigue al sistema hasta que se elige uno; la elección se guarda y se aplica antes de pintar.
 const themeBoot = `<script>(function(){try{var t=localStorage.getItem('nodalia-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>`;
 const themeToggle = () => `<button type="button" class="theme-toggle" data-theme-toggle aria-label="Cambiar el tema" title="Cambiar el tema"><svg class="i theme-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg><svg class="i theme-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button>`;
@@ -260,12 +260,12 @@ const footer = () => `<footer class="footer"><div class="container">
   <div class="footer-meta"><span>© <span>${new Date().getUTCFullYear()}</span> Nodalia · Creado por ${A(site.author.website, e(site.author.name), '', true)}</span><span>Sin cookies ni analítica propia.</span></div>
 </div></footer>`;
 const shell = ({title, description, canonical, content, accent = '', preview = '', previewAlt = '', active = '', schema = null, scripts = '', identity = false}) => `<!doctype html>
-<html lang="${locale}"><head>
+<html lang="${localeInfo(locale).tag}" data-locale="${locale}"${localeInfo(locale).rtl ? ' dir="rtl"' : ''}><head>
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="nodalia-built-at" content="${builtAt}"/>
 <meta name="theme-color" content="#E4E6EB" media="(prefers-color-scheme: light)"/><meta name="theme-color" content="#0B0C10" media="(prefers-color-scheme: dark)"/><meta name="color-scheme" content="light dark"/>
 <title>${e(title)}</title><meta name="description" content="${e(description)}"/>
 <link rel="canonical" href="${safeUrl(canonical + localePath(locale).slice(1))}"/>
-${locales.map(({ code }) => `<link rel="alternate" hreflang="${code}" href="${safeUrl(canonical + localePath(code).slice(1))}"/>`).join('')}<link rel="alternate" hreflang="x-default" href="${safeUrl(canonical)}"/>
+${locales.map(({ code }) => `<link rel="alternate" hreflang="${localeInfo(code).tag}" href="${safeUrl(canonical + localePath(code).slice(1))}"/>`).join('')}<link rel="alternate" hreflang="x-default" href="${safeUrl(canonical)}"/>
 <meta property="og:type" content="website"/><meta property="og:site_name" content="Nodalia"/><meta property="og:locale" content="${locales.find(({ code }) => code === locale).og}"/>
 <meta property="og:title" content="${e(title)}"/>
 <meta property="og:description" content="${e(description)}"/><meta property="og:url" content="${safeUrl(canonical + localePath(locale).slice(1))}"/>
@@ -780,6 +780,10 @@ async function build(site) {
   locale = DEFAULT_LOCALE;
   clientStrings = null;
   await Promise.all(localeCodes.map((code) => mkdir(path.join(dir, localePath(code).slice(1)), { recursive: true })));
+  // /pt/ was European Portuguese before the site had Brazilian Portuguese: old links land on /pt-br/.
+  const oldPortuguese = `${site === 'portal' ? brand.portal : `${brand.portal}/${site}`}/pt-br/`;
+  await mkdir(path.join(dir, 'pt'), { recursive: true });
+  await writeFile(path.join(dir, 'pt', 'index.html'), `<!doctype html><html lang="pt"><head><meta charset="UTF-8"/><meta http-equiv="refresh" content="0; url=${e(oldPortuguese)}"/><link rel="canonical" href="${e(oldPortuguese)}"/><meta name="robots" content="noindex"/><title>Nodalia</title></head><body><a href="${e(oldPortuguese)}">${e(oldPortuguese)}</a></body></html>\n`, 'utf8');
   if (app?.localScreens.length) await mkdir(path.join(dir, 'screens', app.id), { recursive: true });
   await Promise.all([
     ...pages.map(([code, html]) => writeFile(path.join(dir, localePath(code).slice(1), 'index.html'), html, 'utf8')),
