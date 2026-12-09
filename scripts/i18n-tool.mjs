@@ -13,7 +13,7 @@ const WORK = process.env.I18N_WORK || '/mnt/project-files/i18n/work/web';
 const CORE = ['ar', 'bg', 'bs', 'cs', 'da', 'de', 'fi', 'fr', 'he', 'hu', 'id', 'it', 'ja', 'ka', 'ko', 'nb', 'nl', 'pl', 'pt-br', 'ro', 'ru', 'sr', 'sv', 'tr', 'uk', 'vi', 'zh-hans', 'zh-hant'];
 const json = (file) => JSON.parse(readFileSync(path.join(root, 'i18n', file), 'utf8'));
 const keys = () => Object.keys(json('en.json'));
-const placeholders = (text) => [...text.matchAll(/\{[a-zA-Z0-9_]+\}/g)].map((m) => m[0]).sort().join(',');
+const placeholders = (text) => [...text.matchAll(/\{[a-zA-Z0-9_]+\}/g)].map((m) => m[0]).sort((a, b) => a.localeCompare(b)).join(',');
 const [cmd, arg, extra] = process.argv.slice(2);
 
 const rows = (file) => readFileSync(file, 'utf8').split('\n').filter((l) => l !== '').map((l) => l.split('\t'));
