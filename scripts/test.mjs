@@ -87,7 +87,7 @@ assert.doesNotMatch(portal,/release-strip/);
 assert.match(portal,/suite-index/);
 assert.match(portal,/data-theme-toggle/);
 assert.match(portal,/spotlight/);
-assert.match(portal,/docs\/screenshots\/player\.webp/);
+assert.match(portal,/getnodalia\.com\/vinilo\/screens\/vinilo\/vinilo-songs-dark\.jpg/);
 assert.match(portal,/getnodalia\.com\/lienzo\/screens\/lienzo\/lienzo-editor-dark\.jpg/);
 assert.ok(portal.includes('href="https://getnodalia.com/buzon/"'), 'Buzón sin enlace a su página');
 assert.doesNotMatch(portal,/floating-chip|art-panel|concept-geometry|window-bar/);

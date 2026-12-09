@@ -16,6 +16,18 @@
     "icon": "resources/icons/vortia.png",
     "previews": [
       [
+        "/screens/vortia/vortia-heat-dark.jpg",
+        "Calor en Vortia en el tema oscuro: la conducción de calor en una placa reproducida en el tiempo, con el mapa de temperatura y la condición de cada borde"
+      ],
+      [
+        "/screens/vortia/vortia-stress-light.jpg",
+        "Tensiones en Vortia en el tema claro: una viga en voladizo con su tensión de von Mises y su deformación ampliada, calculadas con el motor de elementos finitos propio"
+      ],
+      [
+        "/screens/vortia/vortia-structures-response-light.jpg",
+        "Estructuras en Vortia: la respuesta en el tiempo de un pórtico ante una carga súbita, con el desplazamiento de un nudo debajo del dibujo"
+      ],
+      [
         "docs/screenshots/new-case-dark.webp",
         "«Nuevo caso» de Vortia: una galería de tarjetas con los iconos CAD, agrupadas por lo que se empieza a dibujar"
       ],
@@ -201,20 +213,20 @@
     "icon": "data/icons/hicolor/512x512/apps/dev.danielmiguelt.Vinilo.png",
     "previews": [
       [
-        "docs/screenshots/player.webp",
-        "El reproductor abierto, teñido con el color de la portada"
+        "/screens/vinilo/vinilo-songs-dark.jpg",
+        "La biblioteca de Vinilo en el tema oscuro: canciones con su portada, la barra lateral plana y el reproductor con los controles centrados"
       ],
       [
-        "docs/screenshots/queue.webp",
-        "La cola dentro del reproductor, en tema claro"
+        "/screens/vinilo/vinilo-discover-light.jpg",
+        "Escuchar ahora en el tema claro: las portadas se agrandan al pasar el ratón, sin degradados ni sombras detrás"
       ],
       [
-        "docs/screenshots/preferences.webp",
-        "Preferencias de Vinilo"
+        "/screens/vinilo/vinilo-album-dark.jpg",
+        "Una página de álbum en el tema oscuro, con un tinte plano de la portada y los botones de reproducir y mezclar"
       ],
       [
-        "docs/screenshots/about.webp",
-        "Acerca de Vinilo"
+        "/screens/vinilo/vinilo-album-light.jpg",
+        "La misma página de álbum en el tema claro, con la lista de canciones debajo"
       ]
     ],
     "features": [
@@ -1302,6 +1314,14 @@
     "icon": "/screens/agora/agora-icon-2.png",
     "previews": [
       [
+        "/screens/agora/agora-channel-dark.jpg",
+        "Ágora en el tema oscuro: un canal de diseño con una imagen que se ve en el propio mensaje, el espacio de trabajo y los canales a la izquierda y los detalles del canal a la derecha"
+      ],
+      [
+        "/screens/agora/agora-channel-light.jpg",
+        "El mismo canal de Ágora en el tema claro"
+      ],
+      [
         "/screens/agora/agora-dark.jpg",
         "Un canal de Ágora en el tema oscuro, con un hilo abierto a la derecha"
       ],
@@ -2283,7 +2303,7 @@
     "previews": [
       [
         "/screens/torno/torno-dark.jpg",
-        "Una placa con un saliente taladrado en Torno, en el tema oscuro, con el árbol del diseño y la línea de tiempo"
+        "Una placa con un saliente taladrado en Torno, en el tema oscuro, con la cinta de herramientas, el Navegador del diseño y el historial"
       ],
       [
         "/screens/torno/torno-light.jpg",
@@ -2765,6 +2785,18 @@
     "icon": "/screens/codigo/codigo-icon-3.png",
     "previews": [
       [
+        "/screens/codigo/codigo-editor-dark.jpg",
+        "Un proyecto de Rust abierto en Código, en el tema oscuro: el código plegable con las líneas que abren el bloque fijas arriba, los paréntesis a juego y las apariciones de la palabra bajo el cursor resaltadas"
+      ],
+      [
+        "/screens/codigo/codigo-editor-light.jpg",
+        "El mismo proyecto en el tema claro, elegido en Preferencias, con la barra lateral de nueve paneles"
+      ],
+      [
+        "/screens/codigo/codigo-search-dark.jpg",
+        "La búsqueda en todo el proyecto con «Reemplazar por» y «Reemplazar todo»: diecisiete resultados en dos archivos, cada uno con su archivo y su línea"
+      ],
+      [
         "/screens/codigo/codigo-quality.jpg",
         "La pestaña Calidad de Código, con la puerta de calidad, los hallazgos ordenados de peor a mejor y el sitio exacto marcado en el editor"
       ],
@@ -3118,6 +3150,14 @@
     "repo": "abaco",
     "icon": "/screens/abaco/abaco-icon-3.png",
     "previews": [
+      [
+        "/screens/abaco/abaco-notebook-dark.jpg",
+        "El cuaderno de Ábaco en el tema oscuro: ecuaciones resueltas en símbolos, una integral y un péndulo amortiguado con deslizadores que redibujan la gráfica al moverlos"
+      ],
+      [
+        "/screens/abaco/abaco-notebook-light.jpg",
+        "El mismo cuaderno de Ábaco en el tema claro, con los deslizadores del péndulo y sus gráficas"
+      ],
       [
         "/screens/abaco/abaco-document-light.jpg",
         "Ábaco en el tema claro con un documento de cálculo abierto: una viga en voladizo en la que cada número lleva su unidad, el esquema de las celdas a la izquierda y el panel de unidades y constantes a la derecha"
