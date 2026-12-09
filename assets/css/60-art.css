@@ -1,0 +1,36 @@
+/* Figures: plain SVG painted by the page's tokens, so each theme draws its own pigments. */
+.plate-svg,.art-svg{display:block;width:100%;height:auto;overflow:visible}
+.plate-svg *,.art-svg *{vector-effect:non-scaling-stroke}
+.a-line,.a-ring,.a-center,.a-hair,.a-grid,.a-guide,.a-groove,.a-edge,.a-wall,.a-hatch path,.a-st1,.a-st2,.a-st3{fill:none;stroke:var(--art-line);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+.a-thick{stroke-width:2.25}
+.a-hair{stroke:var(--art-hair);stroke-width:1}
+.a-grid{stroke:var(--art-grid);stroke-width:1}
+.a-grid-fine{stroke:var(--art-grid)}
+.a-guide{stroke:var(--p1);stroke-width:1;opacity:.35;stroke-dasharray:3 4}
+.a-center{stroke:var(--p2);stroke-width:1;stroke-dasharray:14 3 2 3}
+.a-groove{stroke:var(--art-hair);stroke-width:1}
+.a-wall{stroke-width:3.5;stroke-linejoin:miter}
+.a-edge{stroke:var(--art-hair);stroke-width:1.1}
+.a-dash{stroke-dasharray:5 5}
+.a-st1{stroke:var(--p1)}.a-st2{stroke:var(--p2)}.a-st3{stroke:var(--p3)}
+.a-hatch path{stroke:var(--p1);stroke-width:1;opacity:.7}
+.a-ring{stroke:var(--art-line)}
+.a-ring2{fill:none;stroke:var(--art-line);stroke-width:1.25}
+.a-dim{opacity:.4}
+.a-alpha{opacity:.55}
+.a-fill1{fill:var(--p1)}.a-fill2{fill:var(--p2)}.a-fill3{fill:var(--p3)}.a-fill4{fill:var(--p4)}.a-fill5{fill:var(--p5)}.a-fill6{fill:var(--p6)}
+.a-wash1{fill:var(--p1);opacity:.22}.a-wash3{fill:var(--p3);opacity:.35}
+.a-ink{fill:var(--art-ink)}
+.a-paper{fill:var(--art-paper)}.a-paper2{fill:var(--art-paper2)}
+.a-blend{isolation:isolate}
+.a-blend circle{mix-blend-mode:var(--art-blend);opacity:.82}
+.a-knob{fill:var(--art-paper);stroke:var(--art-line);stroke-width:1.5}
+.a-anchor{fill:var(--art-paper);stroke:var(--art-line);stroke-width:1.5}
+.a-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;fill:var(--art-label)}
+.a-dimtext{fill:var(--p2);font-size:12px;letter-spacing:.02em}
+.a-num{font-family:var(--display);font-size:30px;font-weight:360;fill:var(--art-line)}
+.a-numl{font-size:44px}
+.a-caret{animation:caret 1.1s steps(2) infinite}
+@keyframes caret{50%{opacity:0}}
+.a-glint{opacity:.9}
+@media (prefers-reduced-motion:reduce){.a-caret{animation:none}}

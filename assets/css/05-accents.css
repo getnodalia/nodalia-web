@@ -1,0 +1,30 @@
+body{--accent-l:#086770;--accent-l-rgb:8,103,112;--accent-d:#2CC5D3;--accent-d-rgb:44,197,211;--accent-fill-l:#0A8290;--accent-fill-d:#2CC5D3;--accent-subtle-l:#D8F6F7;--accent-subtle-d:#083A40}
+.accent-azure{--accent-l:#0C52D4;--accent-l-rgb:12,82,212;--accent-d:#8FB4F8;--accent-d-rgb:143,180,248;--accent-fill-l:#236CF9;--accent-fill-d:#8FB4F8;--accent-subtle-l:#EDF1F7;--accent-subtle-d:#072E78}
+.accent-violet{--accent-l:#652FEC;--accent-l-rgb:101,47,236;--accent-d:#B0ACF4;--accent-d-rgb:176,172,244;--accent-fill-l:#775DF0;--accent-fill-d:#B0ACF4;--accent-subtle-l:#F0F0F7;--accent-subtle-d:#381B87}
+.accent-rose{--accent-l:#AC294C;--accent-l-rgb:172,41,76;--accent-d:#F39BA7;--accent-d-rgb:243,155,167;--accent-fill-l:#D83561;--accent-fill-d:#F39BA7;--accent-subtle-l:#F7EFEF;--accent-subtle-d:#63172A}
+.accent-copper{--accent-l:#8D4B1D;--accent-l-rgb:141,75,29;--accent-d:#F3A06C;--accent-d-rgb:243,160,108;--accent-fill-l:#B26027;--accent-fill-d:#F3A06C;--accent-subtle-l:#F7EFEA;--accent-subtle-d:#512A10}
+.accent-orange{--accent-l:#A23B0B;--accent-l-rgb:162,59,11;--accent-d:#FA9C7A;--accent-d-rgb:250,156,122;--accent-fill-l:#CC4C0F;--accent-fill-d:#FA9C7A;--accent-subtle-l:#F8EFEB;--accent-subtle-d:#5D2108}
+.accent-fuchsia{--accent-l:#AC167F;--accent-l-rgb:172,22,127;--accent-d:#F992CF;--accent-d-rgb:249,146,207;--accent-fill-l:#D81CA0;--accent-fill-d:#F992CF;--accent-subtle-l:#F8EEF3;--accent-subtle-d:#620F48}
+.accent-periwinkle{--accent-l:#6236E5;--accent-l-rgb:98,54,229;--accent-d:#AFADF1;--accent-d-rgb:175,173,241;--accent-fill-l:#755FEA;--accent-fill-d:#AFADF1;--accent-subtle-l:#EFF0F7;--accent-subtle-d:#361F83}
+.accent-lilac{--accent-l:#832DC9;--accent-l-rgb:131,45,201;--accent-d:#C7A5F2;--accent-d-rgb:199,165,242;--accent-fill-l:#9F47ED;--accent-fill-d:#C7A5F2;--accent-subtle-l:#F2EFF7;--accent-subtle-d:#4A1A73}
+.accent-indigo{--accent-l:#3B4DD2;--accent-l-rgb:59,77,210;--accent-d:#A1B2E8;--accent-d-rgb:161,178,232;--accent-fill-l:#556DDA;--accent-fill-d:#A1B2E8;--accent-subtle-l:#EFF0F6;--accent-subtle-d:#1E2981}
+.accent-lime{--accent-l:#3E6708;--accent-l-rgb:62,103,8;--accent-d:#7FC729;--accent-d-rgb:127,199,41;--accent-fill-l:#50830A;--accent-fill-d:#7FC729;--accent-subtle-l:#E2F7D2;--accent-subtle-d:#223A07}
+.accent-teal{--accent-l:#0C676B;--accent-l-rgb:12,103,107;--accent-d:#31C6CB;--accent-d-rgb:49,198,203;--accent-fill-l:#108287;--accent-fill-d:#31C6CB;--accent-subtle-l:#D8F6F7;--accent-subtle-d:#093A3C}
+.accent-scarlet{--accent-l:#B51E16;--accent-l-rgb:181,30,22;--accent-d:#F79C8E;--accent-d-rgb:247,156,142;--accent-fill-l:#E4271E;--accent-fill-d:#F79C8E;--accent-subtle-l:#F8EFED;--accent-subtle-d:#68130D}
+.accent-emerald{--accent-l:#1D6A3B;--accent-l-rgb:29,106,59;--accent-d:#49CB78;--accent-d-rgb:73,203,120;--accent-fill-l:#27864B;--accent-fill-d:#49CB78;--accent-subtle-l:#DFF7E4;--accent-subtle-d:#103B20}
+.accent-magenta{--accent-l:#A72E5A;--accent-l-rgb:167,46,90;--accent-d:#F09CB1;--accent-d-rgb:240,156,177;--accent-fill-l:#D13B72;--accent-fill-d:#F09CB1;--accent-subtle-l:#F7EFF0;--accent-subtle-d:#5F1A32}
+.accent-slate{--accent-l:#515D71;--accent-l-rgb:81,93,113;--accent-d:#ACB4C1;--accent-d-rgb:172,180,193;--accent-fill-l:#68768E;--accent-fill-d:#ACB4C1;--accent-subtle-l:#F0F0F2;--accent-subtle-d:#2D3440}
+.accent-amber{--accent-l:#8A4B00;--accent-l-rgb:138,75,0;--accent-d:#FFB23D;--accent-d-rgb:255,178,61;--accent-fill-l:#C26A00;--accent-fill-d:#FFB23D;--accent-subtle-l:#FBF0DC;--accent-subtle-d:#4A2D00}
+.accent-leaf{--accent-l:#286A1C;--accent-l-rgb:40,106,28;--accent-d:#59CB44;--accent-d-rgb:89,203,68;--accent-fill-l:#348624;--accent-fill-d:#59CB44;--accent-subtle-l:#E2F6DE;--accent-subtle-d:#163C0F}
+.accent-gold{--accent-l:#6F5B13;--accent-l-rgb:111,91,19;--accent-d:#D2B137;--accent-d-rgb:210,177,55;--accent-fill-l:#8B7319;--accent-fill-d:#D2B137;--accent-subtle-l:#F7F1DB;--accent-subtle-d:#3E330B}
+.accent-blue{--accent-l:#06657F;--accent-l-rgb:6,101,127;--accent-d:#2AC2EF;--accent-d-rgb:42,194,239;--accent-fill-l:#0780A0;--accent-fill-d:#2AC2EF;--accent-subtle-l:#E6F3F8;--accent-subtle-d:#073948}
+.accent-jade{--accent-l:#076957;--accent-l-rgb:7,105,87;--accent-d:#2BCAA9;--accent-d-rgb:43,202,169;--accent-fill-l:#08856E;--accent-fill-d:#2BCAA9;--accent-subtle-l:#D8F7ED;--accent-subtle-d:#083B31}
+.accent-saffron{--accent-l:#795704;--accent-l-rgb:121,87,4;--accent-d:#E5AA24;--accent-d-rgb:229,170,36;--accent-fill-l:#996E04;--accent-fill-d:#E5AA24;--accent-subtle-l:#F8F0E1;--accent-subtle-d:#443106}
+.accent-terracotta{--accent-l:#8C4028;--accent-l-rgb:140,64,40;--accent-d:#DE8062;--accent-d-rgb:222,128,98;--accent-fill-l:#A8543A;--accent-fill-d:#DE8062;--accent-subtle-l:#FBEEE8;--accent-subtle-d:#3E2016}
+.accent-plum{--accent-l:#9B386D;--accent-l-rgb:155,56,109;--accent-d:#E99DC0;--accent-d-rgb:233,157,192;--accent-fill-l:#C2488A;--accent-fill-d:#E99DC0;--accent-subtle-l:#F6EFF2;--accent-subtle-d:#58203D}
+.accent-green{--accent-l:#076B3C;--accent-l-rgb:7,107,60;--accent-d:#2BCD7A;--accent-d-rgb:43,205,122;--accent-fill-l:#09874D;--accent-fill-d:#2BCD7A;--accent-subtle-l:#DCF7E4;--accent-subtle-d:#083C21}
+
+/* The resolved accent follows the theme, on the page and on any element that sets its own accent. */
+body,[class*="accent-"]{--accent:var(--accent-l);--accent-rgb:var(--accent-l-rgb);--accent-fill:var(--accent-fill-l);--accent-subtle:var(--accent-subtle-l)}
+:root[data-theme=dark] body,:root[data-theme=dark] [class*="accent-"],.is-dark,.is-dark [class*="accent-"]{--accent:var(--accent-d);--accent-rgb:var(--accent-d-rgb);--accent-fill:var(--accent-fill-d);--accent-subtle:var(--accent-subtle-d)}
+@media (prefers-color-scheme:dark){:root:not([data-theme]) body,:root:not([data-theme]) [class*="accent-"]{--accent:var(--accent-d);--accent-rgb:var(--accent-d-rgb);--accent-fill:var(--accent-fill-d);--accent-subtle:var(--accent-subtle-d)}}
