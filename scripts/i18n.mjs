@@ -37,7 +37,7 @@ const decode = (text) => text.replaceAll('&lt;', '<').replaceAll('&gt;', '>').re
 const encode = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
 const hasWords = (text) => /\p{L}{2,}/u.test(text);
 
-const TEXT_ATTRIBUTES = ['alt', 'aria-label', 'title'];
+const TEXT_ATTRIBUTES = ['alt', 'aria-label', 'title', 'placeholder'];
 const META_CONTENT = /(?:name="description"|property="og:(?:title|description|image:alt)")/;
 const SKIPPED_ELEMENTS = new Set(['script', 'style', 'code', 'pre']);
 // The portal or a product page (getnodalia.com/<id>/), with an optional anchor: linked in the reader's language.

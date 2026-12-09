@@ -1,0 +1,48 @@
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 24px);-webkit-text-size-adjust:100%;background:var(--bg)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;min-height:100vh;font-family:var(--sans);font-size:17px;line-height:1.62;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-variant-emoji:text;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img,svg,video{max-width:100%}
+img{display:block}
+h1,h2,h3,h4,p,figure,dl,dd,ul,ol,blockquote{margin:0}
+ul,ol{padding:0;list-style:none}
+h1,h2,h3,h4{font-family:var(--display);font-weight:360;line-height:1.02;letter-spacing:-.028em;color:var(--ink);text-wrap:balance;font-optical-sizing:auto}
+p{text-wrap:pretty}
+code,kbd,pre{font-family:var(--mono);font-size:.9em}
+::selection{background:var(--signal-fill);color:var(--on-signal)}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:var(--r-2)}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.visually-hidden:focus{position:fixed;top:12px;left:12px;z-index:200;width:auto;height:auto;clip-path:none;padding:10px 16px;background:var(--ink);color:var(--on-ink);border-radius:var(--r-2)}
+.container{width:min(var(--max),calc(100% - var(--gut) * 2));margin-inline:auto}
+.i{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.i-fill{fill:currentColor!important;stroke:none!important}
+/* Mono labels: captions, plate numbers, metadata. */
+.lab,.kicker,.eyebrow{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;line-height:1.5;color:var(--soft)}
+.kicker,.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--signal)}
+.kicker::before,.eyebrow::before{content:"";width:22px;height:1px;background:currentColor}
+.lede{font-size:clamp(18px,1.5vw,21px);line-height:1.6;color:var(--text);max-width:58ch}
+.measure{max-width:62ch}
+/* Buttons: rectangular, direct. The primary one is ink; the quiet one is a rule with an arrow. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border:1px solid var(--ink);border-radius:var(--r-1);background:transparent;color:var(--ink);font:500 15px/1.2 var(--sans);letter-spacing:.005em;cursor:pointer;transition:background .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease),transform .2s var(--ease)}
+.btn:hover{background:rgb(var(--fg) / .06)}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--ink);color:var(--on-ink)}
+.btn-primary:hover{background:var(--signal);border-color:var(--signal);color:var(--on-signal)}
+.btn-secondary{border-color:var(--line-2)}
+.btn .i{width:16px;height:16px}
+.btn-sm{min-height:40px;padding:8px 16px;font-size:14px}
+.text-link{display:inline-flex;align-items:center;gap:8px;font-weight:500;font-size:15px;color:var(--ink);border-bottom:1px solid var(--line-2);padding-bottom:2px;transition:color .2s,border-color .2s}
+.text-link:hover{color:var(--signal);border-color:var(--signal)}
+.text-link .i{width:14px;height:14px}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip,.pill{display:inline-flex;align-items:center;padding:5px 10px;border:1px solid var(--line);border-radius:var(--r-1);font-family:var(--mono);font-size:12px;line-height:1.4;color:var(--text)}
+.rule{border:0;border-top:1px solid var(--line);margin:0}
+[hidden]{display:none!important}
+/* Status mark: a small dot and its word, never a badge. */
+.status{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--soft)}
+.status[data-kind=early]::before{background:var(--p3)}
+.status[data-kind=active]::before{background:var(--p6)}
+.status[data-kind=soon]::before{background:transparent;border:1.5px solid var(--soft)}
