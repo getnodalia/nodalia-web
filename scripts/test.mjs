@@ -25,7 +25,7 @@ for (const id of SITES) {
   const dir = dirOf(id);
   const page = await readFile(path.join(dir,'index.html'),'utf8');
   assert.ok(page.includes(`href="/${versionedCss}"`), `Stale or missing CSS reference in ${id}`);
-  assert.match(page,/<html lang="es">/);
+  assert.match(page,/<html lang="es"[ >]/);
   assert.match(page,/rel="canonical"/);
   assert.match(page,/<meta name="description"/);
   assert.match(page,/nodalia-wordmark\.svg/);
@@ -58,7 +58,7 @@ for (const [id, apps] of Object.entries(SUITES)) {
   assert.ok(html.includes(`<link rel="canonical" href="https://getnodalia.com/${id}/"/>`), `${id}: canonical`);
   assert.match(html, /class="suite-title"/);
   assert.ok(html.includes('id="launcher-download-config"') && html.includes('id="aplicaciones"'), `${id}: sin Launcher o aplicaciones`);
-  assert.equal((html.match(/class="app-tile /g) ?? []).length, apps.length, `${id}: una tarjeta por app`);
+  assert.equal((html.match(/class="feature-row /g) ?? []).length, apps.length, `${id}: una fila por app`);
   for (const app of apps) assert.ok(html.includes(`href="https://getnodalia.com/${app}/"`), `${id} sin enlace a ${app}`);
   assert.ok(sitemap.includes(`<loc>https://getnodalia.com/${id}/</loc>`), `${id} no está en el sitemap`);
   assert.ok((await readFile(path.join(site, id, 'en', 'index.html'), 'utf8')).includes('lang="en"'), `${id}: sin versión en inglés`);
@@ -87,7 +87,7 @@ assert.doesNotMatch(portal,/release-strip/);
 assert.match(portal,/suite-index/);
 assert.match(portal,/data-theme-toggle/);
 assert.match(portal,/spotlight/);
-assert.match(portal,/docs\/screenshots\/player\.webp/);
+assert.match(portal,/getnodalia\.com\/vinilo\/screens\/vinilo\/vinilo-songs-dark\.jpg/);
 assert.match(portal,/getnodalia\.com\/lienzo\/screens\/lienzo\/lienzo-editor-dark\.jpg/);
 assert.ok(portal.includes('href="https://getnodalia.com/buzon/"'), 'Buzón sin enlace a su página');
 assert.doesNotMatch(portal,/floating-chip|art-panel|concept-geometry|window-bar/);
@@ -145,7 +145,7 @@ for (const code of i18n.localeCodes.filter((item) => item !== 'es')) {
 for (const id of SITES) {
   const base = baseOf(id);
   const spanish = await readFile(path.join(dirOf(id), 'index.html'), 'utf8');
-  assert.match(spanish, /<html lang="es">/);
+  assert.match(spanish, /<html lang="es"[ >]/);
   assert.ok(spanish.includes('class="lang"') && spanish.includes('nodalia-lang'), `Falta el selector de idioma en ${id}`);
   for (const code of i18n.localeCodes.filter((item) => item !== 'es')) {
     const page = await readFile(path.join(dirOf(id), code, 'index.html'), 'utf8');
@@ -165,7 +165,7 @@ assert.equal(JSON.parse(vortiaDe.match(/<script type="application\/json" id="i18
 assert.equal(i18n.translateHtml('<p title="Hola mundo">Hola <b>mundo</b></p><code>Hola</code>', 'en', { lookup: (key) => ({ 'Hola mundo': 'Hello world', Hola: 'Hello', mundo: 'world' })[key] }), '<p title="Hello world">Hello <b>world</b></p><code>Hola</code>');
 assert.equal(i18n.translateHtml('<b translate="no">Luz</b> <i>Luz</i>', 'en', { lookup: (key) => ({ Luz: 'Light' })[key] }), '<b translate="no">Luz</b> <i>Light</i>');
 const portalEn = await readFile(path.join(root, 'dist/portal/en/index.html'), 'utf8');
-assert.ok(portalEn.includes('<strong translate="no">Luz</strong>'), 'El nombre de la app Luz no debe traducirse');
+assert.ok(portalEn.includes('translate="no">Luz</'), 'El nombre de la app Luz no debe traducirse');
 const clientI18n = await import('../assets/i18n.js');
 assert.equal(clientI18n.t('Descargar {type}', { type: 'DMG' }), 'Descargar DMG');
 const releasesModule = await import('../assets/releases.js');
