@@ -313,8 +313,16 @@ const appRow = (app) => {
     <span class="app-row-text"><strong translate="no">${e(app.name)}</strong><span>${e(headlines[app.id])}</span></span>
     <span class="app-row-meta">${release ? `<b class="app-row-version" data-release="${e(app.repoName)}">${e(release.tag_name)}</b>` : ''}</span>${icon.arrow}</a></li>`;
 };
-const suiteIsland = (suite) => `<div class="suite-island" id="${e(suite.id)}"><header class="suite-island-head"><div><h3>${e(suite.label)}</h3><p>${e(suite.blurb)}</p></div>${A(suiteUrl(suite), `Ver la familia ${icon.arrow}`, 'text-link')}</header>
-  <ul class="app-rows">${suite.ids.map((id) => appRow(byId[id])).join('')}</ul></div>`;
+// Home: one island per family, its apps as pills and the flagship's screenshot. The full rows live on the family pages.
+const suiteCard = (suite) => {
+  const members = suite.ids.map((id) => byId[id]);
+  const shown = members.find((app) => app.previews.length);
+  return `<article class="suite-card suite-island" id="${e(suite.id)}" data-reveal style="--card-rgb:${e(cardRgb[(shown || members[0]).id])}">
+    <header class="suite-card-head"><h3>${A(suiteUrl(suite), e(suite.label), 'suite-card-title')}</h3><p>${e(suite.blurb)}</p></header>
+    <ul class="suite-card-apps">${members.map((app) => `<li><a class="app-pill accent-${e(app.accent)}" href="${safeUrl(app.url)}"><img src="${safeUrl(app.icon)}" alt="" width="28" height="28" loading="lazy" decoding="async"/><span translate="no">${e(app.name)}</span>${releases[app.repoName] ? `<b class="app-pill-version" data-release="${e(app.repoName)}">${e(releases[app.repoName].tag_name)}</b>` : ''}</a></li>`).join('')}</ul>
+    ${shown ? `<div class="suite-card-shot" aria-hidden="true"><img src="${previewUrl(shown)}" alt="" loading="lazy" decoding="async"/></div>` : ''}
+  </article>`;
+};
 const suiteIndex = `<nav class="suite-index" aria-label="Familias de aplicaciones">${suiteList.map((suite) => `<a class="suite-row" href="${safeUrl(suiteUrl(suite))}"><span class="suite-row-name">${e(suite.label)}</span><span class="suite-row-icons" aria-hidden="true">${suite.ids.slice(0, 5).map((id) => `<img src="${safeUrl(byId[id].icon)}" alt="" width="36" height="36" loading="lazy" decoding="async"/>`).join('')}</span>${icon.arrow}</a>`).join('')}</nav>`;
 
 async function home() {
@@ -332,7 +340,7 @@ async function home() {
   // Only apps with a published screenshot rotate in the hero; the rest still get their tile and page.
   const showcased = ordered.filter((app) => app.previews.length);
   const modeApps = ['lienzo', 'toma', 'torno'].map((id) => byId[id]);
-  const facts = [[suiteList.reduce((n, suite) => n + suite.ids.length, 0), 'productos'], [5, 'idiomas'], [0, 'cookies ni rastreadores']];
+  const facts = [[suiteList.reduce((n, suite) => n + suite.ids.length, 0), 'productos'], [locales.length, 'idiomas'], [0, 'cookies ni rastreadores']];
   return shell({
     title: 'Nodalia — Nodalix OS, aplicaciones de escritorio y Home Assistant',
     description: 'Nodalia crea Nodalix OS, Brújula, Vinilo, Vortia, Lienzo, Forja, Torno, Pluma, Luz, Toma, Ánima, Trama, Pliego, Pulso, Ágora, Letra, Celdas, Lámina, Papel, Buzón, Hito y Nodalia Cards: software independiente para Linux, el escritorio y Home Assistant, desarrollado en público por Daniel Miguel Tejedor.',
@@ -342,13 +350,11 @@ async function home() {
     active: 'portal',
     scripts: `<script type="module" src="/releases.js?v=${await assetVersion('releases.js')}"></script>`,
     schema: [{'@type':'Organization',name:brand.name,url:brand.portal,logo:`${brand.portal}/logo.svg`,email:brand.email,sameAs:[brand.github, brand.instagram, brand.x],founder:{'@type':'Person',name:site.author.name,url:site.author.website,sameAs:[brand.github]}}, faqSchema(site.faq)],
-    content: `<section class="home-hero"><div class="container hero-split">
-      <div class="hero-copy-block">
+    content: `<section class="home-hero home-v4"><div class="container hero-center">
         <h1 class="hero-title" data-reveal>Software que se siente propio.</h1>
         <p class="hero-lead" data-reveal>Nodalia crea un sistema operativo Linux y aplicaciones de escritorio para escuchar, crear y simular. Software nativo, hecho con cuidado y desarrollado en público.</p>
         <div class="actions" data-reveal>${A(`${brand.portal}/#aplicaciones`, 'Explorar productos', 'btn btn-primary')}${A(nodalix.url, `Descubrir Nodalix OS ${icon.arrow}`, 'btn btn-secondary')}</div>
-      </div>
-      ${suiteIndex}
+        ${suiteIndex}
     </div>
     <div class="container"><div class="hero-stage showcase" data-showcase aria-label="Capturas de las aplicaciones de Nodalia">
       <div class="showcase-tabs" role="tablist" aria-label="Productos de Nodalia">${showcased.map((app, i) => `<button type="button" role="tab" class="showcase-tab" aria-selected="${i === 0}" data-slide="${i}" style="--tab-rgb:${e(cardRgb[app.id])}"><img src="${safeUrl(app.icon)}" alt="" width="24" height="24" decoding="async"/><span>${e(app.name)}</span><i class="showcase-progress" aria-hidden="true"></i></button>`).join('')}</div>
@@ -358,7 +364,7 @@ async function home() {
     <p class="portraits-note container">Cada icono es un personaje histórico ligado a lo que hace la aplicación.</p>
     <section class="catalogue" id="aplicaciones"><div class="container">
       <div class="section-head"><div data-reveal><h2 data-reveal>Veinticinco ideas.<br/>Una forma de hacerlas.</h2></div><p data-reveal>Un sistema operativo y veinticuatro aplicaciones, ordenadas por familias. Cada familia comparte diseño, atajos y piezas, y cada aplicación indica su estado real antes de que descargues nada.</p></div>
-      <div class="suite-islands">${suiteList.map(suiteIsland).join('')}</div>
+      <div class="suite-bento">${suiteList.map(suiteCard).join('')}</div>
     </div></section>
     <section class="section launcher-band" id="launcher"><div class="container">${launcherOffer()}</div></section>
     <section class="modes" id="modos"><div class="container">
@@ -413,7 +419,7 @@ async function home() {
     </div></section>
     <section class="values" id="principios"><div class="container">
       <div class="section-head"><div data-reveal><h2 data-reveal>Cómo hacemos software.</h2></div><p data-reveal>Tres compromisos que se aplican a todos los proyectos de Nodalia, desde el sistema operativo hasta la aplicación más pequeña.</p></div>
-      <ul class="principles">${values.map(([, h, d]) => `<li data-reveal data-focus><h3>${e(h)}</h3><p>${e(d)}</p></li>`).join('')}</ul>
+      <ul class="principles principles--cards">${values.map(([mark, h, d]) => `<li data-reveal><span class="principle-mark" aria-hidden="true">${mark}</span><h3>${e(h)}</h3><p>${e(d)}</p></li>`).join('')}</ul>
     </div></section>
     <section class="section author" id="autor"><div class="container author-layout">
       <div class="author-card" data-reveal="left"><img src="${safeUrl(author.avatar)}" alt="Retrato de ${e(author.name)}" width="120" height="120" loading="lazy" decoding="async"/><strong>${e(author.name)}</strong><span>${e(author.role)}</span>
