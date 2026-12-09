@@ -58,7 +58,7 @@ for (const [id, apps] of Object.entries(SUITES)) {
   assert.ok(html.includes(`<link rel="canonical" href="https://getnodalia.com/${id}/"/>`), `${id}: canonical`);
   assert.match(html, /class="suite-title"/);
   assert.ok(html.includes('id="launcher-download-config"') && html.includes('id="aplicaciones"'), `${id}: sin Launcher o aplicaciones`);
-  assert.equal((html.match(/class="app-tile /g) ?? []).length, apps.length, `${id}: una tarjeta por app`);
+  assert.equal((html.match(/class="feature-row /g) ?? []).length, apps.length, `${id}: una fila por app`);
   for (const app of apps) assert.ok(html.includes(`href="https://getnodalia.com/${app}/"`), `${id} sin enlace a ${app}`);
   assert.ok(sitemap.includes(`<loc>https://getnodalia.com/${id}/</loc>`), `${id} no está en el sitemap`);
   assert.ok((await readFile(path.join(site, id, 'en', 'index.html'), 'utf8')).includes('lang="en"'), `${id}: sin versión en inglés`);
