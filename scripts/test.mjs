@@ -149,9 +149,9 @@ for (const id of SITES) {
   assert.ok(spanish.includes('class="lang"') && spanish.includes('nodalia-lang'), `Falta el selector de idioma en ${id}`);
   for (const code of i18n.localeCodes.filter((item) => item !== 'es')) {
     const page = await readFile(path.join(dirOf(id), code, 'index.html'), 'utf8');
-    assert.ok(page.includes(`<html lang="${code}">`), `${id}/${code} sin lang`);
+    assert.ok(page.includes(`<html lang="${i18n.localeInfo(code).tag}" data-locale="${code}"${i18n.localeInfo(code).rtl ? ' dir="rtl"' : ''}>`), `${id}/${code} sin lang`);
     assert.ok(page.includes(`<link rel="canonical" href="${base}/${code}/"/>`), `${id}/${code} sin canonical propio`);
-    for (const other of i18n.localeCodes) assert.ok(page.includes(`hreflang="${other}" href="${base}${i18n.localePath(other)}"`), `${id}/${code} sin alternate ${other}`);
+    for (const other of i18n.localeCodes) assert.ok(page.includes(`hreflang="${i18n.localeInfo(other).tag}" href="${base}${i18n.localePath(other)}"`), `${id}/${code} sin alternate ${other}`);
     assert.ok(page.includes(`hreflang="x-default" href="${base}/"`));
     assert.ok(!/href="https:\/\/getnodalia\.com(?:\/(?:vortia|vinilo|lienzo|forja|pluma|luz|toma|anima|trama|pliego|pulso|agora|letra|celdas|lamina|papel|buzon|hito|codigo|orbe|circuito|abaco|torno|launcher|nodalix))?\/(?:#[^"]*)?"/.test(page.split('<').filter((tag) => !tag.includes('hreflang')).join('<')), `${id}/${code} enlaza a la versión en español`);
     assert.notEqual(page.match(/<h1[^>]*>([^<]*)/)[1], spanish.match(/<h1[^>]*>([^<]*)/)[1], `${id}/${code} con titular sin traducir`);

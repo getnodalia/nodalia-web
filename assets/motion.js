@@ -213,7 +213,7 @@ export function setupLanguage(doc = document, storage = localStorage, here = loc
   doc.addEventListener('keydown', (event) => { if (event.key === 'Escape') menu.open = false; });
   let chosen = null;
   try { chosen = storage.getItem(KEY); } catch { /* sin almacenamiento */ }
-  if (!chosen || chosen !== doc.documentElement.lang) return;
+  if (!chosen || chosen !== (doc.documentElement.dataset.locale || doc.documentElement.lang)) return;
   for (const link of doc.querySelectorAll('a[href^="https://"]')) {
     if (link.closest('.lang')) continue;
     const url = new URL(link.href);
