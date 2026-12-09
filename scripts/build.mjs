@@ -319,7 +319,7 @@ const suiteCard = (suite) => {
   const shown = members.find((app) => app.previews.length);
   return `<article class="suite-card suite-island" id="${e(suite.id)}" data-reveal style="--card-rgb:${e(cardRgb[(shown || members[0]).id])}">
     <header class="suite-card-head"><h3>${A(suiteUrl(suite), e(suite.label), 'suite-card-title')}</h3><p>${e(suite.blurb)}</p></header>
-    <ul class="suite-card-apps">${members.map((app) => `<li><a class="app-pill accent-${e(app.accent)}" href="${safeUrl(app.url)}"><img src="${safeUrl(app.icon)}" alt="" width="28" height="28" loading="lazy" decoding="async"/><span translate="no">${e(app.name)}</span></a></li>`).join('')}</ul>
+    <ul class="suite-card-apps">${members.map((app) => `<li><a class="app-pill accent-${e(app.accent)}" href="${safeUrl(app.url)}"><img src="${safeUrl(app.icon)}" alt="" width="28" height="28" loading="lazy" decoding="async"/><span translate="no">${e(app.name)}</span>${releases[app.repoName] ? `<b class="app-pill-version" data-release="${e(app.repoName)}">${e(releases[app.repoName].tag_name)}</b>` : ''}</a></li>`).join('')}</ul>
     ${shown ? `<div class="suite-card-shot" aria-hidden="true"><img src="${previewUrl(shown)}" alt="" loading="lazy" decoding="async"/></div>` : ''}
   </article>`;
 };

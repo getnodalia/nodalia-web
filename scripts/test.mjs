@@ -165,7 +165,7 @@ assert.equal(JSON.parse(vortiaDe.match(/<script type="application\/json" id="i18
 assert.equal(i18n.translateHtml('<p title="Hola mundo">Hola <b>mundo</b></p><code>Hola</code>', 'en', { lookup: (key) => ({ 'Hola mundo': 'Hello world', Hola: 'Hello', mundo: 'world' })[key] }), '<p title="Hello world">Hello <b>world</b></p><code>Hola</code>');
 assert.equal(i18n.translateHtml('<b translate="no">Luz</b> <i>Luz</i>', 'en', { lookup: (key) => ({ Luz: 'Light' })[key] }), '<b translate="no">Luz</b> <i>Light</i>');
 const portalEn = await readFile(path.join(root, 'dist/portal/en/index.html'), 'utf8');
-assert.ok(portalEn.includes('<strong translate="no">Luz</strong>'), 'El nombre de la app Luz no debe traducirse');
+assert.ok(portalEn.includes('translate="no">Luz</'), 'El nombre de la app Luz no debe traducirse');
 const clientI18n = await import('../assets/i18n.js');
 assert.equal(clientI18n.t('Descargar {type}', { type: 'DMG' }), 'Descargar DMG');
 const releasesModule = await import('../assets/releases.js');
