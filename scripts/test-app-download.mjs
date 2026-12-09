@@ -4,7 +4,7 @@ import { slim } from './releases.mjs';
 
 // The download button shared by Vinilo, Lienzo and every app with installers.
 const dl = (repo, tag, name, size = 1) => ({ name, size, browser_download_url: `https://github.com/getnodalia/${repo}/releases/download/${tag}/${name}` });
-const vinilo = { repo: 'vinilo', patterns: { linux: '^Vinilo-.+-x86_64\\.AppImage$', mac: '^Vinilo-(?!.*-nodalia-).+-macos-(arm64|universal)\\.dmg$', macAlt: '^Vinilo-.+-nodalia-macos-(arm64|universal)\\.dmg$' } };
+const vinilo = { repo: 'vinilo', patterns: { linux: '^Vinilo-.+-x86_64\\.AppImage$', mac: '^Vinilo-(?!.*-native-).+-macos-(arm64|universal)\\.dmg$' } };
 const lienzo = { repo: 'lienzo', patterns: { linux: '^lienzo-.+-linux-x86_64\\.AppImage$', mac: '^lienzo-.+-macos-(arm64|universal)\\.dmg$', windows: '^lienzo-.+-windows-x64\\.msi$' } };
 const v2 = {
   tag_name: 'v2.0.0',
@@ -12,7 +12,7 @@ const v2 = {
   assets: [dl('vinilo', 'v2.0.0', 'vinilo_2.0.0_amd64.deb'), dl('vinilo', 'v2.0.0', 'Vinilo-2.0.0-x86_64.AppImage', 310970872), dl('vinilo', 'v2.0.0', 'Vinilo-2.0.0-macos-arm64.dmg', 171563827)],
 };
 
-// Two Mac editions: the button offers Vinilo Native, the section lists both.
+// Releases up to 0.3.0 carried a second Mac edition, Vinilo Native. Only Vinilo Nodalia is ever offered.
 const v01 = {
   tag_name: 'v0.1.0',
   html_url: 'https://github.com/getnodalia/vinilo/releases/tag/v0.1.0',
@@ -22,9 +22,9 @@ const v01 = {
     dl('vinilo', 'v0.1.0', 'Vinilo-0.1.0-nodalia-macos-arm64.dmg', 170),
   ],
 };
-assert.equal(choose(v01, vinilo, 'mac', 'arm').asset.name, 'Vinilo-0.1.0-native-macos-arm64.dmg');
-assert.equal(choose(v01, vinilo, 'mac', 'arm').found.macAlt.name, 'Vinilo-0.1.0-nodalia-macos-arm64.dmg');
-assert.equal(kind('macAlt', choose(v01, vinilo, 'mac', 'arm').found.macAlt), 'DMG · Apple Silicon');
+assert.equal(choose(v01, vinilo, 'mac', 'arm').asset.name, 'Vinilo-0.1.0-nodalia-macos-arm64.dmg');
+assert.equal(choose(v01, vinilo, 'mac', 'arm').found.macAlt, null);
+assert.equal(kind('mac', choose(v01, vinilo, 'mac', 'arm').found.mac), 'DMG · Apple Silicon');
 
 // Linux gets the penguin and the AppImage; a Mac the apple and the DMG.
 let c = choose(v2, vinilo, 'linux', 'x86');
@@ -72,9 +72,8 @@ c = choose(merged, vinilo, 'linux', 'x86');
 assert.equal(c.asset.name, 'Vinilo-0.1.1-x86_64.AppImage');
 assert.equal(c.version, 'v0.1.1');
 c = choose(merged, vinilo, 'mac', 'arm');
-assert.equal(c.asset.name, 'Vinilo-0.1.2-native-macos-arm64.dmg');
+assert.equal(c.asset.name, 'Vinilo-0.1.2-nodalia-macos-arm64.dmg');
 assert.equal(c.version, 'v0.1.2');
-assert.equal(choose(merged, vinilo, 'mac', 'arm').found.macAlt.name, 'Vinilo-0.1.2-nodalia-macos-arm64.dmg');
 // One release, or releases that carry everything, are left as they are.
 assert.equal(combine([v011], vinilo), v011);
 assert.equal(combine(v011, vinilo), v011);
@@ -114,10 +113,10 @@ const v21 = { ...v2, tag_name: 'v2.1.0', html_url: 'https://github.com/getnodali
   assert.match(listed, /\/repos\/getnodalia\/vinilo\/releases\?per_page=\d+$/);
   assert.match(q.els['app-primary-download'].href, /v0\.1\.1\/Vinilo-0\.1\.1-x86_64\.AppImage$/);
   assert.equal(q.els['app-release-version'].textContent, 'v0.1.1');
-  assert.match(q.els['app-card-mac'].href, /v0\.1\.2\/Vinilo-0\.1\.2-native-macos-arm64\.dmg$/);
+  assert.match(q.els['app-card-mac'].href, /v0\.1\.2\/Vinilo-0\.1\.2-nodalia-macos-arm64\.dmg$/);
   q = page({ ...vinilo, release: v011 }, mac1);
   await bootAppDownload({ document: q.doc, navigator: q.nav, fetch: list });
-  assert.match(q.els['app-primary-download'].href, /v0\.1\.2\/Vinilo-0\.1\.2-native-macos-arm64\.dmg$/);
+  assert.match(q.els['app-primary-download'].href, /v0\.1\.2\/Vinilo-0\.1\.2-nodalia-macos-arm64\.dmg$/);
   assert.match(q.els['app-card-linux'].href, /v0\.1\.1\/Vinilo-0\.1\.1-x86_64\.AppImage$/);
 }
 // A page built within the last hours already carries the latest release: GitHub's API is not asked,
