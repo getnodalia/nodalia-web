@@ -2127,3 +2127,7 @@ h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
   .more-family{grid-template-columns:1fr}
   .feature-grid>.feature:first-child:nth-last-child(3n+1),.feature-grid>.feature:last-child:nth-child(3n+1),.feature-grid>.feature:first-child:nth-last-child(3n+2){grid-column:auto}
 }
+
+/* CJK headings break at phrase boundaries, not inside words */
+:lang(ja) :is(h1,h2,h3),:lang(zh-Hans) :is(h1,h2,h3),:lang(zh-Hant) :is(h1,h2,h3),:lang(ko) :is(h1,h2,h3){word-break:auto-phrase;text-wrap:balance}
+:lang(ko) :is(h1,h2,h3,p){word-break:keep-all}

@@ -206,7 +206,7 @@ for (const id of ['vinilo', 'lienzo', 'forja', 'pluma', 'luz', 'toma', 'anima', 
 assert.ok((await stat(path.join(site, 'app-download.js'))).size > 100);
 // Every product page offers Nodalia Launcher next to its own download, in every language; the Launcher's own page and the OS do not.
 for (const id of SITES.filter((name) => name !== 'portal')) {
-  for (const code of ['', 'en/', 'fr/', 'de/', 'pt/']) {
+  for (const code of ['', ...i18n.localeCodes.filter((name) => name !== 'es').map((name) => `${name}/`)]) {
     const html = await readFile(path.join(dirOf(id), code, 'index.html'), 'utf8');
     const offered = id !== 'launcher' && id !== 'nodalix';
     assert.equal(html.includes('id="instalar-con-launcher"'), offered, `${id}/${code}: oferta de Nodalia Launcher`);

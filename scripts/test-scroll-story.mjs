@@ -23,7 +23,7 @@ assert.equal(storyCut(.9, 'vinilo'), 1);
 
 // The home page is an index of suites now; the guided demonstrations live on the product pages.
 for (const site of ['brujula', 'vortia', 'vinilo', 'lienzo', 'forja', 'pluma', 'luz', 'toma', 'anima', 'trama', 'pliego', 'pulso', 'agora', 'letra', 'celdas', 'lamina', 'papel', 'buzon', 'hito', 'codigo', 'orbe', 'circuito', 'abaco', 'torno', 'launcher', 'nodalix']) {
-  for (const locale of ['', 'en/', 'fr/', 'de/', 'pt/']) {
+  for (const locale of ['', 'en/', 'fr/', 'de/', 'pt-br/', 'ja/', 'ar/']) {
     const page = await readFile(new URL(`../dist/portal/${site}/${locale}index.html`, import.meta.url), 'utf8');
     const story = page.match(/<section id="demostracion"[\s\S]*?<\/section>/)?.[0];
     assert.ok(story, `${site}/${locale}: demonstration missing`);
