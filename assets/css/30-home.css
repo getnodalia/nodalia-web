@@ -55,7 +55,9 @@
 }
 @media (max-width:600px){
   /* Plate labels are drawn for a 640-unit canvas: under 600px they shrink below legibility, so they are left out. */
-  .hero-plate .a-label,.story-svg .a-label{display:none}
+  .plate-svg .a-label{display:none}
+  /* The figure stays pinned, so each step only needs room for its text. */
+  .story-step{min-height:46svh;padding-block:6svh}
 }
 @media (prefers-reduced-motion:reduce){.story-step{opacity:1}.st{transition:none}}
 html:not([data-atlas]) .story-step{opacity:1}
