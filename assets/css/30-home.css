@@ -39,10 +39,23 @@
 .story-step p{max-width:42ch;font-size:clamp(17px,1.5vw,20px)}
 @media (max-width:900px){
   .story-grid{grid-template-columns:1fr;gap:0}
-  .story-sticky{position:sticky;top:var(--bar);z-index:2;min-height:0;padding-block:12px;background:var(--bg-2)}
+  /* The stage must not wrap the sticky figure: a sticky box only sticks inside its parent, and the stage is exactly as tall as the figure. */
+  .story-stage{display:contents}
+  .story-sticky{position:sticky;top:var(--bar);z-index:2;min-height:0;padding-block:12px;background:var(--bg-2);border-bottom:1px solid var(--line)}
   .story-sticky figcaption{display:none}
-  .story-svg{max-height:34vh}
-  .story-step{min-height:62vh;padding-block:8vh}
+  .story-svg{max-height:34vh;max-height:34svh}
+  .story-step{min-height:62vh;min-height:62svh;padding-block:8vh;padding-block:8svh}
+}
+@media (max-width:900px) and (orientation:landscape) and (max-height:560px){
+  .story-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+  .story-stage{display:block}
+  .story-sticky{top:var(--bar);min-height:calc(100svh - var(--bar) - 16px);padding-block:8px;background:none;border:0}
+  .story-svg{max-height:none;max-height:calc(100svh - var(--bar) - 32px)}
+  .story-step{min-height:80svh}
+}
+@media (max-width:600px){
+  /* Plate labels are drawn for a 640-unit canvas: under 600px they shrink below legibility, so they are left out. */
+  .hero-plate .a-label,.story-svg .a-label{display:none}
 }
 @media (prefers-reduced-motion:reduce){.story-step{opacity:1}.st{transition:none}}
 html:not([data-atlas]) .story-step{opacity:1}
