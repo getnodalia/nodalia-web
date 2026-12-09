@@ -127,7 +127,7 @@ export function appFigure(id, portraits = []) {
   if (id === 'launcher') {
     const n = portraits.length;
     let s = circ(320, 240, 190, 'a-ring a-dim') + circ(320, 240, 120, 'a-ring a-dim') + circ(320, 240, 56, 'a-fill1') + path('M320 214v32M304 232l16 16 16-16', 'a-line', ' stroke="var(--art-paper)" stroke-width="3"');
-    portraits.forEach((p, i) => { const ring = i < 8 ? 120 : 190, count = i < 8 ? 8 : n - 8, k = i < 8 ? i : i - 8, a = (k / count) * Math.PI * 2 - Math.PI / 2 + (i < 8 ? 0 : 0.2); const x = 320 + Math.cos(a) * ring, y = 240 + Math.sin(a) * ring; s += `<circle class="a-medal-bg" cx="${f(x)}" cy="${f(y)}" r="27"/><image href="${p.href}" x="${f(x - 23)}" y="${f(y - 23)}" width="46" height="46" style="clip-path:circle(50%)" aria-hidden="true"/><circle class="a-ring a-medal" cx="${f(x)}" cy="${f(y)}" r="27"/>`; });
+    portraits.forEach((p, i) => { const ring = i < 8 ? 120 : 190, count = i < 8 ? 8 : n - 8, k = i < 8 ? i : i - 8, a = (k / count) * Math.PI * 2 - Math.PI / 2 + (i < 8 ? 0 : 0.2); const x = 320 + Math.cos(a) * ring, y = 240 + Math.sin(a) * ring; s += `<clipPath id="orbit-medal-${i}"><circle cx="${f(x)}" cy="${f(y)}" r="27"/></clipPath><circle class="a-medal-bg" cx="${f(x)}" cy="${f(y)}" r="27"/><image href="${p.href}" x="${f(x - 27)}" y="${f(y - 27)}" width="54" height="54" preserveAspectRatio="xMidYMid slice" clip-path="url(#orbit-medal-${i})" aria-hidden="true"/><circle class="a-ring a-medal" cx="${f(x)}" cy="${f(y)}" r="27"/>`; });
     return frame(s, id, 'Ilustración: los iconos de las aplicaciones de Nodalia alrededor de un instalador');
   }
   const body = (motifs[id] || motifs.default)();

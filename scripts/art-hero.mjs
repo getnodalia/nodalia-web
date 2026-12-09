@@ -25,7 +25,8 @@ export function heroPlate(portraits) {
   portraits.forEach((p, i) => {
     const a = (i / n) * Math.PI * 2 - Math.PI / 2;
     const x = ox + Math.cos(a) * R, y = oy + Math.sin(a) * R;
-    out += `<g><circle class="a-medal-bg" cx="${f(x)}" cy="${f(y)}" r="${r}"/><image href="${p.href}" x="${f(x - r + 1)}" y="${f(y - r + 1)}" width="${2 * r - 2}" height="${2 * r - 2}" preserveAspectRatio="xMidYMid slice" style="clip-path:circle(50%)" aria-hidden="true"/><circle class="a-ring a-medal" cx="${f(x)}" cy="${f(y)}" r="${r}"/></g>`;
+    // An explicit clipPath in user space: Safari resolves CSS clip-path circle(50%) on <image> against a different box and leaves a ring of background.
+    out += `<g><clipPath id="medal-${i}"><circle cx="${f(x)}" cy="${f(y)}" r="${r}"/></clipPath><circle class="a-medal-bg" cx="${f(x)}" cy="${f(y)}" r="${r}"/><image href="${p.href}" x="${f(x - r)}" y="${f(y - r)}" width="${2 * r}" height="${2 * r}" preserveAspectRatio="xMidYMid slice" clip-path="url(#medal-${i})" aria-hidden="true"/><circle class="a-ring a-medal" cx="${f(x)}" cy="${f(y)}" r="${r}"/></g>`;
   });
   // Bézier
   const b = [[40, 784], [260, 724], [500, 810], [860, 744]];
