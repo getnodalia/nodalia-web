@@ -41,7 +41,8 @@
 .lang a:hover{background:rgb(var(--fg) / .07);color:var(--ink)}
 .lang a[aria-current]{color:var(--ink)}
 .lang a[aria-current]::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--signal-fill)}
-@media (max-width:560px){.lang ul{grid-template-columns:repeat(2,minmax(0,1fr));min-width:min(330px,calc(100vw - 32px))}}
+@media (max-width:760px){.lang{position:static}.lang ul{inset-inline:16px;min-width:0}}
+@media (max-width:560px){.lang ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Mega menu */
 .mega{position:absolute;inset:var(--bar) 0 auto 0;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 30px 60px -40px rgb(0 0 0 / .5);max-height:calc(100vh - var(--bar));overflow:auto}
