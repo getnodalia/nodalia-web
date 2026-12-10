@@ -2342,5 +2342,7 @@
  "Estudiar con tu propia IA.": "自分の AI で勉強する。",
  "AVISOS": "通知",
  "FIRMADOS": "署名済み",
- "DISCONTINUAS": "破線"
+ "DISCONTINUAS": "破線",
+ "Abrir en Nodalia Launcher": "Nodalia Launcher で開く",
+ "Si ya lo tienes instalado, se abre en su ficha.": "すでにインストール済みなら、そのページが開きます。"
 }

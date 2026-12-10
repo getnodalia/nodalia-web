@@ -617,6 +617,8 @@ function appDownloadsSection(app) {
 // The block has its own OS-aware button, filled by app-download.js from the Launcher's latest release.
 const launcher = byId.launcher;
 const offersLauncher = (app) => Boolean(launcher) && app.id !== 'launcher' && app.id !== 'nodalix';
+// nodalia://app/<id> opens that app's page in an installed Launcher; it installs nothing by itself and the direct download stays.
+const launcherLink = (app) => /^[a-z0-9-]+$/.test(app.id) ? `nodalia://app/${app.id}` : null;
 const launcherOffer = (app = null) => {
   const config = appDownloadConfig(launcher);
   const choice = choose(config.release, config, 'linux', 'x86');
@@ -631,6 +633,7 @@ const launcherOffer = (app = null) => {
       <div class="launcher-offer-actions">
         <a id="launcher-primary-download" class="btn btn-primary" href="${safeUrl(choice.href)}" rel="noopener noreferrer"><img id="launcher-primary-icon" class="vortia-platform-icon" src="${choice.icon || '/platform-linux.svg'}" alt="" width="20" height="20"${choice.icon ? '' : ' hidden'}/><span id="launcher-primary-title">${e(choice.title)}</span></a>
         <p class="vortia-primary-detail app-download-detail"><span id="launcher-primary-detail" translate="no">${e(detail(choice, 'es'))}</span></p>
+        ${app && launcherLink(app) ? `<a class="btn btn-secondary launcher-open" href="${e(launcherLink(app))}" rel="noopener">Abrir en Nodalia Launcher</a><p class="vortia-primary-detail app-download-detail">Si ya lo tienes instalado, se abre en su ficha.</p>` : ''}
         ${A(launcher.url, 'Conocer Nodalia Launcher ↗', 'text-link')}
       </div>
       <script type="application/json" id="launcher-download-config">${JSON.stringify(config).replaceAll('<', '\\u003c')}</script><script type="module" src="${appDownloadSrc}"></script>
