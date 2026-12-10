@@ -33,6 +33,7 @@ const wordmarkSrc = `/nodalia-wordmark.svg?v=${await assetVersion('nodalia-wordm
 const wordmarkLightSrc = `/nodalia-wordmark-black.svg?v=${await assetVersion('nodalia-wordmark-black.svg')}`;
 const brandImg = (w, h, lazy = false) => `<img class="logo-on-dark" src="${wordmarkSrc}" alt="Nodalia" width="${w}" height="${h}"${lazy ? ' loading="lazy"' : ''}/><img class="logo-on-light" src="${wordmarkLightSrc}" alt="Nodalia" width="${w}" height="${h}"${lazy ? ' loading="lazy"' : ''}/>`;
 const faviconSrc = `/favicon.svg?v=${await assetVersion('favicon.svg')}`;
+const compactMarkSrc = `/nodalia-mark.svg?v=${await assetVersion('nodalia-mark.svg')}`;
 const i18nSrc = `/i18n.js?v=${await assetVersion('i18n.js')}`;
 // Idioma de la página que se está generando. La plantilla se escribe en español; localize() traduce el resultado.
 let locale = DEFAULT_LOCALE;
@@ -134,6 +135,7 @@ const shipped = () => apps.filter((app) => app.statusKind !== 'soon');
 
 const chevronDown = svg('<path d="m6 9 6 6 6-6"/>');
 const searchIcon = svg('<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>');
+const supportIcon = svg('<path d="M12 20.5 4.1 12.6a5.1 5.1 0 0 1 7.2-7.2l.7.7.7-.7a5.1 5.1 0 0 1 7.2 7.2Z"/>');
 const burgerIcon = svg('<path d="M4 8h16M4 16h16"/>');
 const closeIcon = svg('<path d="m6 6 12 12M18 6 6 18"/>');
 const arrowRight = svg('<path d="M4 12h15M13 6l6 6-6 6"/>');
@@ -141,7 +143,7 @@ const arrowRight = svg('<path d="M4 12h15M13 6l6 6-6 6"/>');
 const megaColumn = (family) => `<div class="mega-col"><a class="mega-fam" href="${safeUrl(suiteUrl(family))}"><span class="lab">${e(family.num)}</span><span>${e(family.label)}</span></a>
       <ul>${family.ids.map((id) => byId[id]).filter(Boolean).map((app) => `<li><a href="${safeUrl(app.url)}"><img src="${safeUrl(app.icon)}" alt="" width="22" height="22" loading="lazy" decoding="async"/><span translate="no">${e(app.name)}</span></a></li>`).join('')}${family.ids.length ? '' : `<li class="mega-note">${e(family.id === 'domotica' ? 'Nodalia Cards y más' : 'Vídeos y Studium')}</li>`}</ul></div>`;
 const nav = (active = '', base = brand.portal + '/') => `<header class="topbar" data-topbar><div class="container bar">
-  ${A(brand.portal, brandImg(118, 30), 'brand')}
+  ${A(brand.portal, `${brandImg(118, 30)}<img class="brand-compact" src="${compactMarkSrc}" alt="Nodalia" width="30" height="30"/>`, 'brand')}
   <nav class="primary" aria-label="Navegación principal">
     <a class="navlink${active === 'catalogo' ? ' is-current' : ''}" href="${safeUrl(`${brand.portal}/aplicaciones/`)}" data-mega-trigger aria-controls="mega" aria-expanded="false">Aplicaciones${chevronDown}</a>
     ${A(byId.nodalix.url, 'Nodalix OS', `navlink${active === 'nodalix' ? ' is-current' : ''}`)}
@@ -150,6 +152,7 @@ const nav = (active = '', base = brand.portal + '/') => `<header class="topbar" 
     ${A(`${brand.portal}/#comunidad`, 'Comunidad', 'navlink')}
   </nav>
   <div class="tools">
+    <a class="support-link" href="${safeUrl(sponsorUrl)}" aria-label="Apoyar a Nodalia"${base === sponsorUrl ? ' aria-current="page"' : ''}>${supportIcon}<span>Apoyar a Nodalia</span></a>
     <a class="searchbtn" href="${safeUrl(`${brand.portal}/aplicaciones/`)}" data-search-open aria-label="Buscar" aria-keyshortcuts="Control+K Meta+K">${searchIcon}<span class="searchbtn-text">Buscar</span><kbd aria-hidden="true">⌘K</kbd></a>
     ${themeToggle()}${langSelect(base)}
     <a class="burger" href="${safeUrl(`${brand.portal}/aplicaciones/`)}" data-menu-open aria-label="Abrir el menú">${burgerIcon}</a>
@@ -164,6 +167,7 @@ const nav = (active = '', base = brand.portal + '/') => `<header class="topbar" 
 const drawer = () => `<dialog class="drawer" id="drawer" aria-label="Menú"><div class="drawer-bar">${A(brand.portal, brandImg(118, 30), 'brand')}<button type="button" class="burger" data-menu-close aria-label="Cerrar el menú">${closeIcon}</button></div>
   <nav class="drawer-nav" aria-label="Menú">
     ${A(`${brand.portal}/aplicaciones/`, `Todas las aplicaciones ${arrowRight}`, 'drawer-main')}
+    ${A(sponsorUrl, `Apoyar a Nodalia ${supportIcon}`, 'drawer-main drawer-support')}
     ${families.map((family) => `<details class="drawer-fam"><summary><span class="lab">${e(family.num)}</span>${e(family.label)}${chevronDown}</summary><ul>${family.ids.map((id) => byId[id]).filter(Boolean).map((app) => `<li><a href="${safeUrl(app.url)}"><img src="${safeUrl(app.icon)}" alt="" width="28" height="28" loading="lazy" decoding="async"/><span translate="no">${e(app.name)}</span></a></li>`).join('')}<li><a class="drawer-all" href="${safeUrl(suiteUrl(family))}">Ver la familia</a></li></ul></details>`).join('')}
     <div class="drawer-more">${A(byId.nodalix.url, 'Nodalix OS')}${A(byId.launcher.url, 'Nodalia Launcher')}${A(`${brand.portal}/aprender/`, 'Aprender')}${A(`${brand.portal}/estado/`, 'Novedades y estado')}${A(`${brand.portal}/#comunidad`, 'Comunidad')}${A(brand.github, 'GitHub', '', true)}</div>
   </nav></dialog>`;

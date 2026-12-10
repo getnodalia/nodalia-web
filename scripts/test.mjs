@@ -140,7 +140,9 @@ for (const { code, tag, rtl } of i18n.locales) {
   const promo = await readFile(path.join(site, i18n.localePath(code).slice(1), 'index.html'), 'utf8');
   const page = await readFile(path.join(site, 'sponsor', i18n.localePath(code).slice(1), 'index.html'), 'utf8');
   const canonical = `https://getnodalia.com/sponsor${i18n.localePath(code)}`;
-  assert.ok(promo.includes(`href="${canonical}"`), `${code} sin enlace al fondo`);
+  assert.ok(promo.includes(`<a class="support-link" href="${canonical}"`), `${code} sin enlace al fondo en la barra superior`);
+  assert.ok(promo.includes(`<a href="${canonical}" class="drawer-main drawer-support"`), `${code} sin enlace al fondo en el menú móvil`);
+  assert.ok(page.includes(`<a class="support-link" href="${canonical}"`) && /class="support-link"[^>]+aria-current="page"/.test(page));
   assert.ok(sitemap.includes(`<loc>${canonical}</loc>`), `${code} sin URL de patrocinio en el sitemap`);
   assert.ok(page.includes(`<link rel="canonical" href="${canonical}"/>`));
   assert.ok(page.includes(`<html lang="${tag}" data-locale="${code}"${rtl ? ' dir="rtl"' : ''}>`));
