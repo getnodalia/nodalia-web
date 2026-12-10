@@ -2342,5 +2342,7 @@
  "Estudiar con tu propia IA.": "Opiskele omalla tekoälylläsi.",
  "AVISOS": "ILMOITUKSET",
  "FIRMADOS": "ALLEKIRJOITETUT",
- "DISCONTINUAS": "KATKOVIIVAT"
+ "DISCONTINUAS": "KATKOVIIVAT",
+ "Abrir en Nodalia Launcher": "Avaa Nodalia Launcherissa",
+ "Si ya lo tienes instalado, se abre en su ficha.": "Jos sovellus on jo asennettu, sen sivu avautuu."
 }
