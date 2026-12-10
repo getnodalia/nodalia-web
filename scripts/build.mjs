@@ -829,7 +829,9 @@ function sponsorPage() {
     style: 'currency', currency: 'USD', currencyDisplay: 'code', maximumFractionDigits: 0,
   });
   const usd = (amount) => `<bdi translate="no">${e(currency.format(amount))}</bdi>`;
-  const provider = funding.providers.githubSponsors;
+  const { githubSponsors, githubSponsorsFallback } = funding.providers;
+  const provider = githubSponsors ?? githubSponsorsFallback;
+  const usingPersonalProfile = !githubSponsors && Boolean(githubSponsorsFallback);
   const reportsUrl = `${brand.github}/foundation/tree/main/funding/reports`;
   const mail = `mailto:${brand.email}`;
   const faq = [
@@ -846,6 +848,7 @@ function sponsorPage() {
           <h1 class="page-title" translate="no">${title}</h1>
           <p class="lede">Software libre. Creado para todos. Financiado entre todos.</p>
           <p class="fund-copy">${description}</p>
+          ${usingPersonalProfile ? '<p class="fund-status" id="sponsor-personal-profile">Mientras se activa el perfil de Nodalia, las aportaciones llegan a la cuenta personal de Daniel Miguel Tejedor.</p>' : ''}
           <div class="actions">
             ${provider ? A(provider, `${icon.github}<span translate="no">GitHub Sponsors</span>`, 'btn btn-primary', true) : '<p class="fund-status">La financiación a través de GitHub Sponsors aún no está disponible.</p>'}
             ${A(`${brand.portal}/estado/`, 'Novedades y estado', 'btn btn-secondary')}
@@ -863,15 +866,15 @@ function sponsorPage() {
           </ul>
         </div>
       </div></section>
-      <section class="section" id="aportaciones"><div class="container fund-grid fund-grid-list">
-        <div>
+      <section class="section" id="aportaciones"><div class="container${usingPersonalProfile ? '' : ' fund-grid fund-grid-list'}">
+        ${usingPersonalProfile ? '' : `<div id="sponsor-tiers">
           <h2>Aportaciones mensuales</h2>
           <dl class="fund-ledger">${funding.monthly.map(([name, amount]) => `<div><dt><bdi translate="no">${e(name)}</bdi></dt><dd>${usd(amount)}</dd></div>`).join('')}</dl>
           <h3>Aportaciones puntuales</h3>
           <ul class="fund-amounts">${funding.oneTime.map((amount) => `<li>${usd(amount)}</li>`).join('')}</ul>
           <p class="fund-copy">GitHub Sponsors admite importes personalizados. GitHub calcula el importe final al facturar.</p>
-        </div>
-        <div>
+        </div>`}
+        <div${usingPersonalProfile ? ' class="fund-copy"' : ''}>
           <h2>Objetivos mensuales</h2>
           <p class="fund-copy">Las metas son orientativas y se revisarán según los costes reales.</p>
           <dl class="fund-ledger">${funding.goals.map(([amount, use]) => `<div><dt>${e(use)}</dt><dd>${usd(amount)}</dd></div>`).join('')}</dl>
