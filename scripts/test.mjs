@@ -132,6 +132,23 @@ assert.match(iso, /type="module" src="\/nodalix-releases\.js"/);
 // Idiomas: cada sitio se publica en cinco idiomas, sin textos pendientes de traducir.
 const i18n = await import('./i18n.mjs');
 assert.deepEqual(JSON.parse(await readFile(path.join(root, 'dist/i18n-missing.json'), 'utf8')), {}, 'Hay textos sin traducir: revisa dist/i18n-missing.json');
+const { funding } = await import('./data.mjs');
+assert.equal(funding.monthly.length, 10);
+assert.equal(funding.oneTime.length, 8);
+assert.ok(funding.providers.githubSponsors === null || funding.providers.githubSponsors === 'https://github.com/sponsors/getnodalia');
+for (const { code, tag, rtl } of i18n.locales) {
+  const promo = await readFile(path.join(site, i18n.localePath(code).slice(1), 'index.html'), 'utf8');
+  const page = await readFile(path.join(site, 'sponsor', i18n.localePath(code).slice(1), 'index.html'), 'utf8');
+  const canonical = `https://getnodalia.com/sponsor${i18n.localePath(code)}`;
+  assert.ok(promo.includes(`href="${canonical}"`), `${code} sin enlace al fondo`);
+  assert.ok(sitemap.includes(`<loc>${canonical}</loc>`), `${code} sin URL de patrocinio en el sitemap`);
+  assert.ok(page.includes(`<link rel="canonical" href="${canonical}"/>`));
+  assert.ok(page.includes(`<html lang="${tag}" data-locale="${code}"${rtl ? ' dir="rtl"' : ''}>`));
+  const expected = new Intl.NumberFormat(tag, { style: 'currency', currency: 'USD', currencyDisplay: 'code', maximumFractionDigits: 0 }).format(5000);
+  assert.ok(page.includes(`<bdi translate="no">${expected}</bdi>`), `${code} sin cantidad localizada en USD`);
+  assert.equal(page.includes('href="https://github.com/sponsors/getnodalia"'), Boolean(funding.providers.githubSponsors));
+  assert.doesNotMatch(page, /buymeacoffee\.com|<progress\b/);
+}
 for (const code of i18n.localeCodes.filter((item) => item !== 'es')) {
   for (const [key, value] of Object.entries(i18n.dictionaries[code])) {
     assert.ok(value.trim(), `Traducción vacía (${code}): ${key}`);

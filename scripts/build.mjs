@@ -2,7 +2,7 @@ import { mkdir, rm, writeFile, copyFile, readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { apps, brand, site, repoUrl } from './data.mjs';
+import { apps, brand, funding, site, repoUrl } from './data.mjs';
 import { DEFAULT_LOCALE, locales, localeInfo, localeCodes, localePath, localize, dictionaries, clientKeys } from './i18n.mjs';
 import { loadReleases } from './releases.mjs';
 import { choose, combine, detail, kind, megabytes, releasesUrl } from '../assets/app-download.js';
@@ -15,7 +15,7 @@ import { readdir } from 'node:fs/promises';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // One site: the portal at getnodalia.com and every product under getnodalia.com/<id>/.
-const sites = ['portal', ...apps.map((app) => app.id), 'aplicaciones', 'estado', 'oficina', 'creatividad', 'ingenieria', 'empresa', 'desarrollo', 'sistema', 'domotica', 'aprender'];
+const sites = ['portal', ...apps.map((app) => app.id), 'aplicaciones', 'estado', 'sponsor', 'oficina', 'creatividad', 'ingenieria', 'empresa', 'desarrollo', 'sistema', 'domotica', 'aprender'];
 // Tutorial videos (assets/tutorials/<id>.mp4 and .jpg), served at getnodalia.com/tutoriales/.
 const tutorials = JSON.parse(await readFile(path.join(root, 'data', 'tutorials.json'), 'utf8'));
 const out = path.join(root, 'dist', 'portal');
@@ -126,6 +126,7 @@ const themeToggle = () => `<button type="button" class="theme-toggle" data-theme
 const suiteList = families;
 const suiteById = familyById;
 const suiteUrl = (suite) => `${brand.portal}/${suite.id}/`;
+const sponsorUrl = `${brand.portal}/sponsor/`;
 const familyOf = (app) => families.find((family) => family.ids.includes(app.id));
 const stageOf = (app) => statusWords[app.statusKind] || statusWords.early;
 const portraits = () => ordered.filter(Boolean).map((app) => ({ href: safeUrl(app.icon) }));
@@ -200,7 +201,7 @@ const footer = () => `<footer class="footer"><div class="container">
       ${A(brand.github, 'GitHub', '', true)}
       ${A(`${brand.portal}/#autor`, 'Sobre el autor')}
       ${A(`mailto:${brand.email}`, 'Contacto')}
-      ${brand.coffee ? A(brand.coffee, 'Invitar a un café', '', true) : ''}
+      ${A(sponsorUrl, 'Apoyar a Nodalia')}
     </nav></div>
     <div class="footer-col"><h2 class="lab">Home Assistant</h2><nav class="footer-links" aria-label="Home Assistant">
       ${A(repoUrl(site.ecosystem.featured.repo), e(site.ecosystem.featured.name), '', true)}
@@ -238,7 +239,6 @@ ${schema ? jsonLd({'@context':'https://schema.org','@graph':[].concat(schema)}) 
 </head><body class="${e([accent ? `accent-${accent}` : '', page ? `page-${page}` : ''].filter(Boolean).join(' '))}"><a class="visually-hidden" href="#contenido">Saltar al contenido</a>
 <div class="scroll-progress" aria-hidden="true"></div>${nav(active, canonical)}<main id="contenido">${content}</main>${footer()}${drawer()}${searchDialog()}<script type="module" src="${themeSrc}"></script><script type="module" src="${atlasSrc}"></script>${scripts}</body></html>`;
 
-const cup = '<svg class="i i-fill" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8h13v6.5A5.5 5.5 0 0 1 11.5 20h-2A5.5 5.5 0 0 1 4 14.5zm13 1.5h1.2a2.8 2.8 0 0 1 0 5.6H17v-2h1.2a.8.8 0 0 0 0-1.6H17zM7.2 2.6c.5.6.6 1.2.2 2-.3.6-.3.9 0 1.4l-1.2.9c-.8-1-.8-2 0-3.2.2-.4.2-.6 0-.9zm4 0c.5.6.6 1.2.2 2-.3.6-.3.9 0 1.4l-1.2.9c-.8-1-.8-2 0-3.2.2-.4.2-.6 0-.9z"/></svg>';
 const headlines = {nodalix:'Tu ordenador. Con otra perspectiva.',brujula:'Tu rumbo en la web.',vortia:'Ingeniería de fluidos sin cajas negras.',vinilo:'Escucha como tú quieras.',lienzo:'Un espacio para crear.',forja:'Del primer trazo al plano.',pluma:'Cada curva, en su sitio.',letra:'Escribe sin distracciones.',celdas:'Tus números, en orden.',lamina:'Cuenta tu historia.',torno:'Cada pieza, paso a paso.',toma:'Cada corte, en su fotograma.',anima:'Cada dibujo, en movimiento.',trama:'Cada pantalla, bien tejida.',agora:'Tu equipo, en tu servidor.',pliego:'Cada página, en su retícula.',pulso:'Cada fotograma, con ritmo.',luz:'Cada foto, con su luz.',papel:'Cada página, en su sitio.',buzon:'Tu correo, en orden.',hito:'Cada tarea, hacia su hito.',codigo:'Escribe código sin esperas.',orbe:'Construye tu juego, nodo a nodo.',circuito:'Cada circuito, a la vista.',abaco:'Los números de tu proyecto, en orden.'};
 headlines.lumbre = 'Modelos de IA, en tu propio equipo.';
 headlines.launcher = 'Todas las apps, desde un solo sitio.';
@@ -369,7 +369,7 @@ const communitySection = () => {
       ${A(brand.github, `${icon.github}Organización en GitHub`, 'btn btn-primary', true)}
       ${A(`${brand.github}/foundation`, 'Estándares de ingeniería', 'btn btn-secondary', true)}
       ${A(`mailto:${brand.email}`, 'Escribir al equipo', 'btn btn-secondary')}
-      ${brand.coffee ? A(brand.coffee, `${cup}Invitar a un café`, 'btn btn-secondary', true) : ''}
+      ${A(sponsorUrl, 'Apoyar a Nodalia', 'btn btn-secondary')}
     </div>
     <div class="author" id="autor" data-reveal><span class="author-av"><span aria-hidden="true" translate="no">${e(author.name.split(" ").filter((w, i, all) => i === 0 || i === all.length - 1).map((w) => w[0]).join(""))}</span><img src="${safeUrl(author.avatar)}" alt="Retrato de ${e(author.name)}" width="96" height="96" loading="lazy" decoding="async"/></span>
       <div><strong>${e(author.name)}</strong><span class="lab">${e(author.role)}</span><p>${e(author.bio[0])}</p>${A(author.website, `danielmigueltejedor.com ${arrowRight}`, 'text-link', true)}</div></div>
@@ -818,10 +818,84 @@ const launcherHeroDetail = () => {
 };
 
 
+function sponsorPage() {
+  const title = 'Nodalia Development Fund';
+  const description = 'Ayuda a mantener el software libre de Nodalia.';
+  const currency = new Intl.NumberFormat(localeInfo(locale).tag, {
+    style: 'currency', currency: 'USD', currencyDisplay: 'code', maximumFractionDigits: 0,
+  });
+  const usd = (amount) => `<bdi translate="no">${e(currency.format(amount))}</bdi>`;
+  const provider = funding.providers.githubSponsors;
+  const reportsUrl = `${brand.github}/foundation/tree/main/funding/reports`;
+  const mail = `mailto:${brand.email}`;
+  const faq = [
+    ['¿Cuánto cuesta?', 'Todas las aplicaciones y sus funcionalidades son gratuitas. Cada licencia permite el uso personal, educativo y comercial según sus condiciones.'],
+    ['¿Qué recibe un patrocinador?', 'Agradecimiento voluntario. Las aportaciones no compran acceso exclusivo, soporte ni influencia sobre las decisiones técnicas.'],
+  ];
+
+  return shell({
+    title, description, canonical: sponsorUrl, page: 'sponsor',
+    schema: { '@type': 'WebPage', name: title, description, url: sponsorUrl },
+    content: `
+      <section class="page-head"><div class="container fund-grid">
+        <div>
+          <h1 class="page-title" translate="no">${title}</h1>
+          <p class="lede">Software libre. Creado para todos. Financiado entre todos.</p>
+          <p class="fund-copy">${description}</p>
+          <div class="actions">
+            ${provider ? A(provider, `${icon.github}<span translate="no">GitHub Sponsors</span>`, 'btn btn-primary', true) : '<p class="fund-status">La financiación a través de GitHub Sponsors aún no está disponible.</p>'}
+            ${A(`${brand.portal}/estado/`, 'Novedades y estado', 'btn btn-secondary')}
+          </div>
+        </div>
+        <figure class="fam-plate">${familyPlates.ingenieria()}</figure>
+      </div></section>
+      <section class="section fund-band"><div class="container fund-grid">
+        <h2>Qué financia el fondo</h2>
+        <div class="fund-copy">
+          <p>Las aportaciones sostienen el desarrollo, la distribución, la seguridad, la validación científica y las pruebas con archivos reales. También financian documentación, traducción, accesibilidad y colaboraciones.</p>
+          <p>Nodalia desarrolla herramientas abiertas para estudiantes, profesionales, investigadores, creadores y equipos.</p>
+          <ul class="fund-link-list">${families.map((family) => `<li>${A(suiteUrl(family), e(family.label), 'text-link')}</li>`).join('')}
+            <li>${A(`${brand.github}/foundation`, 'Estándares de ingeniería', 'text-link', true)}</li>
+          </ul>
+        </div>
+      </div></section>
+      <section class="section" id="aportaciones"><div class="container fund-grid fund-grid-list">
+        <div>
+          <h2>Aportaciones mensuales</h2>
+          <dl class="fund-ledger">${funding.monthly.map(([name, amount]) => `<div><dt><bdi translate="no">${e(name)}</bdi></dt><dd>${usd(amount)}</dd></div>`).join('')}</dl>
+          <h3>Aportaciones puntuales</h3>
+          <ul class="fund-amounts">${funding.oneTime.map((amount) => `<li>${usd(amount)}</li>`).join('')}</ul>
+          <p class="fund-copy">GitHub Sponsors admite importes personalizados. GitHub calcula el importe final al facturar.</p>
+        </div>
+        <div>
+          <h2>Objetivos mensuales</h2>
+          <p class="fund-copy">Las metas son orientativas y se revisarán según los costes reales.</p>
+          <dl class="fund-ledger">${funding.goals.map(([amount, use]) => `<div><dt>${e(use)}</dt><dd>${usd(amount)}</dd></div>`).join('')}</dl>
+        </div>
+      </div></section>
+      <section class="section fund-band"><div class="container fund-grid fund-grid-list">
+        <div>
+          <h2>Transparencia</h2>
+          <p class="fund-copy">Publicaremos informes con ingresos y gastos agregados a partir de registros verificados.</p>
+          ${funding.reports.length ? `<ul class="fund-link-list">${funding.reports.map(({ period, url }) => `<li>${A(url, `<bdi translate="no">${e(period)}</bdi>`, 'text-link', true)}</li>`).join('')}</ul>` : ''}
+          ${A(reportsUrl, 'Informes de financiación', 'text-link', true)}
+        </div>
+        <div>
+          <h2>Reconocimiento</h2>
+          <p class="fund-copy">Gracias a quienes sostienen Nodalia. Publicaremos nombres o logotipos solo con permiso.</p>
+          ${funding.recognition.length ? `<ul class="fund-link-list">${funding.recognition.map(({ name, url }) => `<li>${url ? A(url, `<bdi translate="no">${e(name)}</bdi>`, 'text-link', true) : `<bdi translate="no">${e(name)}</bdi>`}</li>`).join('')}</ul>` : ''}
+          ${A(mail, 'Escribir al equipo', 'text-link')}
+        </div>
+      </div></section>
+      ${faqBlock(faq)}
+    `,
+  });
+}
+
 const copyAsset = (name, to = name) => copyFile(path.join(root, 'assets', name), path.join(out, to));
 // Every page of every product, in every language, in one sitemap.
 const sitemap = () => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${sites.flatMap((site) => {
-  const base = site === 'portal' ? `${brand.portal}/` : ['aplicaciones', 'estado'].includes(site) ? `${brand.portal}/${site}/` : suiteById[site] ? suiteUrl(suiteById[site]) : apps.find((app) => app.id === site).url;
+  const base = site === 'portal' ? `${brand.portal}/` : ['aplicaciones', 'estado', 'sponsor'].includes(site) ? `${brand.portal}/${site}/` : suiteById[site] ? suiteUrl(suiteById[site]) : apps.find((app) => app.id === site).url;
   return localeCodes.map((code) => `<url><loc>${e(base)}${localePath(code).slice(1)}</loc></url>`);
 }).join('')}</urlset>\n`;
 
@@ -835,7 +909,7 @@ async function build(site) {
   for (const code of localeCodes) {
     locale = code;
     clientStrings = code === DEFAULT_LOCALE || !keys.length ? null : Object.fromEntries(keys.filter((key) => dictionaries[code][key] !== undefined).map((key) => [key, dictionaries[code][key]]));
-    const page = localize(site === 'portal' ? await home() : site === 'aplicaciones' ? await catalogue() : site === 'estado' ? await statusPage() : suiteById[site] ? await suitePage(suiteById[site]) : product(app), code);
+    const page = localize(site === 'portal' ? await home() : site === 'aplicaciones' ? await catalogue() : site === 'estado' ? await statusPage() : site === 'sponsor' ? sponsorPage() : suiteById[site] ? await suitePage(suiteById[site]) : product(app), code);
     const absent = [...page.missing, ...(code === DEFAULT_LOCALE ? [] : keys.filter((key) => dictionaries[code][key] === undefined))];
     if (absent.length) missing[code] = [...new Set([...(missing[code] || []), ...absent])];
     pages.push([code, page.html]);

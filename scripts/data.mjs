@@ -17,8 +17,6 @@ export const brand = {
   portal: 'https://getnodalia.com',
   instagram: 'https://www.instagram.com/getnodalia/',
   x: 'https://x.com/getnodalia',
-  // Donaciones. Pon aquí la página de Buy Me a Coffee; vacío oculta la sección y el enlace del pie.
-  coffee: 'https://buymeacoffee.com/danielmigueltejedor',
 };
 
 function defineApp(entry) {
@@ -46,4 +44,5 @@ function defineApp(entry) {
 const catalog = JSON.parse(readFileSync(path.join(root, 'data', 'apps.json'), 'utf8'));
 export const apps = catalog.map(defineApp);
 export const site = JSON.parse(readFileSync(path.join(root, 'data', 'site.json'), 'utf8'));
+export const funding = JSON.parse(readFileSync(path.join(root, 'data', 'funding.json'), 'utf8'));
 export const repoUrl = githubRepo;
