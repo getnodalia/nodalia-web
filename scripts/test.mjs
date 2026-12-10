@@ -135,7 +135,12 @@ assert.deepEqual(JSON.parse(await readFile(path.join(root, 'dist/i18n-missing.js
 const { funding } = await import('./data.mjs');
 assert.equal(funding.monthly.length, 10);
 assert.equal(funding.oneTime.length, 8);
-assert.ok(funding.providers.githubSponsors === null || funding.providers.githubSponsors === 'https://github.com/sponsors/getnodalia');
+const organizationSponsors = 'https://github.com/sponsors/getnodalia';
+const personalSponsors = 'https://github.com/sponsors/danielmigueltejedor';
+const { githubSponsors, githubSponsorsFallback } = funding.providers;
+const fundingDestination = githubSponsors ?? githubSponsorsFallback;
+assert.ok(githubSponsors === null || githubSponsors === organizationSponsors);
+assert.ok(githubSponsorsFallback === null || githubSponsorsFallback === personalSponsors);
 for (const { code, tag, rtl } of i18n.locales) {
   const promo = await readFile(path.join(site, i18n.localePath(code).slice(1), 'index.html'), 'utf8');
   const page = await readFile(path.join(site, 'sponsor', i18n.localePath(code).slice(1), 'index.html'), 'utf8');
@@ -148,7 +153,10 @@ for (const { code, tag, rtl } of i18n.locales) {
   assert.ok(page.includes(`<html lang="${tag}" data-locale="${code}"${rtl ? ' dir="rtl"' : ''}>`));
   const expected = new Intl.NumberFormat(tag, { style: 'currency', currency: 'USD', currencyDisplay: 'code', maximumFractionDigits: 0 }).format(5000);
   assert.ok(page.includes(`<bdi translate="no">${expected}</bdi>`), `${code} sin cantidad localizada en USD`);
-  assert.equal(page.includes('href="https://github.com/sponsors/getnodalia"'), Boolean(funding.providers.githubSponsors));
+  assert.equal(page.includes(`href="${organizationSponsors}"`), fundingDestination === organizationSponsors);
+  assert.equal(page.includes(`href="${personalSponsors}"`), fundingDestination === personalSponsors);
+  assert.equal(page.includes('id="sponsor-personal-profile"'), fundingDestination === personalSponsors);
+  assert.equal(page.includes('id="sponsor-tiers"'), fundingDestination !== personalSponsors);
   assert.doesNotMatch(page, /buymeacoffee\.com|<progress\b/);
 }
 for (const code of i18n.localeCodes.filter((item) => item !== 'es')) {

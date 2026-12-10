@@ -1,6 +1,7 @@
 {
   "providers": {
-    "githubSponsors": null
+    "githubSponsors": null,
+    "githubSponsorsFallback": "https://github.com/sponsors/danielmigueltejedor"
   },
   "monthly": [
     ["Supporter", 3],
