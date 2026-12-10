@@ -7,6 +7,7 @@ Cada producto vive en una ruta del portal, así que una app nueva solo necesita 
 | Producto | Dirección | Carpeta generada |
 | --- | --- | --- |
 | Nodalia | https://getnodalia.com | `dist/portal` |
+| Nodalia Development Fund | https://getnodalia.com/sponsor/ | `dist/portal/sponsor` |
 | Brújula | https://getnodalia.com/brujula/ | `dist/portal/brujula` |
 | Vortia | https://getnodalia.com/vortia/ | `dist/portal/vortia` |
 | Vinilo | https://getnodalia.com/vinilo/ | `dist/portal/vinilo` |

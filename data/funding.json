@@ -1,0 +1,28 @@
+{
+  "providers": {
+    "githubSponsors": null
+  },
+  "monthly": [
+    ["Supporter", 3],
+    ["Contributor", 10],
+    ["Patron", 25],
+    ["Benefactor", 50],
+    ["Champion", 100],
+    ["Corporate Bronze", 250],
+    ["Corporate Silver", 500],
+    ["Corporate Gold", 1000],
+    ["Strategic Partner", 2500],
+    ["Founding Partner", 5000]
+  ],
+  "oneTime": [5, 15, 25, 50, 100, 250, 500, 1000],
+  "goals": [
+    [100, "Infraestructura y mantenimiento"],
+    [500, "Herramientas y automatización"],
+    [1000, "Pruebas y desarrollo"],
+    [2500, "Colaboración especializada"],
+    [5000, "Equipo estable de desarrollo"],
+    [10000, "Ampliación del equipo y la infraestructura"]
+  ],
+  "reports": [],
+  "recognition": []
+}

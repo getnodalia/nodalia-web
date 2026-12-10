@@ -1,0 +1,16 @@
+.fund-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:clamp(28px,6vw,88px)}
+.fund-grid-list{align-items:start}
+.page-sponsor .page-title{font-size:clamp(38px,6.2vw,92px);overflow-wrap:anywhere}
+.page-sponsor .fam-plate{margin:0}
+.fund-copy{max-width:62ch;margin-block:16px}
+.fund-copy p+p{margin-block-start:12px}
+.fund-status{padding-block:8px;color:var(--muted)}
+.fund-band{border-block:1px solid var(--line);background:var(--bg-2)}
+.fund-link-list,.fund-amounts{display:flex;flex-wrap:wrap;gap:10px 20px;list-style:none;padding:0;margin-block:18px}
+.fund-ledger{margin-block:24px}
+.fund-ledger>div{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:16px;align-items:baseline;padding-block:12px;border-block-start:1px solid var(--line)}
+.fund-ledger>div:last-child{border-block-end:1px solid var(--line)}
+.fund-ledger dt{overflow-wrap:anywhere}
+.fund-ledger dd,.fund-amounts li{margin:0;color:var(--signal);font-family:var(--mono)}
+.fund-amounts li{padding:5px 9px;border:1px solid var(--line)}
+@media(max-width:800px){.fund-grid{grid-template-columns:minmax(0,1fr)}}
