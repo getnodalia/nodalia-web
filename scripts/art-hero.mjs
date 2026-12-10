@@ -2,6 +2,7 @@
 import { f, f2, rng, poly, joukowski, shapes, bezierPts, gridLines, label } from './art-core.mjs';
 
 // Opening plate: potential flow past an aerofoil, an orbit carrying the portraits of the apps, a Bézier curve.
+const ZOOM = 1.16;
 export function heroPlate(portraits) {
   const W = 900, H = 820;
   const jk = joukowski({ streams: 27, alpha: 0.13, eps: 0.12, delta: 0.08, span: 4.8 });
@@ -25,8 +26,9 @@ export function heroPlate(portraits) {
   portraits.forEach((p, i) => {
     const a = (i / n) * Math.PI * 2 - Math.PI / 2;
     const x = ox + Math.cos(a) * R, y = oy + Math.sin(a) * R;
+    // The app icons carry a transparent margin of about 6% (and a rounded tile), so the artwork is drawn slightly larger than the medal and clipped by it: the tile then reaches the ring all the way round.
     // An explicit clipPath in user space: Safari resolves CSS clip-path circle(50%) on <image> against a different box and leaves a ring of background.
-    out += `<g><clipPath id="medal-${i}"><circle cx="${f(x)}" cy="${f(y)}" r="${r}"/></clipPath><circle class="a-medal-bg" cx="${f(x)}" cy="${f(y)}" r="${r}"/><image href="${p.href}" x="${f(x - r)}" y="${f(y - r)}" width="${2 * r}" height="${2 * r}" preserveAspectRatio="xMidYMid slice" clip-path="url(#medal-${i})" aria-hidden="true"/><circle class="a-ring a-medal" cx="${f(x)}" cy="${f(y)}" r="${r}"/></g>`;
+    out += `<g><clipPath id="medal-${i}"><circle cx="${f(x)}" cy="${f(y)}" r="${r}"/></clipPath><circle class="a-medal-bg" cx="${f(x)}" cy="${f(y)}" r="${r}"/><image href="${p.href}" x="${f(x - r * ZOOM)}" y="${f(y - r * ZOOM)}" width="${2 * r * ZOOM}" height="${2 * r * ZOOM}" preserveAspectRatio="xMidYMid slice" clip-path="url(#medal-${i})" aria-hidden="true"/><circle class="a-ring a-medal" cx="${f(x)}" cy="${f(y)}" r="${r}"/></g>`;
   });
   // Bézier
   const b = [[40, 784], [260, 724], [500, 810], [860, 744]];
