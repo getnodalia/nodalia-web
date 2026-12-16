@@ -737,6 +737,7 @@ function vortiaDownloads() {
   const linux = find(/^Vortia-.+-linux-(x86_64|amd64)\.AppImage$/i);
   const macAssets = assets.filter((asset) => /^Vortia-(?!.*-native-).+-macos-(arm64|aarch64|universal)\.dmg$/i.test(asset.name));
   const mac = macAssets.find((asset) => /universal/i.test(asset.name)) || macAssets[0] || null;
+  const windows = find(/^Vortia-.+-windows-x64\.msi$/i);
   const sha = (asset) => (asset ? assets.find((item) => item.name === `${asset.name}.sha256`) || null : null);
   const page = release?.html_url || 'https://github.com/getnodalia/vortia/releases';
   const size = (asset) => (asset?.size ? `${(asset.size / 1e6).toLocaleString('es', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} MB` : '');
@@ -747,7 +748,7 @@ function vortiaDownloads() {
     <div class="container">
       <div class="vortia-download-head">
         <div><h2>Descarga Vortia.</h2>
-          <p>El botón superior selecciona automáticamente Linux o macOS. También puedes elegir un paquete manualmente y comprobar su integridad con SHA-256.</p>
+          <p>El botón superior ofrece el instalador de tu sistema. Aquí tienes los de todos los sistemas de la última versión estable publicada en GitHub.</p>
         </div>
         <div class="vortia-version-info" data-reveal="right">
           <span class="kicker">Última publicación estable</span>
@@ -769,6 +770,13 @@ function vortiaDownloads() {
           </div>
           <p class="vortia-package-desc">Para Macs con Apple Silicon. No es compatible con Macs Intel.</p>
           ${option('mac', mac, 'DMG')}
+        </article>
+        <article class="vortia-package" data-reveal data-platform="windows">
+          <div class="vortia-package-head"><img src="/platform-windows.svg" alt="" width="38" height="38"/>
+            <div><h3>Windows</h3><p>MSI · x64</p></div>
+          </div>
+          <p class="vortia-package-desc">Instalador MSI para Windows de 64 bits con arquitectura x64.</p>
+          ${option('windows', windows, 'MSI')}
         </article>
       </div>
       <div class="vortia-download-footer">
