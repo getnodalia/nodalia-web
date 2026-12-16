@@ -3281,7 +3281,7 @@
   "license": "MIT OR Apache-2.0",
   "repo": "nodalia-launcher",
   "icon": "/screens/launcher/launcher-icon.png",
-  "previews": [],
+  "previews": [["/screens/launcher/launcher-all-dark.jpg", "Nodalia Launcher en el tema oscuro, con todas las aplicaciones en tarjetas"], ["/screens/launcher/launcher-all-light.jpg", "Nodalia Launcher en el tema claro"], ["/screens/launcher/launcher-table-light.jpg", "Nodalia Launcher en el tema claro, en vista de lista"]],
   "features": [
    [
     "Instala con un clic",
