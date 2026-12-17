@@ -11,6 +11,7 @@ const ids = [
   'vortia-downloads', 'vortia-release-config', 'vortia-release-version', 'vortia-release-source',
   'vortia-linux-link', 'vortia-linux-size', 'vortia-linux-sha',
   'vortia-mac-link', 'vortia-mac-size', 'vortia-mac-sha',
+  'vortia-windows-link', 'vortia-windows-size', 'vortia-windows-sha',
   'vortia-primary-download', 'vortia-primary-icon',
   'vortia-primary-title', 'vortia-primary-detail',
 ];
@@ -125,6 +126,20 @@ const windows = await simulate({
 });
 assert.match(windows['vortia-primary-download'].href, /releases\/tag\/v0\.2\.0$/);
 assert.equal(windows['vortia-primary-title'].textContent, 'Descargar');
+
+const windowsPackaged = await simulate({
+  platform: 'Win32',
+  userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
+  release: {
+    ...latest,
+    assets: [...latest.assets, {
+      name: 'Vortia-0.2.0-windows-x64.msi', size: 40000000,
+      browser_download_url: 'https://github.com/getnodalia/vortia/releases/download/v0.2.0/Vortia-0.2.0-windows-x64.msi',
+    }],
+  },
+});
+assert.match(windowsPackaged['vortia-primary-download'].href, /windows-x64\.msi$/);
+assert.equal(windowsPackaged['vortia-primary-title'].textContent, 'Descargar para Windows');
 
 const offline = await simulate({
   platform: 'Linux x86_64',

@@ -61,7 +61,8 @@ export function findPlatformAssets(release, Url = URL, assetPrefix = ASSET_PREFI
   const macAssets = assets.filter((a) => /^Vortia-(?!.*-native-).+-macos-(arm64|aarch64|universal)\.dmg$/i.test(a.name));
   const mac = macAssets.find((a) => /universal/i.test(a.name)) || macAssets[0] || null;
   const checksum = (asset) => (asset ? assets.find((a) => a.name === `${asset.name}.sha256`) || null : null);
-  return { linux, mac, linuxSha: checksum(linux), macSha: checksum(mac) };
+  const windows = assets.find((a) => /^Vortia-.+-windows-x64\.msi$/i.test(a.name)) || null;
+  return { linux, mac, windows, linuxSha: checksum(linux), macSha: checksum(mac), windowsSha: checksum(windows) };
 }
 
 export function formatMegabytes(bytes) {
@@ -91,7 +92,7 @@ function setOption(get, platformId, asset, checksum, release) {
   const size = get(`vortia-${platformId}-size`);
   const sha = get(`vortia-${platformId}-sha`);
   if (!link || !size || !sha) return;
-  const fileType = platformId === 'linux' ? 'AppImage' : 'DMG';
+  const fileType = { linux: 'AppImage', mac: 'DMG', windows: 'MSI' }[platformId];
   link.href = asset ? asset.url : releaseUrl(release);
   link.textContent = asset ? t('Descargar {type}', { type: fileType }) : t('Consultar en GitHub ↗');
   size.textContent = asset ? formatMegabytes(asset.size) : t('No disponible en esta versión');
@@ -116,16 +117,17 @@ export function renderRelease(get, release, os, arch, isFallback) {
 
   setOption(get, 'linux', packages.linux, packages.linuxSha, release);
   setOption(get, 'mac', packages.mac, packages.macSha, release);
+  setOption(get, 'windows', packages.windows, packages.windowsSha, release);
 
   let selected = null;
   let icon = '';
   let label = t('Descargar');
-  let detail = t('Selecciona Linux o macOS en las opciones de descarga.');
+  let detail = t('Se elegirá el instalador compatible con tu sistema operativo.');
 
   if (os === 'linux') {
     icon = '/platform-linux.svg';
     if (arch === 'pending') {
-      detail = t('Selecciona Linux o macOS en las opciones de descarga.');
+      detail = t('Se elegirá el instalador compatible con tu sistema operativo.');
     } else if (arch === 'arm') {
       detail = t('No hay AppImage Linux ARM64 en esta versión. La descarga publicada es para x86_64.');
     } else if (packages.linux) {
@@ -139,7 +141,7 @@ export function renderRelease(get, release, os, arch, isFallback) {
     icon = '/platform-apple.svg';
     const universal = packages.mac && /universal/i.test(packages.mac.name);
     if (arch === 'pending') {
-      detail = t('Selecciona Linux o macOS en las opciones de descarga.');
+      detail = t('Se elegirá el instalador compatible con tu sistema operativo.');
     } else if (arch === 'x86' && !universal) {
       detail = t('No hay DMG compatible con Mac Intel en esta versión. El publicado es para Apple Silicon.');
     } else if (packages.mac) {
@@ -148,6 +150,15 @@ export function renderRelease(get, release, os, arch, isFallback) {
       detail = `${universal ? t('DMG universal') : t('DMG para Apple Silicon (M1/M2/M3/M4 y posteriores)')} · ${formatMegabytes(selected.size)} · ${version}`;
     } else {
       detail = t('No hay DMG para macOS en la última versión.');
+    }
+  } else if (os === 'windows') {
+    icon = '/platform-windows.svg';
+    if (packages.windows) {
+      selected = packages.windows;
+      label = t('Descargar para Windows');
+      detail = `MSI x64 · ${formatMegabytes(selected.size)} · ${version}`;
+    } else {
+      detail = t('No disponible en esta versión');
     }
   }
 
