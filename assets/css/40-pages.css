@@ -233,7 +233,7 @@
 .download-links p{flex-basis:100%;font-size:14px}
 .code{margin:24px 0 0;padding:20px 22px;overflow-x:auto;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font-size:13.5px;line-height:1.7}
 .install-section .feature-grid{margin-top:28px}
-@media (max-width:700px){.vortia-download-head,.vortia-download-footer{flex-direction:column;align-items:flex-start}.vortia-version-info{padding:0;border:0}.release-spec{grid-template-columns:1fr}}
+@media (max-width:700px){.vortia-download-head,.vortia-download-footer{flex-direction:column;align-items:flex-start}.vortia-version-info{flex:none;padding:0;border:0}.release-spec{grid-template-columns:1fr}}
 
 /* Tutorials */
 .learn-index{display:flex;flex-wrap:wrap;gap:8px}
