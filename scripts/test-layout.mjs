@@ -66,6 +66,18 @@ for (const [w, h] of sizes) {
   await page.close();
   }
 }
+// Phones: the download heading stacks, and the version block takes only the height of its own text.
+{
+  const page = await open(390, 844, 'abaco/');
+  const { block, text } = await page.evaluate(() => {
+    const el = document.querySelector('.vortia-version-info');
+    const last = el.lastElementChild.getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    return { block: r.height, text: last.bottom - r.top };
+  });
+  assert.ok(block - text < 24, `390: empty space under the version (${Math.round(block - text)}px)`);
+  await page.close();
+}
 await browser.close();
 server.close();
 console.log('layout: ok');
