@@ -6,6 +6,9 @@ import { createHash } from 'node:crypto';
 import path from 'node:path';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+// Primero con la versión web de las apps a la vista, que solo aparece cuando una versión publicada trae su zip.
+execFileSync(process.execPath, ['scripts/build.mjs'], { cwd: root, stdio: 'pipe', env: { ...process.env, NODALIA_WEB_PREVIEW: '1' } });
+await import('./test-web-apps.mjs');
 execFileSync(process.execPath, ['scripts/build.mjs'], { cwd: root, stdio: 'pipe' });
 const { readdir } = await import('node:fs/promises');
 // The stylesheet is the sorted concatenation of assets/css/*.css, served under a content hash.

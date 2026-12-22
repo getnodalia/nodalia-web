@@ -42,6 +42,7 @@ Dirección «Atlas» (ver [`DESIGN.md`](DESIGN.md)): papel de día y observatori
 - `assets/theme.js`: selector de tema claro/oscuro; el `<script>` de arranque en `<head>` aplica la elección guardada antes de pintar para evitar el parpadeo.
 - `assets/fonts/`: Fraunces, Inter e IBM Plex Mono, subconjunto latino, autoalojadas. Licencia SIL OFL 1.1 (`OFL-*.txt`).
 - `scripts/releases.mjs`: al generar, lee la última versión publicada de cada app en GitHub Releases, así las páginas salen con la versión y los enlaces de descarga actuales sin editarlas. Si GitHub no responde usa `data/releases.json`, la última lectura guardada (`npm run releases` la renueva; `NODALIA_OFFLINE=1` no consulta la red).
+- `scripts/web-apps.mjs`: descarga la versión web de cada app desde su última versión publicada, comprueba su suma SHA-256 y la deja en `dist/portal/<id>/web/` antes de publicar. Ver [Versiones web](#versiones-web-de-las-apps).
 - `assets/releases.js`: franja de últimas versiones del portal; consulta GitHub Releases en el navegador y muestra un proyecto en cuanto publica su primera versión.
 - `assets/app-download.js`: botón de descarga de Vinilo, Lienzo y cualquier app con `downloads` en `data/apps.json` (patrones de nombre de archivo por sistema). Ofrece el DMG con la manzana en un Mac, el AppImage con el pingüino en Linux y el instalador en Windows; parte de la versión con la que se generó la página y comprueba en GitHub si hay otra más nueva.
 - Donaciones: `brand.coffee` en `scripts/data.mjs` es la página de Buy Me a Coffee; muestra la sección «Apoya Nodalia» de la portada y el enlace del pie. Vacío, no aparece ninguno de los dos.
@@ -101,6 +102,16 @@ gh api repos/getnodalia/nodalia-web/dispatches -f event_type=app-released
 Aunque no se regeneren, las páginas consultan GitHub en el navegador y muestran la versión nueva en cuanto existe.
 
 Los despliegues automáticos se ejecutan solamente después de superar las pruebas; los pull requests se validan sin publicar. Wrangler está fijado a una versión conocida. No hace falta cambiar DNS, los subdominios privados de Cloudflare ni los registros de correo. Los secretos no deben guardarse en los archivos del repositorio.
+
+## Versiones web de las apps
+
+Una app que publica un zip con su versión para el navegador se abre en `getnodalia.com/<id>/web/`. Para añadir otra:
+
+1. Su repositorio adjunta a cada versión `<id>-web-<versión>.zip`: una sola carpeta con `index.html` y rutas relativas, sin ningún archivo de más de 25 MiB (el límite de Cloudflare Pages).
+2. En `data/apps.json`, `"web": { "asset": "<expresión regular del zip>", "size": "<lo que descarga>", "differences": [["Qué cambia", "En el navegador", "En el escritorio"]] }`. Las diferencias comunes a todas las apps están en `webDifferences` (`scripts/build.mjs`); aquí van solo las suyas, comprobadas en un navegador.
+3. Las traducciones de los textos nuevos en `i18n/`.
+
+El botón, la sección «Versión web» y su entrada en el menú aparecen solos cuando la última versión publicada (o una de las anteriores) trae el zip. Para verlos antes: `NODALIA_WEB_PREVIEW=1 node scripts/build.mjs` y `node scripts/web-apps.mjs <id>=<zip local>`.
 
 ## Vortia: descargas por sistema operativo
 

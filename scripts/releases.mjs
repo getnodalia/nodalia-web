@@ -13,6 +13,9 @@ const repoOwner = (repo) => PERSONAL_REPOS.has(repo) ? 'danielmigueltejedor' : '
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const snapshotPath = path.join(root, 'data', 'releases.json');
 const TAG = /^v?\d+(\.\d+){1,3}([-.][0-9A-Za-z.]+)?$/;
+// Las versiones web se descargan al publicar (scripts/web-apps.mjs), así que se guarda su suma.
+const WEB_ZIP = /-web-[^/]*\.zip$/;
+const DIGEST = /^sha256:[0-9a-f]{64}$/;
 
 /** Reduce una respuesta de la API a lo que usan las webs, y descarta lo que no sea de fiar. */
 export function slim(repo, release) {
@@ -21,7 +24,7 @@ export function slim(repo, release) {
   const prefix = `https://github.com/${owner}/${repo}/releases/download/`;
   const assets = (Array.isArray(release.assets) ? release.assets : [])
     .filter((a) => a && typeof a.name === 'string' && typeof a.browser_download_url === 'string' && a.browser_download_url.startsWith(prefix))
-    .map((a) => ({ name: a.name, size: Number(a.size) || 0, browser_download_url: a.browser_download_url }));
+    .map((a) => ({ name: a.name, size: Number(a.size) || 0, browser_download_url: a.browser_download_url, ...(WEB_ZIP.test(a.name) && DIGEST.test(a.digest) ? { digest: a.digest } : {}) }));
   return { tag_name: release.tag_name, published_at: release.published_at || null, html_url: `https://github.com/${owner}/${repo}/releases/tag/${encodeURIComponent(release.tag_name)}`, assets };
 }
 

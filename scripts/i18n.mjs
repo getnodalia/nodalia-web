@@ -37,11 +37,14 @@ const decode = (text) => text.replaceAll('&lt;', '<').replaceAll('&gt;', '>').re
 const encode = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
 const hasWords = (text) => /\p{L}{2,}/u.test(text);
 
-const TEXT_ATTRIBUTES = ['alt', 'aria-label', 'title', 'placeholder'];
+const TEXT_ATTRIBUTES = ['alt', 'aria-label', 'title', 'placeholder', 'data-label'];
 const META_CONTENT = /(?:name="description"|property="og:(?:title|description|image:alt)")/;
 const SKIPPED_ELEMENTS = new Set(['script', 'style', 'code', 'pre']);
 // The portal or a product page (getnodalia.com/<id>/), with an optional anchor: linked in the reader's language.
 const INTERNAL_ROOT = /^(https:\/\/getnodalia\.com(?:\/[a-z0-9-]+)?)\/?(#[^"]*)?$/;
+
+// An app's web version (/<id>/web/), opened in the reader's language.
+const WEB_APP = /^(\/[a-z0-9-]+\/web\/\?lang=)es$/;
 
 // Separa el documento en etiquetas y texto sin expresiones regulares.
 function tokenize(html) {
@@ -110,6 +113,8 @@ export function translateHtml(html, code, { lookup = () => undefined, collect = 
       if (name === 'meta' && META_CONTENT.test(tag)) tag = tag.replace(/(\scontent=")([^"]*)(")/, (_, a, value, b) => `${a}${translate(value)}${b}`);
       if ((name === 'a') && code !== DEFAULT_LOCALE && !/\shreflang=/.test(tag)) {
         tag = tag.replace(/(\shref=")([^"]*)(")/, (whole, a, value, b) => {
+          const webApp = WEB_APP.exec(value);
+          if (webApp) return `${a}${webApp[1]}${code}${b}`;
           const internal = INTERNAL_ROOT.exec(value);
           return internal ? `${a}${internal[1]}/${code}/${internal[2] || ''}${b}` : whole;
         });

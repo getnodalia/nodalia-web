@@ -132,6 +132,26 @@
 .download-stack{display:flex;flex-direction:column;gap:10px;min-width:0}
 .btn-all-versions{min-height:40px;padding:8px 16px;font-size:13px;color:var(--muted);border-color:var(--line)}
 .btn-all-versions:hover{color:var(--ink)}
+.btn-web{min-height:40px;padding:8px 16px;font-size:13px}
+/* The section that compares an app's web version with the desktop one. */
+.web-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:end;margin-bottom:clamp(28px,4vw,56px)}
+.web-head .sec-head{margin-bottom:0}
+.web-open{display:grid;gap:10px;justify-items:start;max-width:22rem}
+.web-open p{font-size:14px;color:var(--muted)}
+.web-section .table th{text-align:start}
+.web-section .table th[scope="row"]{width:22%}
+.web-section .table td{width:39%}
+@media (max-width:900px){.web-head{grid-template-columns:1fr}}
+/* On a phone each row is a small card: three columns of prose do not fit. */
+@media (max-width:700px){
+  .web-section .table,.web-section .table tbody,.web-section .table tr{display:block}
+  .web-section .table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .web-section .table tr{padding:16px 18px;border-bottom:1px solid var(--line)}
+  .web-section .table tr:last-child{border-bottom:0}
+  .web-section .table tbody th[scope="row"],.web-section .table td{display:block;width:auto;padding:0;border:0;text-align:start}
+  .web-section .table td{margin-top:8px}
+  .web-section .table td::before{content:attr(data-label);display:block;font-size:13px;color:var(--soft)}
+}
 .ph-plate{min-width:0}
 .ph-plate .art-svg{border:1px solid var(--line);background:var(--art-paper)}
 /* Three arrangements, chosen by family. */
