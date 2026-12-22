@@ -1,7 +1,8 @@
 # Nodalia web: design system ("Atlas")
 
 The getnodalia.com direction. It is the web's own language, not NDL pasted onto a page: NDL lives in the apps; the site is an
-editorial atlas of the workshop. Paper by day, a night observatory after dark. Both themes are designed, never inverted.
+editorial atlas of the workshop, printed on the two colours of the Nodalia mark: aqua with periwinkle bands by day, deep indigo
+with petrol bands by night. Both themes are designed, never inverted.
 Tokens live in `assets/css/00-tokens.css`; pages never use raw values.
 
 ## Principles
@@ -10,16 +11,23 @@ Tokens live in `assets/css/00-tokens.css`; pages never use raw values.
 2. **Honest imagery.** Every picture is either a real screenshot (self-hosted, `assets/screens/<app>/`) or a procedural plate captioned as an illustration ("Ilustración", "Visualización conceptual"). Nothing simulates a running app.
 3. **Honest state.** Each app shows its real status (`early`, `active`, `soon`) and the version read from GitHub Releases. No invented metrics, testimonials or benchmarks. Community numbers come from data (licence counts, repositories).
 4. **Complete without JavaScript or motion.** Mega menu, search and drawer fall back to `/aplicaciones/`; reveal animations exist only when JS runs and `prefers-reduced-motion` is not set. No scroll hijacking.
-5. **Apps keep their identity.** The logo, the app icons (portraits of historical figures) and each app's accent stay untouched. The site's own accent ("signal", Nodalia teal) coexists with them through `[class*="accent-"]`.
+5. **Apps keep their identity.** The logo, the app icons (portraits of historical figures) and each app's accent stay untouched. The site's own accent ("signal": violet by day, aqua by night) coexists with them through `[class*="accent-"]`.
 
 ## Colour
 
 | Role | Day | Night |
 |---|---|---|
-| `--bg` / `--bg-2` / `--surface` | #F2EEE4 / #EAE5D8 / #FBF9F3 | #0B0C0F / #101216 / #14171C |
-| `--ink` / `--text` / `--muted` | #16140F / #3A372E / #58554A | #EDE9DE / #BAB6A9 / #9C998B |
-| `--signal` (text, rules) | #0A6A73 | #6EDBE4 |
+| `--bg` / `--bg-2` / `--surface` | #A3E3E6 / #C2BAFF / #F4F8FB | #17133B / #0B3A42 / #231D54 |
+| `--deep` (footer) | #100C2B | #100C2B |
+| `--ink` / `--text` / `--muted` | #0B0D13 / #1D2733 / #2E3A48 | #F4F5F9 / #D0D1E6 / #B9BAD6 |
+| `--signal` (text, rules) | #3A22B5 | #8ADBE0 |
 | Figure pigments `--p1…p6` | deep, calm | luminous |
+
+Colour is flat and covers whole sections: no gradients, no tinted greys, and no cream or paper white as a page. White is only for
+sheets (cards, plates, tables) laid on the colour. The hues swap at night: violet becomes the page and aqua the band.
+`.is-dark` puts one section of a day page on the night palette: the Ingeniería chapter (a blueprint), Nodalix OS and the footer.
+On the home page the band colour marks a change of subject; it does not alternate on every section. Changing `--bg` also means
+changing the `theme-color` metas in `scripts/build.mjs`; `npm test` checks that they match and that text keeps 4.5:1.
 
 Theme follows the system, can be switched in the header and is stored in `localStorage`; the boot script sets it before paint.
 
