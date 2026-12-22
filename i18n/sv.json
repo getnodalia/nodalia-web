@@ -2380,5 +2380,15 @@
  "Nodalia Launcher en el tema claro · Captura publicada por el proyecto": "Nodalia Launcher i det ljusa temat · Skärmbild publicerad av projektet",
  "Nodalia Launcher en el tema claro, en vista de lista": "Nodalia Launcher i det ljusa temat, som lista",
  "Nodalia Launcher en el tema claro, en vista de lista (abrir imagen completa)": "Nodalia Launcher i det ljusa temat, som lista (öppna hela bilden)",
- "Nodalia Launcher en el tema claro, en vista de lista · Captura publicada por el proyecto": "Nodalia Launcher i det ljusa temat, som lista · Skärmbild publicerad av projektet"
+ "Nodalia Launcher en el tema claro, en vista de lista · Captura publicada por el proyecto": "Nodalia Launcher i det ljusa temat, som lista · Skärmbild publicerad av projektet",
+ "Perfiles y estado": "Profiler och status",
+ "Foto, banner, cargo y color, un estado que se quita solo y un modo No molestar. Los perfiles no van cifrados: los puede leer tu servidor.": "Bild, banner, titel och färg, en status som rensar sig själv och läget Stör ej. Profiler krypteras inte: din server kan läsa dem.",
+ "Mensajes de voz": "Röstmeddelanden",
+ "Graba un audio y escúchalo a 1×, 1,5× o 2× sin que cambie el tono de la voz. Va cifrado de extremo a extremo, como cualquier archivo.": "Spela in ett meddelande och lyssna i 1×, 1,5× eller 2× utan att röstens tonhöjd ändras. Det är totalsträckskrypterat, som alla filer.",
+ "Encuestas y avisos": "Omröstningar och aviseringar",
+ "Pregunta al canal, cita o reenvía un mensaje y elige qué conversaciones te avisan.": "Fråga kanalen, citera eller vidarebefordra ett meddelande och välj vilka konversationer som aviserar dig.",
+ "Un mensaje de voz en una conversación directa de Ágora, con el perfil de la otra persona a la derecha": "Ett röstmeddelande i en direktkonversation i Ágora, med den andra personens profil till höger",
+ "El perfil propio en Ágora, con foto, banner, cargo, color y estado": "Den egna profilen i Ágora med bild, banner, titel, färg och status",
+ "Un mensaje de voz en una conversación directa de Ágora, con el perfil de la otra persona a la derecha · Captura publicada por el proyecto": "Ett röstmeddelande i en direktkonversation i Ágora, med den andra personens profil till höger · Skärmbild publicerad av projektet",
+ "El perfil propio en Ágora, con foto, banner, cargo, color y estado (abrir imagen completa)": "Den egna profilen i Ágora med bild, banner, titel, färg och status (öppna hela bilden)"
 }

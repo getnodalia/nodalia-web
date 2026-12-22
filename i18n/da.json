@@ -2380,5 +2380,15 @@
  "Nodalia Launcher en el tema claro · Captura publicada por el proyecto": "Nodalia Launcher i det lyse tema · Skærmbillede udgivet af projektet",
  "Nodalia Launcher en el tema claro, en vista de lista": "Nodalia Launcher i det lyse tema, som liste",
  "Nodalia Launcher en el tema claro, en vista de lista (abrir imagen completa)": "Nodalia Launcher i det lyse tema, som liste (åbn hele billedet)",
- "Nodalia Launcher en el tema claro, en vista de lista · Captura publicada por el proyecto": "Nodalia Launcher i det lyse tema, som liste · Skærmbillede udgivet af projektet"
+ "Nodalia Launcher en el tema claro, en vista de lista · Captura publicada por el proyecto": "Nodalia Launcher i det lyse tema, som liste · Skærmbillede udgivet af projektet",
+ "Perfiles y estado": "Profiler og status",
+ "Foto, banner, cargo y color, un estado que se quita solo y un modo No molestar. Los perfiles no van cifrados: los puede leer tu servidor.": "Billede, banner, stilling og farve, en status, der fjerner sig selv, og Forstyr ikke. Profiler er ikke krypterede: din server kan læse dem.",
+ "Mensajes de voz": "Talebeskeder",
+ "Graba un audio y escúchalo a 1×, 1,5× o 2× sin que cambie el tono de la voz. Va cifrado de extremo a extremo, como cualquier archivo.": "Optag en besked, og lyt ved 1×, 1,5× eller 2×, uden at stemmens tonehøjde ændres. Den er end-to-end-krypteret som enhver fil.",
+ "Encuestas y avisos": "Afstemninger og notifikationer",
+ "Pregunta al canal, cita o reenvía un mensaje y elige qué conversaciones te avisan.": "Spørg kanalen, citer eller videresend en besked, og vælg, hvilke samtaler der giver dig besked.",
+ "Un mensaje de voz en una conversación directa de Ágora, con el perfil de la otra persona a la derecha": "En talebesked i en direkte samtale i Ágora med den anden persons profil til højre",
+ "El perfil propio en Ágora, con foto, banner, cargo, color y estado": "Din egen profil i Ágora med billede, banner, stilling, farve og status",
+ "Un mensaje de voz en una conversación directa de Ágora, con el perfil de la otra persona a la derecha · Captura publicada por el proyecto": "En talebesked i en direkte samtale i Ágora med den anden persons profil til højre · Skærmbillede udgivet af projektet",
+ "El perfil propio en Ágora, con foto, banner, cargo, color y estado (abrir imagen completa)": "Din egen profil i Ágora med billede, banner, stilling, farve og status (åbn hele billedet)"
 }

@@ -2380,5 +2380,15 @@
  "Nodalia Launcher en el tema claro · Captura publicada por el proyecto": "ライトテーマの Nodalia Launcher · プロジェクトが公開しているスクリーンショット",
  "Nodalia Launcher en el tema claro, en vista de lista": "ライトテーマの Nodalia Launcher。リスト表示",
  "Nodalia Launcher en el tema claro, en vista de lista (abrir imagen completa)": "ライトテーマの Nodalia Launcher。リスト表示（画像全体を開く）",
- "Nodalia Launcher en el tema claro, en vista de lista · Captura publicada por el proyecto": "ライトテーマの Nodalia Launcher。リスト表示 · プロジェクトが公開しているスクリーンショット"
+ "Nodalia Launcher en el tema claro, en vista de lista · Captura publicada por el proyecto": "ライトテーマの Nodalia Launcher。リスト表示 · プロジェクトが公開しているスクリーンショット",
+ "Perfiles y estado": "プロフィールとステータス",
+ "Foto, banner, cargo y color, un estado que se quita solo y un modo No molestar. Los perfiles no van cifrados: los puede leer tu servidor.": "写真、バナー、役職、色、自動で消えるステータス、そして「おやすみモード」。プロフィールは暗号化されず、サーバーから読み取れます。",
+ "Mensajes de voz": "ボイスメッセージ",
+ "Graba un audio y escúchalo a 1×, 1,5× o 2× sin que cambie el tono de la voz. Va cifrado de extremo a extremo, como cualquier archivo.": "録音したメッセージを、声の高さを変えずに1×、1.5×、2×で再生できます。ほかのファイルと同じくエンドツーエンドで暗号化されます。",
+ "Encuestas y avisos": "投票と通知",
+ "Pregunta al canal, cita o reenvía un mensaje y elige qué conversaciones te avisan.": "チャンネルに質問し、メッセージを引用または転送し、通知を受け取る会話を選べます。",
+ "Un mensaje de voz en una conversación directa de Ágora, con el perfil de la otra persona a la derecha": "Ágoraのダイレクトメッセージ内のボイスメッセージ。右側に相手のプロフィール",
+ "El perfil propio en Ágora, con foto, banner, cargo, color y estado": "Ágoraの自分のプロフィール。写真、バナー、役職、色、ステータス",
+ "Un mensaje de voz en una conversación directa de Ágora, con el perfil de la otra persona a la derecha · Captura publicada por el proyecto": "Ágoraのダイレクトメッセージ内のボイスメッセージ。右側に相手のプロフィール · プロジェクトが公開したスクリーンショット",
+ "El perfil propio en Ágora, con foto, banner, cargo, color y estado (abrir imagen completa)": "Ágoraの自分のプロフィール。写真、バナー、役職、色、ステータス（フルサイズの画像を開く）"
 }

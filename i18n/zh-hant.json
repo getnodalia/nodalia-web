@@ -2380,5 +2380,15 @@
  "Nodalia Launcher en el tema claro · Captura publicada por el proyecto": "淺色主題下的 Nodalia Launcher · 專案發布的螢幕截圖",
  "Nodalia Launcher en el tema claro, en vista de lista": "淺色主題下的 Nodalia Launcher,清單檢視",
  "Nodalia Launcher en el tema claro, en vista de lista (abrir imagen completa)": "淺色主題下的 Nodalia Launcher,清單檢視（開啟完整圖片）",
- "Nodalia Launcher en el tema claro, en vista de lista · Captura publicada por el proyecto": "淺色主題下的 Nodalia Launcher,清單檢視 · 專案發布的螢幕截圖"
+ "Nodalia Launcher en el tema claro, en vista de lista · Captura publicada por el proyecto": "淺色主題下的 Nodalia Launcher,清單檢視 · 專案發布的螢幕截圖",
+ "Perfiles y estado": "個人檔案與狀態",
+ "Foto, banner, cargo y color, un estado que se quita solo y un modo No molestar. Los perfiles no van cifrados: los puede leer tu servidor.": "頭像、橫幅、職稱和顏色，可自動清除的狀態，以及勿擾模式。個人檔案不加密：你的伺服器可以讀取。",
+ "Mensajes de voz": "語音訊息",
+ "Graba un audio y escúchalo a 1×, 1,5× o 2× sin que cambie el tono de la voz. Va cifrado de extremo a extremo, como cualquier archivo.": "錄製訊息，並以 1×、1.5× 或 2× 收聽而不改變音調。與任何檔案一樣，語音訊息經過端對端加密。",
+ "Encuestas y avisos": "投票與通知",
+ "Pregunta al canal, cita o reenvía un mensaje y elige qué conversaciones te avisan.": "向頻道提問，引用或轉寄訊息，並選擇哪些對話會通知你。",
+ "Un mensaje de voz en una conversación directa de Ágora, con el perfil de la otra persona a la derecha": "Ágora 私訊中的一則語音訊息，右側是對方的個人檔案",
+ "El perfil propio en Ágora, con foto, banner, cargo, color y estado": "Ágora 中自己的個人檔案，包含頭像、橫幅、職稱、顏色和狀態",
+ "Un mensaje de voz en una conversación directa de Ágora, con el perfil de la otra persona a la derecha · Captura publicada por el proyecto": "Ágora 私訊中的一則語音訊息，右側是對方的個人檔案 · 專案發布的截圖",
+ "El perfil propio en Ágora, con foto, banner, cargo, color y estado (abrir imagen completa)": "Ágora 中自己的個人檔案，包含頭像、橫幅、職稱、顏色和狀態（開啟完整圖片）"
 }
