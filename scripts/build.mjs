@@ -267,7 +267,7 @@ function chapterBody(family) {
   }
   return `<div class="ch-extra"><h3 class="ch-extra-title">Vídeos y Studium</h3><p>Recorridos de un minuto por las aplicaciones reales y una herramienta para estudiar con tu propia IA.</p></div>`;
 }
-const chapter = (family, i) => `<article class="chapter ch-${e(family.id)} ch-v${(i % 4) + 1}${family.id === 'ingenieria' ? ' is-dark' : ''}" id="${e(family.id)}" aria-labelledby="h-${e(family.id)}"><div class="container ch-grid">
+const chapter = (family, i) => `<article class="chapter ch-${e(family.id)} ch-v${(i % 4) + 1}" id="${e(family.id)}" aria-labelledby="h-${e(family.id)}"><div class="container ch-grid">
   <header class="ch-head"><span class="ch-num" aria-hidden="true">${e(family.num)}</span><p class="kicker" data-reveal>${e(family.label)}</p><h3 id="h-${e(family.id)}" class="ch-title" data-reveal>${e(family.title)}</h3><p class="ch-blurb" data-reveal>${e(family.blurb)}</p><p class="ch-trait" data-reveal>${e(family.trait)}</p>${A(suiteUrl(family), `Ver ${e(family.label)} ${arrowRight}`, 'text-link')}</header>
   <figure class="ch-plate" data-reveal>${familyPlates[family.plate]()}</figure>
   ${chapterBody(family)}

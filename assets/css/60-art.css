@@ -22,7 +22,7 @@
 .a-wash1{fill:var(--p1);opacity:.22}.a-wash3{fill:var(--p3);opacity:.35}
 .a-ink{fill:var(--art-ink)}
 .a-paper{fill:var(--art-paper)}.a-paper2{fill:var(--art-paper2)}
-.a-blend{isolation:isolate}
+.a-blend{isolation:isolate;--p1:var(--mix1);--p2:var(--mix2);--p4:var(--mix4)}
 .a-blend circle{mix-blend-mode:var(--art-blend);opacity:.82}
 .a-knob{fill:var(--art-paper);stroke:var(--art-line);stroke-width:1.5}
 .a-anchor{fill:var(--art-paper);stroke:var(--art-line);stroke-width:1.5}

@@ -34,7 +34,7 @@ Todo se publica en el proyecto Cloudflare Pages `nodalia-portal`. Los subdominio
 
 ## Diseño
 
-Dirección «Atlas» (ver [`DESIGN.md`](DESIGN.md)): los dos colores del logotipo como página (aguamarina y lavanda de día, índigo y petróleo de noche), Fraunces + Inter + IBM Plex Mono autoalojadas, ilustraciones procedurales rotuladas como tales y capturas reales en `assets/screens/<app>/`. Sin mockups falsos, métricas inventadas ni promesas de funciones no publicadas.
+Dirección «Atlas» (ver [`DESIGN.md`](DESIGN.md)): los colores del logotipo como página (aguamarina de día, índigo de noche), Fraunces + Inter + IBM Plex Mono autoalojadas, ilustraciones procedurales rotuladas como tales y capturas reales en `assets/screens/<app>/`. Sin mockups falsos, métricas inventadas ni promesas de funciones no publicadas.
 
 - `assets/css/*.css`: el sistema de estilos; se concatenan por orden de nombre y se publican como `styles.<hash>.css` (sin CDN de tipografías). Los tokens y los acentos por app están en `00-tokens.css` y `05-accents.css`.
 - `assets/atlas.js`: megamenú, buscador (Ctrl/⌘+K), menú móvil, aparición al hacer scroll, comparador de temas y selector de necesidades. Sin JavaScript todo enlaza a `/aplicaciones/`.

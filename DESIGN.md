@@ -1,8 +1,7 @@
 # Nodalia web: design system ("Atlas")
 
 The getnodalia.com direction. It is the web's own language, not NDL pasted onto a page: NDL lives in the apps; the site is an
-editorial atlas of the workshop, printed on the two colours of the Nodalia mark: aqua with periwinkle bands by day, deep indigo
-with petrol bands by night. Both themes are designed, never inverted.
+editorial atlas of the workshop, printed on the colours of the Nodalia mark: aqua by day, deep indigo by night. Both themes are designed, never inverted.
 Tokens live in `assets/css/00-tokens.css`; pages never use raw values.
 
 ## Principles
@@ -17,15 +16,16 @@ Tokens live in `assets/css/00-tokens.css`; pages never use raw values.
 
 | Role | Day | Night |
 |---|---|---|
-| `--bg` / `--bg-2` / `--surface` | #A3E3E6 / #C2BAFF / #F4F8FB | #17133B / #0B3A42 / #231D54 |
+| `--bg` / `--bg-2` / `--surface` | #A3E3E6 / #C4EEF0 / #F4F8FB | #17133B / #201A4D / #2A2360 |
 | `--deep` (footer) | #100C2B | #100C2B |
 | `--ink` / `--text` / `--muted` | #0B0D13 / #1D2733 / #2E3A48 | #F4F5F9 / #D0D1E6 / #B9BAD6 |
 | `--signal` (text, rules) | #3A22B5 | #8ADBE0 |
 | Figure pigments `--p1…p6` | deep, calm | luminous |
 
 Colour is flat and covers whole sections: no gradients, no tinted greys, and no cream or paper white as a page. White is only for
-sheets (cards, plates, tables) laid on the colour. The hues swap at night: violet becomes the page and aqua the band.
-`.is-dark` puts one section of a day page on the night palette: the Ingeniería chapter (a blueprint), Nodalix OS and the footer.
+sheets (cards, plates, tables) laid on the colour. Each theme has one hue: bands are a lighter step
+of the page, never a second colour, and the other colour of the mark appears only as the accent (links, rules, figures).
+`.is-dark` puts one section of a day page on the night palette: Nodalix OS and the footer.
 On the home page the band colour marks a change of subject; it does not alternate on every section. Changing `--bg` also means
 changing the `theme-color` metas in `scripts/build.mjs`; `npm test` checks that they match and that text keeps 4.5:1.
 

@@ -65,7 +65,7 @@ html:not([data-atlas]) .story-step{opacity:1}
 /* Chapters */
 .chapters>.container:first-child{padding-top:clamp(64px,9vw,128px)}
 .chapter{padding-block:clamp(56px,7vw,104px);border-top:1px solid var(--line);position:relative}
-/* Rhythm, not stripes: two chapters take the band colour and Ingeniería is a blueprint at night. */
+/* Rhythm, not stripes: two chapters take the lighter band. */
 .ch-creatividad,.ch-sistema{background:var(--bg-2)}
 .ch-grid{display:grid;gap:clamp(24px,4vw,56px)}
 .ch-num{display:block;font-family:var(--display);font-size:clamp(64px,8vw,112px);font-weight:300;font-style:italic;line-height:.8;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.25px rgb(var(--fg) / .5);margin-bottom:6px;user-select:none}
@@ -177,7 +177,7 @@ html[data-atlas] .cmp-range{display:block}
 @media (max-width:900px){.eco-grid{grid-template-columns:1fr}}
 
 /* Nodalix OS */
-.os{padding-block:clamp(64px,9vw,128px);background:var(--bg-2);border-block:1px solid var(--line)}
+.os{padding-block:clamp(64px,9vw,128px);border-block:1px solid var(--line)}
 .os-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:center}
 .os-copy{display:grid;gap:22px}
 .os-copy h2{font-size:clamp(36px,5vw,72px)}
