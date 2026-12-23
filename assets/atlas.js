@@ -8,27 +8,95 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 root.dataset.atlas = '';
 window.__nodaliaMotion = true;
 
-// Scroll progress and the bar's state.
-const bar = $('[data-topbar]');
-const progress = $('.scroll-progress');
+// One colour on screen at a time: the page takes the hue of the section in the middle of the window.
+const body = doc.body;
+const home = [...body.classList].find((name) => name.startsWith('accent-'));
+const zones = $$('main [data-hue]');
+let hue = home;
+let borrowed = '';  // the hue of a family someone is pointing at in the hero
+const paint = () => {
+  const next = borrowed || hue;
+  if (!next || body.classList.contains(next)) return;
+  body.classList.remove(...[...body.classList].filter((name) => name.startsWith('accent-')));
+  body.classList.add(next);
+  const colour = getComputedStyle(body).getPropertyValue('--bg').trim();
+  $$('meta[name="theme-color"]').forEach((meta) => { meta.content = colour; });
+};
 let ticking = false;
 const onScroll = () => {
   ticking = false;
-  const max = root.scrollHeight - innerHeight;
-  if (progress) progress.style.setProperty('--p', max > 0 ? (scrollY / max).toFixed(4) : '0');
-  if (bar) bar.dataset.scrolled = scrollY > 8 ? 'true' : 'false';
+  const middle = innerHeight * 0.5;
+  const zone = zones.find((element) => { const { top, bottom } = element.getBoundingClientRect(); return top <= middle && bottom > middle; });
+  if (zone) hue = `accent-${zone.dataset.hue}`;
+  paint();
 };
-addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-onScroll();
+if (zones.length) {
+  const queue = () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue, { passive: true });
+  onScroll();
+}
 
-// Reveal on entry.
+// The group photo: heads near the pointer look up, and pointing at a family makes its members step forward.
+const hero = $('.hero');
+if (hero) {
+  const crowd = $$('.crowd li', hero);
+  const stage = $('.hero-crowd', hero);
+  if (!reduce && matchMedia('(hover: hover)').matches) {
+    let frame = 0;
+    const lift = (x, y) => {
+      frame = 0;
+      const reach = stage.clientWidth * 0.17;
+      for (const li of crowd) {
+        const box = li.getBoundingClientRect();
+        const near = x === null ? 0 : Math.max(0, 1 - Math.hypot(x - (box.left + box.width / 2), y - (box.top + box.height / 2)) / reach);
+        li.style.setProperty('--lift', (near * 6).toFixed(1));
+      }
+    };
+    stage.addEventListener('pointermove', (event) => { if (!frame) frame = requestAnimationFrame(() => lift(event.clientX, event.clientY)); });
+    stage.addEventListener('pointerleave', () => { cancelAnimationFrame(frame); lift(null); });
+  }
+  $$('a[data-family]', hero).forEach((link) => {
+    const call = () => {
+      const members = crowd.filter((li) => li.dataset.f === link.dataset.family);
+      if (members.length) hero.dataset.calling = '';
+      crowd.forEach((li) => li.classList.toggle('is-called', members.includes(li)));
+      borrowed = `accent-${link.dataset.familyHue}`;
+      paint();
+    };
+    const dismiss = () => { delete hero.dataset.calling; borrowed = ''; paint(); };
+    link.addEventListener('pointerenter', (event) => { if (event.pointerType !== 'touch') call(); });
+    link.addEventListener('pointerleave', dismiss);
+    link.addEventListener('focus', () => { if (link.matches(':focus-visible')) call(); });
+    link.addEventListener('blur', dismiss);
+  });
+}
+
+// A family stands up from behind its line the first time it comes on screen.
+const troupes = $$('.troupe');
 if (!reduce && 'IntersectionObserver' in window) {
   const seen = new IntersectionObserver((entries) => {
-    for (const entry of entries) if (entry.isIntersecting) { entry.target.classList.add('is-in'); seen.unobserve(entry.target); }
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-  $$('[data-reveal]').forEach((element) => seen.observe(element));
+    for (const { isIntersecting, target } of entries) if (isIntersecting) {
+      seen.unobserve(target);
+      target.classList.add('is-in');
+      setTimeout(() => target.classList.add('is-settled'), 1400);
+    }
+  }, { threshold: 0.12 });
+  troupes.forEach((troupe) => { [...troupe.children].forEach((li, i) => li.style.setProperty('--n', i)); seen.observe(troupe); });
 } else {
   root.classList.remove('js');
+}
+
+// What do you need: the person who answers steps up beside the list.
+const needs = $$('.need-list a');
+if (needs.length) {
+  const people = $$('.need-stage figure');
+  const answer = (link) => {
+    needs.forEach((other) => other.classList.toggle('is-on', other === link));
+    people.forEach((figure) => figure.classList.toggle('is-on', figure.dataset.need === link.dataset.need));
+  };
+  needs.forEach((link) => ['pointerenter', 'focus'].forEach((name) => link.addEventListener(name, () => answer(link))));
+  answer(needs[0]);
 }
 
 // Mega menu: opens on click, closes on Escape, on an outside click and when focus leaves it.
@@ -81,7 +149,7 @@ if (search && typeof search.showModal === 'function') {
     }
     return total + (entry.kind === 'app' ? 1 : 0);
   };
-  const paint = () => {
+  const list = () => {
     hits.replaceChildren(...results.map((entry, i) => {
       const li = doc.createElement('li');
       li.setAttribute('role', 'option');
@@ -101,7 +169,7 @@ if (search && typeof search.showModal === 'function') {
     current = results.length && terms.length ? 0 : -1;
     none.hidden = results.length > 0;
     hint.hidden = terms.length > 0;
-    paint();
+    list();
   };
   const openSearch = () => { if (!search.open) { search.showModal(); input.value = ''; run(); } input.focus(); };
   input.setAttribute('role', 'combobox');
@@ -113,7 +181,7 @@ if (search && typeof search.showModal === 'function') {
       event.preventDefault();
       if (!results.length) return;
       current = (current + (event.key === 'ArrowDown' ? 1 : -1) + results.length) % results.length;
-      paint();
+      list();
       $(`#hit-${current}`, hits)?.scrollIntoView({ block: 'nearest' });
     } else if (event.key === 'Enter' && results[current]) {
       event.preventDefault();
@@ -128,46 +196,6 @@ if (search && typeof search.showModal === 'function') {
     if ((event.key === 'k' || event.key === 'K') && (event.metaKey || event.ctrlKey)) { event.preventDefault(); openSearch(); }
     else if (event.key === '/' && !typing && !event.metaKey && !event.ctrlKey) { event.preventDefault(); openSearch(); }
   });
-}
-
-// The story: one figure that becomes the next as each step reaches the middle of the screen.
-const story = $('[data-story]');
-if (story) {
-  const shapes = JSON.parse(story.dataset.shapes);
-  const path = $('.story-path', story);
-  const svg = $('.story-svg', story);
-  const steps = $$('.story-step', story);
-  const closed = (i) => i !== 1 && i !== 3;
-  const toPath = (points, close) => `M${points.map(([x, y]) => `${x} ${y}`).join('L')}${close ? 'Z' : ''}`;
-  let shown = 0;
-  let frame = 0;
-  const set = (points, close) => path.setAttribute('d', toPath(points, close));
-  const go = (to) => {
-    if (to === shown) return;
-    const from = shapes[shown];
-    const target = shapes[to];
-    const previous = shown;
-    shown = to;
-    svg.dataset.active = String(to);
-    steps.forEach((step, i) => step.classList.toggle('is-active', i === to));
-    cancelAnimationFrame(frame);
-    if (reduce) { set(target, closed(to)); return; }
-    const start = performance.now();
-    const tick = (now) => {
-      const t = Math.min(1, (now - start) / 820);
-      const k = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-      set(from.map(([x, y], i) => [(x + (target[i][0] - x) * k).toFixed(1), (y + (target[i][1] - y) * k).toFixed(1)]), t === 1 ? closed(to) : closed(previous) && closed(to));
-      if (t < 1) frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-  };
-  steps[0]?.classList.add('is-active');
-  if ('IntersectionObserver' in window) {
-    const watch = new IntersectionObserver((entries) => {
-      for (const entry of entries) if (entry.isIntersecting) go(steps.indexOf(entry.target));
-    }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
-    steps.forEach((step) => watch.observe(step));
-  }
 }
 
 // Light/dark comparison of real screenshots.

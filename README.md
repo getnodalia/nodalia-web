@@ -34,13 +34,13 @@ Todo se publica en el proyecto Cloudflare Pages `nodalia-portal`. Los subdominio
 
 ## Diseño
 
-Dirección «Atlas» (ver [`DESIGN.md`](DESIGN.md)): los colores del logotipo como página (aguamarina de día, índigo de noche), Fraunces + Inter + IBM Plex Mono autoalojadas, ilustraciones procedurales rotuladas como tales y capturas reales en `assets/screens/<app>/`. Sin mockups falsos, métricas inventadas ni promesas de funciones no publicadas.
+Dirección «El reparto» (ver [`DESIGN.md`](DESIGN.md)): los retratos de los iconos recortados en blanco y negro sobre un solo color por página, con títulos de cartel que llenan el ancho, Anybody y Onest autoalojadas, y capturas reales en `assets/screens/<app>/`. Sin mockups falsos, métricas inventadas ni promesas de funciones no publicadas.
 
-- `assets/css/*.css`: el sistema de estilos; se concatenan por orden de nombre y se publican como `styles.<hash>.css` (sin CDN de tipografías). Los tokens y los acentos por app están en `00-tokens.css` y `05-accents.css`.
-- `assets/atlas.js`: megamenú, buscador (Ctrl/⌘+K), menú móvil, aparición al hacer scroll, comparador de temas y selector de necesidades. Sin JavaScript todo enlaza a `/aplicaciones/`.
-- `scripts/site-data.mjs`: las ocho familias, las intenciones de búsqueda y las necesidades. `scripts/art-*.mjs`: la biblioteca de ilustraciones.
+- `assets/css/*.css`: el sistema de estilos; se concatenan por orden de nombre y se publican como `styles.<hash>.css` (sin CDN de tipografías). Los tokens están en `00-tokens.css`; los colores, en `05-hues.css`, que escribe `node scripts/palette.mjs`.
+- `assets/atlas.js`: megamenú, buscador (Ctrl/⌘+K), menú móvil, color de la página según la sección, familias que llaman a sus figuras, comparador de temas y selector de necesidades. Sin JavaScript todo enlaza a `/aplicaciones/`.
+- `scripts/site-data.mjs`: las ocho familias, las intenciones de búsqueda y las necesidades. `scripts/cast.mjs`: quién es la cara de cada aplicación y su sitio en la foto de grupo; los recortes están en `assets/figures/`.
 - `assets/theme.js`: selector de tema claro/oscuro; el `<script>` de arranque en `<head>` aplica la elección guardada antes de pintar para evitar el parpadeo.
-- `assets/fonts/`: Fraunces, Inter e IBM Plex Mono, subconjunto latino, autoalojadas. Licencia SIL OFL 1.1 (`OFL-*.txt`).
+- `assets/fonts/`: Anybody (títulos) y Onest (texto), autoalojadas. Licencia SIL OFL 1.1 (`OFL-*.txt`).
 - `scripts/releases.mjs`: al generar, lee la última versión publicada de cada app en GitHub Releases, así las páginas salen con la versión y los enlaces de descarga actuales sin editarlas. Si GitHub no responde usa `data/releases.json`, la última lectura guardada (`npm run releases` la renueva; `NODALIA_OFFLINE=1` no consulta la red).
 - `assets/releases.js`: franja de últimas versiones del portal; consulta GitHub Releases en el navegador y muestra un proyecto en cuanto publica su primera versión.
 - `assets/app-download.js`: botón de descarga de Vinilo, Lienzo y cualquier app con `downloads` en `data/apps.json` (patrones de nombre de archivo por sistema). Ofrece el DMG con la manzana en un Mac, el AppImage con el pingüino en Linux y el instalador en Windows; parte de la versión con la que se generó la página y comprueba en GitHub si hay otra más nueva.
