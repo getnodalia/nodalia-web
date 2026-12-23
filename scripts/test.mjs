@@ -143,7 +143,12 @@ assert.ok(githubSponsors === null || githubSponsors === organizationSponsors);
 assert.ok(githubSponsorsFallback === null || githubSponsorsFallback === personalSponsors);
 for (const { code, tag, rtl } of i18n.locales) {
   const promo = await readFile(path.join(site, i18n.localePath(code).slice(1), 'index.html'), 'utf8');
+  for (const address of ['hello', 'support', 'daniel', 'press', 'security', 'sponsors', 'partnerships', 'research', 'aerospace']) {
+    assert.ok(promo.includes(`href="mailto:${address}@getnodalia.com"`), `${code}: falta el contacto ${address}`);
+  }
+  assert.doesNotMatch(promo, /(?:hola|noreply)@getnodalia\.com/i);
   const page = await readFile(path.join(site, 'sponsor', i18n.localePath(code).slice(1), 'index.html'), 'utf8');
+  assert.ok(page.includes('href="mailto:sponsors@getnodalia.com"'));
   const canonical = `https://getnodalia.com/sponsor${i18n.localePath(code)}`;
   assert.ok(promo.includes(`<a class="support-link" href="${canonical}"`), `${code} sin enlace al fondo en la barra superior`);
   assert.ok(promo.includes(`<a href="${canonical}" class="drawer-main drawer-support"`), `${code} sin enlace al fondo en el menú móvil`);

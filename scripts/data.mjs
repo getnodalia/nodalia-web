@@ -12,7 +12,14 @@ const rawAsset = (repo, assetPath, branch = 'main') =>
 
 export const brand = {
   name: 'Nodalia',
-  email: 'hola@getnodalia.com',
+  email: 'hello@getnodalia.com',
+  support: 'support@getnodalia.com',
+  sponsors: 'sponsors@getnodalia.com',
+  founder: 'daniel@getnodalia.com',
+  contacts: [
+    'security@getnodalia.com', 'press@getnodalia.com', 'partnerships@getnodalia.com',
+    'research@getnodalia.com', 'aerospace@getnodalia.com',
+  ],
   github: "https://github.com/getnodalia",
   portal: 'https://getnodalia.com',
   instagram: 'https://www.instagram.com/getnodalia/',

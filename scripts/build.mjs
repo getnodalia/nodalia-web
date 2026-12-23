@@ -103,9 +103,14 @@ const learnAction = (app, stacked) => {
 };
 const tutorialBlock = (app) => (tutorials[app.id] ? `<section class="section tutorial-section" id="aprender"><div class="container"><div class="section-head"><h2 data-reveal>Aprende a usar ${e(app.name)}.</h2><p data-reveal>Un recorrido por la aplicación real, paso a paso. Pulsa un paso para ir a ese momento del vídeo.</p></div>${tutorialLayout(app)}</div><script type="module" src="${tutorialSrc}"></script></section>` : '');
 const faqSchema = (items) => ({'@type':'FAQPage',mainEntity:items.map(([q, a]) => ({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))});
-const faqBlock = (items) => `<section class="section faq-section" id="faq"><div class="container faq-layout">
-  <div data-reveal="left"><h2>Preguntas frecuentes</h2><p>¿No encuentras tu duda? Escribe a ${A(`mailto:${brand.email}`, e(brand.email), 'text-link')}</p></div>
-  <div class="faq">${items.map(([q, a]) => `<details class="faq-item" data-reveal><summary>${e(q)}<span class="faq-mark" aria-hidden="true"></span></summary><p>${e(a)}</p></details>`).join('')}</div>
+const contactLink = (address) => A(`mailto:${address}`, `<bdi translate="no" dir="ltr">${e(address)}</bdi>`, 'text-link');
+const contactDirectory = () => `<details class="faq-item" id="contacto" data-reveal>
+    <summary>Contacto<span class="faq-mark" aria-hidden="true"></span></summary>
+    <ul class="contact-directory">${[brand.email, brand.support, ...brand.contacts, brand.sponsors].map((address) => `<li>${contactLink(address)}</li>`).join('')}</ul>
+  </details>`;
+const faqBlock = (items, directory = false) => `<section class="section faq-section" id="faq"><div class="container faq-layout">
+  <div data-reveal="left"><h2>Preguntas frecuentes</h2><p>¿No encuentras tu duda? Escribe a ${contactLink(brand.support)}</p></div>
+  <div class="faq">${items.map(([q, a]) => `<details class="faq-item" data-reveal><summary>${e(q)}<span class="faq-mark" aria-hidden="true"></span></summary><p>${e(a)}</p></details>`).join('')}${directory ? contactDirectory() : ''}</div>
 </div></section>`;
 const table = (head, rows) => `<div class="table-wrap" data-reveal><table class="table"><thead><tr>${head.map((h) => `<th scope="col">${e(h)}</th>`).join('')}</tr></thead><tbody>${rows.map((row) => `<tr>${row.map((cell, i) => (i === 0 ? `<th scope="row">${e(cell)}</th>` : `<td>${e(cell)}</td>`)).join('')}</tr>`).join('')}</tbody></table></div>`;
 const specCard = (app) => `<div class="spec-card" data-reveal="left"><div class="spec-card-head">${iconImg(app, 'spec-icon', 60)}<div><strong>${e(app.name)}</strong><span>${e(app.category)}</span></div></div><dl class="spec-list">${app.specs.map(([k, v]) => `<div><dt>${e(k)}</dt><dd>${e(v)}</dd></div>`).join('')}</dl></div>`;
@@ -376,7 +381,7 @@ const communitySection = () => {
       ${A(sponsorUrl, 'Apoyar a Nodalia', 'btn btn-secondary')}
     </div>
     <div class="author" id="autor" data-reveal><span class="author-av"><span aria-hidden="true" translate="no">${e(author.name.split(" ").filter((w, i, all) => i === 0 || i === all.length - 1).map((w) => w[0]).join(""))}</span><img src="${safeUrl(author.avatar)}" alt="Retrato de ${e(author.name)}" width="96" height="96" loading="lazy" decoding="async"/></span>
-      <div><strong>${e(author.name)}</strong><span class="lab">${e(author.role)}</span><p>${e(author.bio[0])}</p>${A(author.website, `danielmigueltejedor.com ${arrowRight}`, 'text-link', true)}</div></div>
+      <div><strong>${e(author.name)}</strong><span class="lab">${e(author.role)}</span><p>${e(author.bio[0])}</p>${A(author.website, `danielmigueltejedor.com ${arrowRight}`, 'text-link', true)}<br/>${contactLink(brand.founder)}</div></div>
   </div>
 </div></section>`;
 };
@@ -415,7 +420,7 @@ async function home() {
     ${osSection()}
     ${philosophySection()}
     ${communitySection()}
-    ${faqBlock(site.faq)}
+    ${faqBlock(site.faq, true)}
     <section class="contact"><div class="container"><p class="contact-lead" data-reveal>¿Una duda, una idea o un fallo que contar?</p><a class="contact-mail" data-reveal href="${safeUrl(`mailto:${brand.email}`)}">${e(brand.email)}</a></div></section>`,
   });
 }
@@ -841,7 +846,7 @@ function sponsorPage() {
   const provider = githubSponsors ?? githubSponsorsFallback;
   const usingPersonalProfile = !githubSponsors && Boolean(githubSponsorsFallback);
   const reportsUrl = `${brand.github}/foundation/tree/main/funding/reports`;
-  const mail = `mailto:${brand.email}`;
+  const mail = `mailto:${brand.sponsors}`;
   const faq = [
     ['¿Cuánto cuesta?', 'Todas las aplicaciones y sus funcionalidades son gratuitas. Cada licencia permite el uso personal, educativo y comercial según sus condiciones.'],
     ['¿Qué recibe un patrocinador?', 'Agradecimiento voluntario. Las aportaciones no compran acceso exclusivo, soporte ni influencia sobre las decisiones técnicas.'],
