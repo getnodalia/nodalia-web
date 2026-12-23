@@ -64,7 +64,7 @@ function tokenize(html) {
  * las escribiría una persona en cada idioma: con comas y con «›».
  */
 const LIST_SEPARATORS = { ja: '、', 'zh-hans': '、', 'zh-hant': '、', ar: '، ' };
-export const punctuate = (text, code) => text.replace(/\s*[·・]\s+|\s+[·・]\s*/g, LIST_SEPARATORS[code] ?? ', ').replaceAll(' → ', ' › ');
+export const punctuate = (text, code) => text.replace(/\s?[·・]\s|\s[·・]/g, LIST_SEPARATORS[code] ?? ', ').replaceAll(' → ', ' › ');
 
 /**
  * Traduce un documento HTML. `lookup(key)` devuelve la traducción o undefined.

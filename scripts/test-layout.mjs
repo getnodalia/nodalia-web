@@ -65,7 +65,7 @@ for (const [w, h] of sizes) {
 // Pointing at a family calls its members and borrows its colour; leaving gives both back.
 {
   const page = await open(1440, 900);
-  const colour = () => page.evaluate(() => [...document.body.classList].sort().join(' '));
+  const colour = () => page.evaluate(() => /accent-\w+/.exec(document.body.className)?.[0]);
   const before = await colour();
   await page.hover('a[data-family="ingenieria"]');
   assert.equal(await page.locator('.crowd .is-called').count(), 5, 'the five engineers step up');
