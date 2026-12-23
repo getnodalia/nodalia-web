@@ -65,7 +65,8 @@ html:not([data-atlas]) .story-step{opacity:1}
 /* Chapters */
 .chapters>.container:first-child{padding-top:clamp(64px,9vw,128px)}
 .chapter{padding-block:clamp(56px,7vw,104px);border-top:1px solid var(--line);position:relative}
-.chapter:nth-of-type(even){background:var(--bg-2)}
+/* Rhythm, not stripes: two chapters take the lighter band. */
+.ch-creatividad,.ch-sistema{background:var(--bg-2)}
 .ch-grid{display:grid;gap:clamp(24px,4vw,56px)}
 .ch-num{display:block;font-family:var(--display);font-size:clamp(64px,8vw,112px);font-weight:300;font-style:italic;line-height:.8;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.25px rgb(var(--fg) / .5);margin-bottom:6px;user-select:none}
 .ch-head{position:relative;z-index:1;display:grid;align-content:start;gap:14px;max-width:34rem}
@@ -112,7 +113,7 @@ html:not([data-atlas]) .story-step{opacity:1}
 .ch-creatividad .ch-apps{grid-template-columns:repeat(3,minmax(0,1fr))}
 .ch-creatividad .ch-app{grid-template-columns:1fr;padding:18px 14px}
 .ch-creatividad .ch-app img{grid-row:auto;width:72px;height:72px;border-radius:17px;margin-bottom:8px}
-.ch-ingenieria{background:var(--bg)!important;color:var(--text);background-image:linear-gradient(var(--art-grid) 1px,transparent 1px),linear-gradient(90deg,var(--art-grid) 1px,transparent 1px);background-size:48px 48px}
+.ch-ingenieria{background-image:linear-gradient(var(--art-grid) 1px,transparent 1px),linear-gradient(90deg,var(--art-grid) 1px,transparent 1px);background-size:48px 48px}
 .ch-sistema .ch-apps{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:stretch}
 @media (min-width:1100px){.ch-sistema .ch-apps{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .ch-sistema .ch-app{grid-template-columns:1fr;justify-items:center;text-align:center;padding:22px 12px;border:1px solid var(--line);background:var(--surface)}
@@ -176,7 +177,7 @@ html[data-atlas] .cmp-range{display:block}
 @media (max-width:900px){.eco-grid{grid-template-columns:1fr}}
 
 /* Nodalix OS */
-.os{padding-block:clamp(64px,9vw,128px);background:var(--bg-2);border-block:1px solid var(--line)}
+.os{padding-block:clamp(64px,9vw,128px);border-block:1px solid var(--line)}
 .os-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:center}
 .os-copy{display:grid;gap:22px}
 .os-copy h2{font-size:clamp(36px,5vw,72px)}

@@ -37,7 +37,7 @@ for (const id of SITES) {
   assert.match(page,/<meta name="description"/);
   assert.match(page,/nodalia-wordmark\.svg/);
   assert.match(page,/class="topbar"/);
-  assert.match(page,/class="footer"/);
+  assert.match(page,/class="footer\b/);
   assert.ok(page.includes('id="mega"') && page.includes('id="search"') && page.includes('id="drawer"'), `Faltan megamenú, buscador o menú móvil en ${id}`);
   assert.ok(page.includes('href="#contenido"'), `${id}: sin enlace para saltar al contenido`);
   const products = page.match(/<nav class="footer-products"[\s\S]*?<\/nav>/)?.[0] ?? '';
@@ -369,4 +369,29 @@ console.log('✓ Portal y veinticinco productos en getnodalia.com/<app>/, redire
     }
   }
   console.log('✓ Los módulos de las páginas solo importan archivos publicados, y las páginas llevan su hora de generación.');
+}
+
+{
+  // The page is a colour, so every text role must stay readable on each background, and the browser bar must match it.
+  const tokens = await readFile(path.join(root, 'assets', 'css', '00-tokens.css'), 'utf8');
+  const read = (block, name) => block.match(new RegExp(`--${name}:(#[0-9A-Fa-f]{6})`))?.[1] ?? assert.fail(`falta --${name}`);
+  const luminance = (hex) => [1, 3, 5].map((i) => Number.parseInt(hex.slice(i, i + 2), 16) / 255)
+    .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+    .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const contrast = (a, b) => { const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x); return (hi + 0.05) / (lo + 0.05); };
+  const blocks = {
+    light: tokens.match(/:root\{([^}]*)\}/)[1],
+    dark: tokens.match(/:root\[data-theme=dark\],\.is-dark\{([^}]*)\}/)[1],
+  };
+  const system = tokens.match(/:root:not\(\[data-theme\]\)\{([^}]*)\}/)[1];
+  assert.equal(system.replace(/\s+/g, ' '), blocks.dark.replace(/\s+/g, ' '), 'el tema oscuro del sistema y el elegido usan la misma paleta');
+  const home = await readFile(path.join(root, 'dist', 'portal', 'index.html'), 'utf8');
+  for (const [theme, block] of Object.entries(blocks)) {
+    for (const bg of ['bg', 'bg-2', 'surface', 'surface-2']) for (const ink of ['ink', 'text', 'muted', 'soft', 'signal', 'ok', 'warn']) {
+      const ratio = contrast(read(block, ink), read(block, bg));
+      assert.ok(ratio >= 4.5, `${theme}: --${ink} sobre --${bg} tiene contraste ${ratio.toFixed(2)}`);
+    }
+    assert.ok(home.includes(`<meta name="theme-color" content="${read(block, 'bg')}" media="(prefers-color-scheme: ${theme})"/>`), `theme-color de ${theme} no coincide con --bg`);
+  }
+  console.log('✓ Los textos se leen (4,5:1) sobre todos los fondos de ambos temas y theme-color coincide con la página.');
 }
