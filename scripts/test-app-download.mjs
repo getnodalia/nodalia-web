@@ -24,14 +24,14 @@ const v01 = {
 };
 assert.equal(choose(v01, vinilo, 'mac', 'arm').asset.name, 'Vinilo-0.1.0-native-macos-arm64.dmg');
 assert.equal(choose(v01, vinilo, 'mac', 'arm').found.macAlt.name, 'Vinilo-0.1.0-nodalia-macos-arm64.dmg');
-assert.equal(kind('macAlt', choose(v01, vinilo, 'mac', 'arm').found.macAlt), 'DMG · Apple Silicon');
+assert.equal(kind('macAlt', choose(v01, vinilo, 'mac', 'arm').found.macAlt), 'DMG, Apple Silicon');
 
 // Linux gets the penguin and the AppImage; a Mac the apple and the DMG.
 let c = choose(v2, vinilo, 'linux', 'x86');
 assert.equal(c.asset.name, 'Vinilo-2.0.0-x86_64.AppImage');
 assert.equal(c.icon, '/platform-linux.svg');
 assert.equal(c.title, 'Descargar para Linux');
-assert.equal(detail(c, 'es'), 'AppImage · x86_64 · 311 MB · v2.0.0');
+assert.equal(detail(c, 'es'), 'AppImage, x86_64, 311 MB, v2.0.0');
 c = choose(v2, vinilo, 'mac', 'arm');
 assert.equal(c.asset.name, 'Vinilo-2.0.0-macos-arm64.dmg');
 assert.equal(c.icon, '/platform-apple.svg');
@@ -40,7 +40,7 @@ assert.equal(c.title, 'Descargar para macOS');
 assert.equal(choose(v2, vinilo, 'mac', 'x86').asset, null);
 const universal = { ...v2, assets: [dl('vinilo', 'v2.0.0', 'Vinilo-2.0.0-macos-universal.dmg')] };
 assert.equal(choose(universal, vinilo, 'mac', 'x86').asset.name, 'Vinilo-2.0.0-macos-universal.dmg');
-assert.equal(kind('mac', choose(universal, vinilo, 'mac', 'x86').asset), 'DMG · Universal');
+assert.equal(kind('mac', choose(universal, vinilo, 'mac', 'x86').asset), 'DMG, Universal');
 const armAndUniversal = {
   ...v2,
   assets: [
@@ -238,7 +238,7 @@ assert.equal(render(() => null, null, lienzo, 'linux'), false);
   assert.equal(urls.length, 2);
   assert.match(els['launcher-primary-download'].href, /nodalia-launcher-0\.2\.0-macos-universal\.dmg$/);
   assert.equal(els['launcher-primary-icon'].src, '/platform-apple.svg');
-  assert.match(els['launcher-primary-detail'].textContent, /DMG · Universal/);
+  assert.match(els['launcher-primary-detail'].textContent, /DMG, Universal/);
   // The app's own button is untouched by the launcher's release.
   assert.equal(els['app-primary-download'].href, first.html_url);
   // A page with only the launcher block (the home page, Vortia) works too, and offline keeps the built release.

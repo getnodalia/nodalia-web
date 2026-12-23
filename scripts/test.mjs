@@ -369,26 +369,51 @@ console.log('✓ Portal y veinticinco productos en getnodalia.com/<app>/, redire
 }
 
 {
-  // The page is a colour, so every text role must stay readable on each background, and the browser bar must match it.
-  const tokens = await readFile(path.join(root, 'assets', 'css', '00-tokens.css'), 'utf8');
-  const read = (block, name) => block.match(new RegExp(`--${name}:(#[0-9A-Fa-f]{6})`))?.[1] ?? assert.fail(`falta --${name}`);
+  // Every page is painted in one hue: text must stay readable on it in both themes, and the browser bar must match it.
+  const { apps } = await import('./data.mjs');
+  const { hues, palette, hueCss } = await import('./palette.mjs');
   const luminance = (hex) => [1, 3, 5].map((i) => Number.parseInt(hex.slice(i, i + 2), 16) / 255)
     .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
     .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
   const contrast = (a, b) => { const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x); return (hi + 0.05) / (lo + 0.05); };
-  const blocks = {
-    light: tokens.match(/:root\{([^}]*)\}/)[1],
-    dark: tokens.match(/:root\[data-theme=dark\],\.is-dark\{([^}]*)\}/)[1],
-  };
-  const system = tokens.match(/:root:not\(\[data-theme\]\)\{([^}]*)\}/)[1];
-  assert.equal(system.replace(/\s+/g, ' '), blocks.dark.replace(/\s+/g, ' '), 'el tema oscuro del sistema y el elegido usan la misma paleta');
-  const home = await readFile(path.join(root, 'dist', 'portal', 'index.html'), 'utf8');
-  for (const [theme, block] of Object.entries(blocks)) {
-    for (const bg of ['bg', 'bg-2', 'surface', 'surface-2']) for (const ink of ['ink', 'text', 'muted', 'soft', 'signal', 'ok', 'warn']) {
-      const ratio = contrast(read(block, ink), read(block, bg));
-      assert.ok(ratio >= 4.5, `${theme}: --${ink} sobre --${bg} tiene contraste ${ratio.toFixed(2)}`);
+  const tokens = await readFile(path.join(root, 'assets', 'css', '00-tokens.css'), 'utf8');
+  const inkOf = { light: tokens.match(/:root\{[^}]*?--ink:(#[0-9A-F]{6})/i)[1], dark: tokens.match(/\[data-theme=dark\]\{[^}]*?--ink:(#[0-9A-F]{6})/i)[1] };
+  for (const name of Object.keys(hues)) for (const [theme, colours] of Object.entries(palette(name))) {
+    for (const bg of ['bg', 'bg-2', 'surface', 'surface-2']) for (const [role, value] of [['ink', inkOf[theme]], ['text', colours.text], ['muted', colours.muted], ['signal', colours.signal]]) {
+      const ratio = contrast(value, colours[bg]);
+      assert.ok(ratio >= 4.5, `${name}, ${theme}: --${role} sobre --${bg} tiene contraste ${ratio.toFixed(2)}`);
     }
-    assert.ok(home.includes(`<meta name="theme-color" content="${read(block, 'bg')}" media="(prefers-color-scheme: ${theme})"/>`), `theme-color de ${theme} no coincide con --bg`);
   }
-  console.log('✓ Los textos se leen (4,5:1) sobre todos los fondos de ambos temas y theme-color coincide con la página.');
+  assert.equal(await readFile(path.join(root, 'assets', 'css', '05-hues.css'), 'utf8'), hueCss(), 'assets/css/05-hues.css no está al día: node scripts/palette.mjs');
+  for (const app of apps) {
+    assert.ok(hues[app.accent], `${app.id}: el color «${app.accent}» no está en scripts/palette.mjs`);
+    const page = await readFile(path.join(root, 'dist', 'portal', app.id, 'index.html'), 'utf8');
+    for (const theme of ['light', 'dark']) assert.ok(page.includes(`<meta name="theme-color" content="${palette(app.accent)[theme].bg}" media="(prefers-color-scheme: ${theme})"/>`), `${app.id}: theme-color de ${theme} no coincide con su página`);
+  }
+  console.log('✓ Los textos se leen (4,5:1) en los dos temas de cada color, y theme-color coincide con la página.');
+}
+
+{
+  // The cast: every app has its cut-out in both sizes and stands in the group photo exactly once.
+  const { apps } = await import('./data.mjs');
+  const { cast, rows } = await import('./cast.mjs');
+  const { access } = await import('node:fs/promises');
+  const home = await readFile(path.join(root, 'dist', 'portal', 'index.html'), 'utf8');
+  const crowd = home.slice(home.indexOf('<ul class="crowd"'), home.indexOf('</ul>', home.indexOf('<ul class="crowd"')));
+  for (const app of apps) {
+    assert.ok(cast[app.id], `${app.id} no tiene figura en scripts/cast.mjs`);
+    for (const width of [320, 760]) await access(path.join(root, 'dist', 'portal', 'figures', `${app.id}-${width}.webp`));
+    if (cast[app.id].name) assert.equal(crowd.split(`href="${app.url}"`).length - 1, 1, `${app.id} aparece una vez en la portada`);
+  }
+  assert.equal(rows.flat().length, new Set(rows.flat()).size, 'nadie se repite en la foto de grupo');
+  console.log('✓ Cada aplicación tiene su figura y sale una vez en la foto de grupo de la portada.');
+}
+
+{
+  // Lists and menu paths are written with commas and «›» in the page text, whatever separator the data uses.
+  const { punctuate } = await import('./i18n.mjs');
+  assert.equal(punctuate('Rust · GTK 4 · .deb', 'es'), 'Rust, GTK 4, .deb');
+  assert.equal(punctuate('Linux · macOS', 'ja'), 'Linux、macOS');
+  assert.equal(punctuate('ユーザー・インターフェース', 'ja'), 'ユーザー・インターフェース');
+  assert.equal(punctuate('Ajustes → Sistema', 'es'), 'Ajustes › Sistema');
 }

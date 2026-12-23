@@ -140,7 +140,7 @@ export function createNodalixRenderer(doc, Url = URL) {
     appendLinks(
       nodes.actions,
       createAnchor,
-      link(url, t('↓ Descargar ISO completa'), true),
+      link(url, t('Descargar ISO completa'), true),
       link(`${REPO_URL}/releases`, t('Ver historial')),
     );
     showHash(sha256, checksumUrl);
@@ -158,7 +158,7 @@ export function createNodalixRenderer(doc, Url = URL) {
       nodes.actions,
       createAnchor,
       script
-        ? link(script.browser_download_url, t('↓ Descargar herramienta oficial'), true)
+        ? link(script.browser_download_url, t('Descargar herramienta oficial'), true)
         : link(release.html_url, t('Ver descarga por partes'), true),
       link(release.html_url, t('Ver {count} partes y archivos', { count: parts.length })),
     );
