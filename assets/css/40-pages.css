@@ -262,15 +262,15 @@
 
 /* Screenshot viewer (assets/gallery.js): a modal dialog over a dark veil, whatever the theme. */
 .lightbox-open{overflow:hidden}
-.lightbox{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:#F3F1EA;overflow:hidden;direction:ltr}
+.lightbox{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:#F4F5F9;overflow:hidden;direction:ltr}
 .lightbox[open]{display:grid;place-items:center}
-.lightbox::backdrop{background:rgba(7,8,11,.92)}
+.lightbox::backdrop{background:rgba(15,12,40,.94)}
 .lightbox figure{display:grid;gap:14px;justify-items:center;margin:0;max-width:min(92vw,1680px)}
-.lightbox img{display:block;max-width:100%;max-height:calc(100dvh - 190px);width:auto;height:auto;border:1px solid rgba(243,241,234,.22);border-radius:var(--r-3);background:#14171C}
+.lightbox img{display:block;max-width:100%;max-height:calc(100dvh - 190px);width:auto;height:auto;border:1px solid rgba(244,245,249,.22);border-radius:var(--r-3);background:#231D54}
 .lightbox figcaption{display:flex;flex-direction:column;gap:4px;align-items:center;padding-bottom:64px;font-size:14px;text-align:center}
 .lightbox-count{font-family:var(--mono);font-size:12px;letter-spacing:.08em;opacity:.7;font-variant-numeric:tabular-nums;white-space:nowrap}
-.lightbox-button{position:absolute;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid rgba(243,241,234,.3);border-radius:50%;background:rgba(11,12,15,.85);color:#F3F1EA;cursor:pointer;transition:background .2s,border-color .2s}
-.lightbox-button:hover{background:#1A1E25;border-color:var(--signal)}
+.lightbox-button{position:absolute;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid rgba(244,245,249,.3);border-radius:50%;background:rgba(23,19,59,.88);color:#F4F5F9;cursor:pointer;transition:background .2s,border-color .2s}
+.lightbox-button:hover{background:#2C2566;border-color:var(--signal)}
 .lightbox-button:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
 .lightbox-button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .lightbox-button[hidden]{display:none}

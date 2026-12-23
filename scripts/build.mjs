@@ -189,7 +189,7 @@ const searchDialog = () => `<dialog class="search" id="search" aria-label="Busca
   <ul class="search-hits" role="listbox" aria-label="Resultados"></ul><p class="search-empty" hidden>Nada coincide. Prueba con otra palabra.</p>
   <p class="search-hint lab">Busca por nombre, por familia o por lo que quieres hacer</p>${searchSource()}</dialog>`;
 
-const footer = () => `<footer class="footer"><div class="container">
+const footer = () => `<footer class="footer is-dark"><div class="container">
   <div class="footer-top">
     <div class="footer-about"><a class="brand" href="${safeUrl(brand.portal)}">${brandImg(133, 34, true)}</a>
       <p>Software independiente desarrollado en público: un sistema operativo Linux, aplicaciones de escritorio y componentes para Home Assistant.</p>
@@ -221,7 +221,7 @@ const footer = () => `<footer class="footer"><div class="container">
 const shell = ({title, description, canonical, content, accent = '', preview = '', previewAlt = '', active = '', schema = null, scripts = '', page = ''}) => `<!doctype html>
 <html lang="${localeInfo(locale).tag}" data-locale="${locale}"${localeInfo(locale).rtl ? ' dir="rtl"' : ''}><head>
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="nodalia-built-at" content="${builtAt}"/>
-<meta name="theme-color" content="#F2EEE4" media="(prefers-color-scheme: light)"/><meta name="theme-color" content="#0B0C0F" media="(prefers-color-scheme: dark)"/><meta name="color-scheme" content="light dark"/>
+<meta name="theme-color" content="#A3E3E6" media="(prefers-color-scheme: light)"/><meta name="theme-color" content="#17133B" media="(prefers-color-scheme: dark)"/><meta name="color-scheme" content="light dark"/>
 <title>${e(title)}</title><meta name="description" content="${e(description)}"/>
 <link rel="canonical" href="${safeUrl(canonical + localePath(locale).slice(1))}"/>
 ${locales.map(({ code }) => `<link rel="alternate" hreflang="${localeInfo(code).tag}" href="${safeUrl(canonical + localePath(code).slice(1))}"/>`).join('')}<link rel="alternate" hreflang="x-default" href="${safeUrl(canonical)}"/>
@@ -337,7 +337,7 @@ const ecosystemSection = () => `<section class="eco" id="ecosistema"><div class=
 const osSection = () => {
   const nodalix = byId.nodalix;
   const specs = [['Base', 'Arch Linux'], ['Escritorio', 'GNOME · Wayland'], ['Arquitectura', 'x86_64 · BIOS / UEFI'], ['Teléfono', 'Phone Link para iPhone'], ['Instalación', 'ISO verificada con SHA-256']];
-  return `<section class="os" id="nodalix"><div class="container os-grid">
+  return `<section class="os is-dark" id="nodalix"><div class="container os-grid">
   <div class="os-copy"><p class="kicker" data-reveal>Nodalix OS</p><h2 data-reveal>El sistema operativo también cuenta.</h2>
     <p class="lede" data-reveal>Un escritorio GNOME sobre Arch Linux desarrollado como un solo sistema: instalador y actualizador propios, paquetes ajustados a tu procesador e integración con iPhone desde el primer arranque.</p>
     <dl class="os-specs">${specs.map(([k, v]) => `<div><dt class="lab">${e(k)}</dt><dd>${e(v)}</dd></div>`).join('')}</dl>
