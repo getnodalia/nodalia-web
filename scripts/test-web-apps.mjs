@@ -45,7 +45,7 @@ try {
       await mkdir(path.dirname(path.join(dir, file)), { recursive: true });
       await writeFile(path.join(dir, file), content);
     }
-    execFileSync('zip', ['-qr', path.join(work, `${name}.zip`), '.'], { cwd: dir });
+    execFileSync('/usr/bin/zip', ['-qr', path.join(work, `${name}.zip`), '.'], { cwd: dir });
     return readFile(path.join(work, `${name}.zip`));
   };
   const target = path.join(work, 'out', 'web');

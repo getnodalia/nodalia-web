@@ -39,7 +39,7 @@ export async function unpack(bytes, target, { name, digest = null }) {
     const zip = path.join(work, 'app.zip');
     await writeFile(zip, bytes);
     // unzip descarta las rutas que salen de la carpeta de destino.
-    execFileSync('unzip', ['-q', zip, '-d', path.join(work, 'app')]);
+    execFileSync('/usr/bin/unzip', ['-q', zip, '-d', path.join(work, 'app')]);
     // El zip lleva una sola carpeta, <app>-web-<versión>/.
     const top = await readdir(path.join(work, 'app'));
     if (top.length !== 1) throw new Error(`${name}: se esperaba una sola carpeta`);
