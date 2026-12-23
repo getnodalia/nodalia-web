@@ -63,6 +63,13 @@ function tokenize(html) {
 }
 
 /**
+ * Las fichas guardan sus listas como «a · b · c» y las rutas de menú con «→». En la página se escriben como
+ * las escribiría una persona en cada idioma: con comas y con «›».
+ */
+const LIST_SEPARATORS = { ja: '、', 'zh-hans': '、', 'zh-hant': '、', ar: '، ' };
+export const punctuate = (text, code) => text.replace(/\s?[·・]\s|\s[·・]/g, LIST_SEPARATORS[code] ?? ', ').replaceAll(' → ', ' › ');
+
+/**
  * Traduce un documento HTML. `lookup(key)` devuelve la traducción o undefined.
  * Con `collect` se registran las claves encontradas (para extraer textos o detectar los que faltan).
  */
@@ -92,7 +99,7 @@ export function translateHtml(html, code, { lookup = () => undefined, collect = 
     if (!token.startsWith('<')) {
       const parent = stack[stack.length - 1];
       if (parent === 'script:ld') out += JSON.stringify(deep(JSON.parse(token))).replaceAll('<', '\\u003c');
-      else out += stack.some((name) => SKIPPED_ELEMENTS.has(name.split(':')[0]) || name.endsWith(':keep')) ? token : translate(token);
+      else out += stack.some((name) => SKIPPED_ELEMENTS.has(name.split(':')[0]) || name.endsWith(':keep')) ? token : punctuate(translate(token), code);
       continue;
     }
     if (token.startsWith('<!')) { out += token; continue; }
@@ -138,7 +145,7 @@ export function extractStrings(html) {
 
 /** Traduce y devuelve además las claves sin traducción. */
 export function localize(html, code) {
-  if (code === DEFAULT_LOCALE) return { html, missing: [] };
+  if (code === DEFAULT_LOCALE) return { html: translateHtml(html, code), missing: [] };
   const dictionary = dictionaries[code];
   const found = new Set();
   const output = translateHtml(html, code, { lookup: (key) => (keep.has(key) ? key : dictionary[key]), collect: found });

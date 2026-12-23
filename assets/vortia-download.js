@@ -94,7 +94,7 @@ function setOption(get, platformId, asset, checksum, release) {
   if (!link || !size || !sha) return;
   const fileType = { linux: 'AppImage', mac: 'DMG', windows: 'MSI' }[platformId];
   link.href = asset ? asset.url : releaseUrl(release);
-  link.textContent = asset ? t('Descargar {type}', { type: fileType }) : t('Consultar en GitHub ↗');
+  link.textContent = asset ? t('Descargar {type}', { type: fileType }) : t('Consultar en GitHub');
   size.textContent = asset ? formatMegabytes(asset.size) : t('No disponible en esta versión');
   sha.hidden = !checksum;
   if (checksum) sha.href = checksum.url;
@@ -133,7 +133,7 @@ export function renderRelease(get, release, os, arch, isFallback) {
     } else if (packages.linux) {
       selected = packages.linux;
       label = t('Descargar para Linux');
-      detail = `AppImage x86_64 · ${formatMegabytes(selected.size)} · ${version}`;
+      detail = `AppImage x86_64, ${formatMegabytes(selected.size)}, ${version}`;
     } else {
       detail = t('No hay AppImage Linux x86_64 en la última versión.');
     }
@@ -147,7 +147,7 @@ export function renderRelease(get, release, os, arch, isFallback) {
     } else if (packages.mac) {
       selected = packages.mac;
       label = t('Descargar para macOS');
-      detail = `${universal ? t('DMG universal') : t('DMG para Apple Silicon (M1/M2/M3/M4 y posteriores)')} · ${formatMegabytes(selected.size)} · ${version}`;
+      detail = `${universal ? t('DMG universal') : t('DMG para Apple Silicon (M1/M2/M3/M4 y posteriores)')}, ${formatMegabytes(selected.size)}, ${version}`;
     } else {
       detail = t('No hay DMG para macOS en la última versión.');
     }
@@ -156,7 +156,7 @@ export function renderRelease(get, release, os, arch, isFallback) {
     if (packages.windows) {
       selected = packages.windows;
       label = t('Descargar para Windows');
-      detail = `MSI x64 · ${formatMegabytes(selected.size)} · ${version}`;
+      detail = `MSI x64, ${formatMegabytes(selected.size)}, ${version}`;
     } else {
       detail = t('No disponible en esta versión');
     }
