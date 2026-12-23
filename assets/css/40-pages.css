@@ -216,6 +216,24 @@
 .install-section .feature-grid{margin-top:36px}
 @media (max-width:700px){.vortia-download-head,.vortia-download-footer{flex-direction:column;align-items:flex-start}.release-spec{grid-template-columns:1fr}}
 
+/* The section that compares an app's web version with the desktop one. */
+.web-section .sec-head{margin-bottom:clamp(20px,2.4vw,32px)}
+.web-open{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-bottom:clamp(28px,4vw,56px)}
+.web-section .table{font-size:17px}
+.web-section .table tbody th{width:24%}
+.web-section .table td{width:38%}
+/* On a phone each row is a block of its own: three columns of prose do not fit. */
+@media (max-width:760px){
+  .web-section .table,.web-section .table tbody,.web-section .table tr,.web-section .table tbody th,.web-section .table td{display:block;width:auto}
+  .web-section .table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .web-section .table tr{padding:20px;border-bottom:1px solid var(--line)}
+  .web-section .table tr:last-child{border-bottom:0}
+  .web-section .table tbody th,.web-section .table td{padding:0;border:0}
+  .web-section .table tbody th{font:800 20px/1.2 var(--display)}
+  .web-section .table td{margin-top:10px}
+  .web-section .table td::before{content:attr(data-label);display:block;font-size:15px;font-weight:600;color:var(--ink)}
+}
+
 /* Tutorials */
 .learn-index{display:flex;flex-wrap:wrap;gap:8px}
 .learn-index a{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:8px 16px;border-radius:var(--r-m);background:var(--press);font-weight:650;color:var(--ink)}

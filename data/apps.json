@@ -708,7 +708,48 @@
    "mac": "El DMG universal funciona en Macs con Apple Silicon e Intel.",
    "windows": "Instalador MSI para Windows de 64 bits con arquitectura x64."
   },
-  "otherPackages": "Otros paquetes: .deb, .rpm, .tar.gz y zip portátil de Windows"
+  "otherPackages": "Otros paquetes: .deb, .rpm, .tar.gz y zip portátil de Windows",
+  "web": {
+   "asset": "^pluma-web-[0-9][^/]*\\.zip$",
+   "size": "La primera visita descarga unos 33 MB. Después abre mucho más rápido.",
+   "differences": [
+    [
+     "Preferencias",
+     "Se guardan en este navegador y se pierden si borras los datos del sitio.",
+     "Se guardan en tu equipo."
+    ],
+    [
+     "Archivos vinculados",
+     "Las imágenes colocadas no se actualizan si cambia el archivo original.",
+     "Avisa cuando cambia un archivo vinculado y lo actualiza."
+    ],
+    [
+     "Recuperación tras un cierre inesperado",
+     "Una copia en el almacenamiento del navegador, que admite pocos megas.",
+     "Copias de recuperación en el disco."
+    ],
+    [
+     "Ventanas",
+     "Todo ocurre en una pestaña.",
+     "Los paneles y los documentos pueden ir en ventanas aparte."
+    ],
+    [
+     "Carpetas y perfiles",
+     "No procesa carpetas enteras, no carga perfiles de color del disco y no guarda tus bibliotecas.",
+     "Procesa carpetas enteras, carga perfiles de color y guarda tus bibliotecas."
+    ],
+    [
+     "Otras aplicaciones",
+     "Sin vista previa en el navegador ni envío a Lienzo.",
+     "Previsualiza en el navegador y abre imágenes en Lienzo."
+    ],
+    [
+     "Tableta gráfica",
+     "Con presión, si el navegador la ofrece.",
+     "Con presión, inclinación y giro."
+    ]
+   ]
+  }
  },
  {
   "id": "toma",

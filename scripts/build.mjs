@@ -638,6 +638,47 @@ const launcherOffer = (app = null) => {
 const launcherHint = (app) => offersLauncher(app) ? `<p class="launcher-hint">¿Prefieres instalar y actualizar todas las apps desde un solo sitio? <a class="text-link" href="#instalar-con-launcher">Usa Nodalia Launcher</a></p>` : '';
 
 
+// ---------- Versión web ----------
+// Una app con `web` en data/apps.json tiene además una versión que corre en el navegador: el zip que
+// su repositorio adjunta a cada versión (`web.asset`), servido en /<id>/web/. scripts/web-apps.mjs lo
+// descarga al publicar según dist/web-apps.json. Sin versión publicada que lo traiga no se ofrece nada.
+const webBuild = (app) => {
+  if (!app.web) return null;
+  // Las pruebas y la vista previa muestran la sección aunque ninguna versión publicada traiga aún el zip.
+  if (process.env.NODALIA_WEB_PREVIEW === '1') return { id: app.id, version: 'v0.0.0', name: `${app.id}-web-0.0.0.zip`, url: null, digest: null };
+  const pattern = new RegExp(app.web.asset);
+  const latest = releases[app.repoName];
+  for (const release of latest ? [latest, ...(latest.previous || [])] : []) {
+    const asset = release.assets.find(({ name }) => pattern.test(name));
+    if (asset) return { id: app.id, version: release.tag_name, name: asset.name, url: asset.browser_download_url, digest: asset.digest || null };
+  }
+  return null;
+};
+// `lang=es` pasa al idioma de la página al traducirla (WEB_APP en i18n.mjs).
+const webLink = (app, label, cls) => `<a class="${cls}" href="/${app.id}/web/?lang=es" target="_blank" rel="noopener">${label}</a>`;
+const webHint = (app) => webBuild(app) ? `<p class="launcher-hint">La versión web se abre sin instalar nada, pero hace menos que la de escritorio. <a class="text-link" href="#version-web">Qué cambia</a></p>` : '';
+// Lo que cambia en todas las apps de Nodalia al ejecutarse en un navegador; `web.differences` añade lo propio de cada una.
+const webDifferences = [
+  ['Instalación', 'Ninguna. Se descarga al abrir la página y es siempre la última versión publicada.', 'Un paquete para tu sistema, que avisa cuando hay una versión nueva.'],
+  ['Abrir y guardar', 'Eliges el archivo cada vez. Al guardar, el navegador descarga una copia nueva: no puede escribir sobre el original.', 'Abre y guarda en el mismo archivo.'],
+  ['Tus archivos', 'Se quedan en tu navegador: no se suben a ningún servidor.', 'Se quedan en tu equipo.'],
+  ['Velocidad', 'Usa un solo núcleo del procesador y hasta 4 GB de memoria. Los archivos grandes van más lentos o pueden no abrirse.', 'Usa todos los núcleos y la memoria de tu equipo.'],
+  ['Fuentes', 'Solo las que incluye la aplicación.', 'También las que tienes instaladas.'],
+  ['Sin conexión', 'Necesita internet para abrirse.', 'Funciona sin internet.'],
+  ['Automatización', 'Sin línea de comandos ni servidor MCP.', 'Línea de comandos y servidor MCP para agentes de IA.'],
+];
+// Como `table`, con el nombre de la columna en cada celda: en un teléfono las filas se muestran como fichas.
+const webTable = (rows) => {
+  const [change, web, desktop] = ['Qué cambia', 'En el navegador', 'En el escritorio'];
+  return `<div class="table-wrap"><table class="table"><thead><tr>${[change, web, desktop].map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(([name, inWeb, inDesktop]) => `<tr><th scope="row">${e(name)}</th><td data-label="${web}">${e(inWeb)}</td><td data-label="${desktop}">${e(inDesktop)}</td></tr>`).join('')}</tbody></table></div>`;
+};
+const webSection = (app) => webBuild(app) ? `<section class="section web-section" id="version-web"><div class="container">
+        ${secHead('Ábrela en el navegador.', 'Es la misma aplicación, compilada para la web. Sirve para probarla o para salir del paso en un equipo donde no puedes instalar nada. Para trabajar a diario, usa la de escritorio.')}
+        <div class="web-open">${webLink(app, 'Abrir la versión web', 'btn btn-primary')}<p>${e(app.web.size)}</p></div>
+        ${webTable([...webDifferences, ...app.web.differences])}
+        <div class="notice">${icon.alert}<p><strong>Navegadores:</strong> Chrome o Edge 91, Firefox 89 y Safari 16.4, o posteriores. Está pensada para una pantalla de ordenador o de tableta; en un teléfono la interfaz no cabe. Guarda antes de cerrar la pestaña.</p></div>
+      </div></section>` : '';
+
 // ---------- Product pages ----------
 const productTitles = { brujula: 'Navega rápido, seguro y a tu manera.', vortia: 'La simulación de fluidos, a tu alcance.', vinilo: 'Disfruta de toda tu música.', lienzo: 'Un lugar para crear sin límites.', nodalix: 'Tu ordenador. Tu sistema.', forja: 'Dibuja planos con precisión.', pluma: 'Ilustra con precisión vectorial.', letra: 'Tus documentos, en tu equipo.', celdas: 'Calcula, analiza y presenta.' };
 
@@ -661,7 +702,7 @@ function product(app) {
   const primaryHint = app.id === 'vortia'
     ? '<p class="vortia-primary-detail" id="vortia-primary-detail" role="status" aria-live="polite">Se elegirá el instalador compatible con tu sistema operativo.</p>'
     : app.downloads ? appDownloadHint(app) : '';
-  const sections = [['como-funciona', 'Cómo funciona'], ...(tutorials[app.id] ? [['aprender', 'Aprender']] : []), ['funciones', 'Funciones'], ['ficha', 'Ficha técnica'], ...(hasDownloads ? [['descargas', 'Descargas']] : []), ...(app.id === 'nodalix' || app.install ? [['instalacion', 'Instalación']] : []), ...(app.previews.length > 1 ? [['capturas', 'Capturas']] : []), ['faq', 'Preguntas'], ['codigo', 'Código']];
+  const sections = [['como-funciona', 'Cómo funciona'], ...(tutorials[app.id] ? [['aprender', 'Aprender']] : []), ['funciones', 'Funciones'], ['ficha', 'Ficha técnica'], ...(webBuild(app) ? [['version-web', 'Versión web']] : []), ...(hasDownloads ? [['descargas', 'Descargas']] : []), ...(app.id === 'nodalix' || app.install ? [['instalacion', 'Instalación']] : []), ...(app.previews.length > 1 ? [['capturas', 'Capturas']] : []), ['faq', 'Preguntas'], ['codigo', 'Código']];
   const detail = app.sources
     ? `<div><h3 class="detail-title">Fuentes de música</h3>${table(['Fuente', 'Canal', 'Qué necesitas'], app.sources)}</div>`
     : app.parts
@@ -693,8 +734,8 @@ function product(app) {
         <div class="ph-copy">
           <p class="product-title">${e(title)}</p>
           <p class="lede">${e(app.description)}</p>
-          <div class="actions">${hasDownloads && app.id !== 'nodalix' ? `<div class="download-stack">${primaryDownload}<a href="#descargas" class="btn btn-secondary btn-all-versions">Ver todas las versiones</a></div>` : primaryDownload}${learnAction(app, hasDownloads && app.id !== 'nodalix')}</div>
-          ${primaryHint}${hasDownloads ? launcherHint(app) : ""}
+          <div class="actions">${hasDownloads && app.id !== 'nodalix' ? `<div class="download-stack">${primaryDownload}<a href="#descargas" class="btn btn-secondary btn-all-versions">Ver todas las versiones</a>${webBuild(app) ? webLink(app, 'Abrir en el navegador', 'btn btn-secondary') : ''}</div>` : primaryDownload}${learnAction(app, hasDownloads && app.id !== 'nodalix')}</div>
+          ${primaryHint}${webHint(app)}${hasDownloads ? launcherHint(app) : ""}
           <dl class="product-meta"><div>${statusMark(app)}<span class="status-text">${e(app.status)}</span></div><div>${e(app.platforms)}</div><div>${e(app.technology)}</div></dl>
         </div>
         <figure class="ph-figure${cast[app.id].name ? '' : ' ph-figure--mark'}">${figure(app.id, '(max-width: 900px) 80vw, 46vw', { eager: true })}<figcaption>${sitter(app.id)}</figcaption></figure>
@@ -705,6 +746,7 @@ function product(app) {
       ${tutorialBlock(app)}
       <section class="section features" id="funciones"><div class="container">${secHead(`Qué hace ${e(app.name)}.`)}<ol class="feature-grid">${app.features.map(([h, d]) => `<li class="feature"><h3>${e(h)}</h3><p>${e(d)}</p></li>`).join('')}</ol><div class="notice">${icon.alert}<p><strong>Estado y requisitos:</strong> ${e(app.limitation)}</p></div></div></section>
       <section class="section" id="ficha"><div class="container">${secHead('Ficha técnica')}<div class="detail-grid">${specCard(app)}${detail}</div></div></section>
+      ${webSection(app)}
       ${app.id === 'vortia' ? vortiaDownloads() : app.downloads ? appDownloadsSection(app) : ''}
       ${installBlock}
       ${app.id === 'nodalix' ? nodalixDownloads(app) : ''}
@@ -971,6 +1013,8 @@ await mkdir(out, { recursive: true });
 await shared();
 for (const site of sites) await build(site);
 for (const id of legacySubdomains) await legacy(id);
+// Lo que scripts/web-apps.mjs descarga y deja en dist/portal/<id>/web/ antes de publicar.
+await writeFile(path.join(root, 'dist', 'web-apps.json'), JSON.stringify(apps.map(webBuild).filter(Boolean), null, 1), 'utf8');
 // Textos sin traducir: las pruebas fallan si este archivo no está vacío.
 await writeFile(path.join(root, 'dist', 'i18n-missing.json'), JSON.stringify(missing, null, 1), 'utf8');
 const pending = Object.values(missing).reduce((total, list) => total + list.length, 0);

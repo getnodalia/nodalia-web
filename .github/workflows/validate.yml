@@ -35,6 +35,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npm test
+      # The apps' web versions, from their latest releases, into dist/portal/<id>/web/.
+      - name: Add the web versions of the apps
+        run: node scripts/web-apps.mjs
       - name: Package validated static sites
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
