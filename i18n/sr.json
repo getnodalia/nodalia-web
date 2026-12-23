@@ -154,7 +154,7 @@
  "¿Recogéis datos de quien visita la web?": "Да ли прикупљате податке о посетиоцима сајта?",
  "No. Estas páginas no usan cookies, analítica ni rastreadores propios. Si eliges un idioma, esa preferencia se guarda solo en tu navegador. Los iconos y las capturas se cargan desde GitHub, que aplica su propia política.": "Не. Ове странице не користе колачиће, аналитику ни сопствене трекере. Ако изаберете језик, то подешавање се чува само у вашем прегледачу. Иконе и снимци екрана учитавају се са GitHub-а, који примењује сопствену политику.",
  "¿Cómo puedo colaborar?": "Како могу да допринесем?",
- "Abre una incidencia, propón un cambio o ayuda con las traducciones en el repositorio de cada proyecto. También puedes escribir a hola@getnodalia.com.": "Отворите пријаву проблема, предложите измену или помозите са преводима у репозиторијуму сваког пројекта. Можете и да пишете на hola@getnodalia.com.",
+ "Abre una incidencia, propón un cambio o ayuda con las traducciones en el repositorio de cada proyecto. También puedes escribir a hello@getnodalia.com.": "Отворите пријаву проблема, предложите измену или помозите са преводима у репозиторијуму сваког пројекта. Можете и да пишете на hello@getnodalia.com.",
  "¿Una duda, una idea o un fallo que contar?": "Питање, идеја или грешка коју желите да пријавите?",
  "Software independiente desarrollado en público: un sistema operativo Linux, aplicaciones de escritorio y componentes para Home Assistant.": "Независан софтвер развијан јавно: Linux оперативни систем, апликације за рачунар и компоненте за Home Assistant.",
  "Proyecto": "Пројекат",
@@ -2377,5 +2377,11 @@
  "Nodalia Launcher en el tema claro, en vista de lista": "Nodalia Launcher у светлој теми, као листа",
  "Nodalia Launcher en el tema claro, en vista de lista (abrir imagen completa)": "Nodalia Launcher у светлој теми, као листа (отвори целу слику)",
  "Nodalia Launcher en el tema claro, en vista de lista · Captura publicada por el proyecto": "Nodalia Launcher у светлој теми, као листа · Снимак екрана који је објавио пројекат",
- "Cada aplicación lleva la cara de alguien que abrió camino en su oficio.": "Свака апликација носи лице некога ко је прокрчио пут у свом занату."
+ "Cada aplicación lleva la cara de alguien que abrió camino en su oficio.": "Свака апликација носи лице некога ко је прокрчио пут у свом занату.",
+ "Soporte": "Подршка",
+ "Prensa": "Медији",
+ "Colaboraciones": "Партнерства",
+ "Patrocinios": "Спонзорства",
+ "Investigación": "Истраживање",
+ "Aeroespacial": "Ваздухопловство и свемир"
 }

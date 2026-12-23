@@ -154,7 +154,7 @@
  "¿Recogéis datos de quien visita la web?": "האם אתם אוספים נתונים על מבקרי האתר?",
  "No. Estas páginas no usan cookies, analítica ni rastreadores propios. Si eliges un idioma, esa preferencia se guarda solo en tu navegador. Los iconos y las capturas se cargan desde GitHub, que aplica su propia política.": "לא. הדפים האלה לא משתמשים בעוגיות, באנליטיקה או במעקבים משלנו. אם תבחרו שפה, ההעדפה נשמרת בדפדפן שלכם בלבד. הסמלים וצילומי המסך נטענים מ-GitHub, שחלה עליו מדיניות משלו.",
  "¿Cómo puedo colaborar?": "איך אפשר לתרום?",
- "Abre una incidencia, propón un cambio o ayuda con las traducciones en el repositorio de cada proyecto. También puedes escribir a hola@getnodalia.com.": "פתחו דיווח, הציעו שינוי או עזרו בתרגומים במאגר של כל פרויקט. אפשר גם לכתוב אל hola@getnodalia.com.",
+ "Abre una incidencia, propón un cambio o ayuda con las traducciones en el repositorio de cada proyecto. También puedes escribir a hello@getnodalia.com.": "פתחו דיווח, הציעו שינוי או עזרו בתרגומים במאגר של כל פרויקט. אפשר גם לכתוב אל hello@getnodalia.com.",
  "¿Una duda, una idea o un fallo que contar?": "שאלה, רעיון או באג לדווח עליו?",
  "Software independiente desarrollado en público: un sistema operativo Linux, aplicaciones de escritorio y componentes para Home Assistant.": "תוכנה עצמאית שמפותחת בגלוי: מערכת הפעלה מבוססת Linux, יישומי שולחן עבודה ורכיבים ל-Home Assistant.",
  "Proyecto": "פרויקט",
@@ -2377,5 +2377,11 @@
  "Nodalia Launcher en el tema claro, en vista de lista": "Nodalia Launcher בערכת הנושא הבהירה, כרשימה",
  "Nodalia Launcher en el tema claro, en vista de lista (abrir imagen completa)": "Nodalia Launcher בערכת הנושא הבהירה, כרשימה (פתחו את התמונה המלאה)",
  "Nodalia Launcher en el tema claro, en vista de lista · Captura publicada por el proyecto": "Nodalia Launcher בערכת הנושא הבהירה, כרשימה · צילום מסך שפורסם על ידי הפרויקט",
- "Cada aplicación lleva la cara de alguien que abrió camino en su oficio.": "לכל יישום יש פנים של מי שפרץ דרך במקצועו."
+ "Cada aplicación lleva la cara de alguien que abrió camino en su oficio.": "לכל יישום יש פנים של מי שפרץ דרך במקצועו.",
+ "Soporte": "תמיכה",
+ "Prensa": "עיתונות",
+ "Colaboraciones": "שיתופי פעולה",
+ "Patrocinios": "חסויות",
+ "Investigación": "מחקר",
+ "Aeroespacial": "תעופה וחלל"
 }

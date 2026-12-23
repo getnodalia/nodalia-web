@@ -154,7 +154,7 @@
  "¿Recogéis datos de quien visita la web?": "방문자의 데이터를 수집하나요?",
  "No. Estas páginas no usan cookies, analítica ni rastreadores propios. Si eliges un idioma, esa preferencia se guarda solo en tu navegador. Los iconos y las capturas se cargan desde GitHub, que aplica su propia política.": "아니요. 이 페이지는 쿠키, 분석 도구, 자체 추적기를 사용하지 않습니다. 언어를 선택하면 그 설정은 브라우저에만 저장됩니다. 아이콘과 스크린샷은 GitHub에서 불러오며, GitHub의 자체 정책이 적용됩니다.",
  "¿Cómo puedo colaborar?": "어떻게 참여할 수 있나요?",
- "Abre una incidencia, propón un cambio o ayuda con las traducciones en el repositorio de cada proyecto. También puedes escribir a hola@getnodalia.com.": "각 프로젝트의 저장소에서 이슈를 열거나, 변경을 제안하거나, 번역을 도와주세요. hola@getnodalia.com으로 메일을 보내셔도 됩니다.",
+ "Abre una incidencia, propón un cambio o ayuda con las traducciones en el repositorio de cada proyecto. También puedes escribir a hello@getnodalia.com.": "각 프로젝트의 저장소에서 이슈를 열거나, 변경을 제안하거나, 번역을 도와주세요. hello@getnodalia.com으로 메일을 보내셔도 됩니다.",
  "¿Una duda, una idea o un fallo que contar?": "궁금한 점, 아이디어, 알려 주실 버그가 있나요?",
  "Software independiente desarrollado en público: un sistema operativo Linux, aplicaciones de escritorio y componentes para Home Assistant.": "공개적으로 개발하는 독립 소프트웨어: Linux 운영 체제, 데스크톱 앱, Home Assistant용 구성 요소.",
  "Proyecto": "프로젝트",
@@ -2377,5 +2377,11 @@
  "Nodalia Launcher en el tema claro, en vista de lista": "밝은 테마의 Nodalia Launcher, 목록 보기",
  "Nodalia Launcher en el tema claro, en vista de lista (abrir imagen completa)": "밝은 테마의 Nodalia Launcher, 목록 보기(전체 이미지 열기)",
  "Nodalia Launcher en el tema claro, en vista de lista · Captura publicada por el proyecto": "밝은 테마의 Nodalia Launcher, 목록 보기 · 프로젝트에서 공개한 스크린샷",
- "Cada aplicación lleva la cara de alguien que abrió camino en su oficio.": "모든 앱에는 자기 분야에서 길을 연 인물의 얼굴이 담겨 있습니다."
+ "Cada aplicación lleva la cara de alguien que abrió camino en su oficio.": "모든 앱에는 자기 분야에서 길을 연 인물의 얼굴이 담겨 있습니다.",
+ "Soporte": "지원",
+ "Prensa": "언론",
+ "Colaboraciones": "제휴",
+ "Patrocinios": "후원",
+ "Investigación": "연구",
+ "Aeroespacial": "항공우주"
 }

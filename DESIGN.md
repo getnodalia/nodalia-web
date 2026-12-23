@@ -1,65 +1,70 @@
-# Nodalia web: design system ("Atlas")
+# Nodalia web: design system ("The cast")
 
-The getnodalia.com direction. It is the web's own language, not NDL pasted onto a page: NDL lives in the apps; the site is an
-editorial atlas of the workshop, printed on the colours of the Nodalia mark: aqua by day, deep indigo by night. Both themes are designed, never inverted.
-Tokens live in `assets/css/00-tokens.css`; pages never use raw values.
+The getnodalia.com direction. Every Nodalia app wears the portrait of someone who opened the way in its craft: Cervantes
+for the word processor, Eiffel for drafting, Turing for the code editor. The site puts that cast on stage: large black and
+white cut-outs with a white paper edge, on one flat colour, next to poster-size type. It is the web's own language; NDL
+lives in the apps.
 
 ## Principles
 
-1. **Editorial, not SaaS.** Serif display type, hairline rules, numbered figures and captions. No cards-on-gradient, no glows, no stock mockups.
-2. **Honest imagery.** Every picture is either a real screenshot (self-hosted, `assets/screens/<app>/`) or a procedural plate captioned as an illustration ("Ilustración", "Visualización conceptual"). Nothing simulates a running app.
-3. **Honest state.** Each app shows its real status (`early`, `active`, `soon`) and the version read from GitHub Releases. No invented metrics, testimonials or benchmarks. Community numbers come from data (licence counts, repositories).
-4. **Complete without JavaScript or motion.** Mega menu, search and drawer fall back to `/aplicaciones/`; reveal animations exist only when JS runs and `prefers-reduced-motion` is not set. No scroll hijacking.
-5. **Apps keep their identity.** The logo, the app icons (portraits of historical figures) and each app's accent stay untouched. The site's own accent ("signal": violet by day, aqua by night) coexists with them through `[class*="accent-"]`.
+1. **One hue on screen.** A page takes the hue of its app or family and builds everything from it. Two hues never meet in
+   the same view; a section that changes hue changes the whole page as it arrives.
+2. **The faces are the imagery.** No illustrations, stock pictures or decorative shapes. The other pictures are real
+   screenshots in `assets/screens/<app>/`.
+3. **Flat and solid.** No gradients, shadows, glows or outlines around cards. Black is the only second material: the
+   counter the cast stands behind, buttons and 4px rules.
+4. **Honest state.** Each app shows its real status and the version read from GitHub Releases. No invented numbers,
+   testimonials or promises.
+5. **Complete without JavaScript or motion.** Menu, search and drawer fall back to `/aplicaciones/`.
+6. **Plain writing.** Headings stand alone, with no small label above them. No arrows on buttons, no em dashes and no
+   middle dots between items: `punctuate` in `scripts/i18n.mjs` writes lists from the data with commas in every language.
 
 ## Colour
 
-| Role | Day | Night |
-|---|---|---|
-| `--bg` / `--bg-2` / `--surface` | #A3E3E6 / #C4EEF0 / #F4F8FB | #17133B / #201A4D / #2A2360 |
-| `--deep` (footer) | #100C2B | #100C2B |
-| `--ink` / `--text` / `--muted` | #0B0D13 / #1D2733 / #2E3A48 | #F4F5F9 / #D0D1E6 / #B9BAD6 |
-| `--signal` (text, rules) | #3A22B5 | #8ADBE0 |
-| Figure pigments `--p1…p6` | deep, calm | luminous |
+`scripts/palette.mjs` holds one line per hue (hue angle, lightness, chroma, in OKLCH) and derives the page, a lighter band,
+the sheets, the text and the accent for day and night. It writes `assets/css/05-hues.css`; never edit that file by hand.
 
-Colour is flat and covers whole sections: no gradients, no tinted greys, and no cream or paper white as a page. White is only for
-sheets (cards, plates, tables) laid on the colour. Each theme has one hue: bands are a lighter step
-of the page, never a second colour, and the other colour of the mark appears only as the accent (links, rules, figures).
-`.is-dark` puts one section of a day page on the night palette: Nodalix OS and the footer.
-On the home page the band colour marks a change of subject; it does not alternate on every section. Changing `--bg` also means
-changing the `theme-color` metas in `scripts/build.mjs`; `npm test` checks that they match and that text keeps 4.5:1.
+- `.accent-<hue>` on `<body>` or on a section sets the palette; `data-hue` on a section makes the page follow it on scroll.
+- By day the page is the saturated colour with near-black ink. By night it is the same hue, deep, with white ink.
+- `--counter` (#0B0D13) is the black of the counter and the footer in both themes.
+- `npm test` checks 4.5:1 for every text role on every background of every hue, that `05-hues.css` is up to date and that
+  `theme-color` matches each page.
 
-Theme follows the system, can be switched in the header and is stored in `localStorage`; the boot script sets it before paint.
+The theme follows the system, can be switched in the header and is stored in `localStorage`; the boot script sets it before
+paint.
 
-## Typography (self-hosted, SIL OFL, Latin subset)
+## Typography (self-hosted, SIL OFL)
 
-- **Fraunces** (variable, optical size): display and headings.
-- **Inter** (variable): interface and body text.
-- **IBM Plex Mono** 400/500: labels, figure captions, versions, status.
-Licences: `assets/fonts/OFL-*.txt`. Non-Latin locales use system fallbacks.
+- **Anybody** (variable, width 50 to 150, weight 900): display. A name or a title is stretched to fill the page.
+- **Onest** (variable): everything else, with Cyrillic. Other scripts use the system's heaviest face.
+
+`fit(text)` in `scripts/type-metrics.mjs` measures the text at build time and returns the size and width that fill its
+`.fit-box` on a desktop and, in two lines, on a phone. It works without JavaScript and in every language.
 
 ## Layout
 
-Max width 1360px, gutters `clamp(20px,4vw,56px)`, 64px bar. Radii are deliberately small (2/4/8). Rules and numerals (I–VIII, 01–07) organise content instead of boxes.
+Radii 8, 12 and 20. Home: the title, the group photo behind
+the counter with a button per family, then the reasons, the families, Nodalix OS, community and contact. Product page: a
+poster (name across the page, portrait over it), how it works, features, data sheet, downloads and screenshots.
 
-## Information architecture
-
-- Eight families, each with its own page and distinct composition on the home: Oficina, Creatividad, Ingeniería, Empresa, Desarrollo e inteligencia, Sistema y vida digital, Domótica, Aprendizaje (`scripts/site-data.mjs`, `families`).
-- `/aplicaciones/` catalogue with filters (family, system, availability); `/estado/` status table; global search (Ctrl/⌘+K) over names, categories, functions and competitor-category keywords (`intents`), never using other brands as ours.
-- Product pages share one architecture (hero, flow, features, spec, downloads, install via Launcher, gallery, FAQ, source links) with three art variants (`pv-a/b/c`) chosen by family.
-
-## Art library
-
-Procedural SVG in `scripts/art-*.mjs`: `art-core` (primitives, theme-aware), `art-families` (one plate per family), `art-hero` (hero and story plates: potential flow around an aerofoil, Bézier, morphing shapes), `art-apps` (per-app figures). Plates carry `a-*` classes so both themes recolour them from tokens.
+`rows` in `scripts/cast.mjs` is the group photo, back row first; `scale` evens out the size of the heads. The front figure
+of each pair is drawn later so nobody hides a neighbour's face.
 
 ## Motion
 
-CSS, WAAPI and IntersectionObserver in `assets/atlas.js`: reveal on scroll, sticky "story" steps, theme comparator, need picker, search palette, mega menu. All honour `prefers-reduced-motion` and leave content visible.
+Only what answers the person: pointing at a family makes its members step forward and lends the page its hue; the cast
+rises once when the page opens. `prefers-reduced-motion` turns both off. No reveal on scroll.
 
 ## Accessibility
 
-WCAG 2.2 AA target: visible focus rings, 44px touch targets in navigation, skip link, `dialog` for search and drawer, 4.5:1 text contrast in both themes, RTL via logical properties (Arabic, Hebrew). Verified at 320, 390, 768, 1024, 1440, 1920 and 2560px.
+WCAG 2.2 AA target: visible focus, 44px touch targets in navigation, skip link, `dialog` for search and drawer, RTL through
+logical properties. `npm run test:layout` checks sideways scroll, titles and menus from 320 to 1920px in Spanish, Arabic
+and German.
 
 ## Adding an app
 
-Add its entry to `data/apps.json`, its id to a family in `scripts/site-data.mjs`, screenshots under `assets/screens/<id>/`, and run `npm test`. Strings are Spanish templates; `i18n/<code>.json` hold the other 29 locales and `npm test` fails if one is missing (`scripts/i18n-tool.mjs` helps batch translation).
+1. Its entry in `data/apps.json` (with `accent`, a hue of `palette.mjs`) and its id in a family of `scripts/site-data.mjs`.
+2. Its figure: a cut-out of the icon's portrait, greyscale, with a white edge, as `assets/figures/<id>-320.webp` and
+   `<id>-760.webp`; then its row in `scripts/cast.mjs` (`cast`, and a place in `rows`).
+3. Screenshots in `assets/screens/<id>/`.
+4. `npm test`. It fails when a figure, a hue or a translation in `i18n/<code>.json` is missing.

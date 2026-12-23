@@ -154,7 +154,7 @@
  "¿Recogéis datos de quien visita la web?": "აგროვებთ ვებ-გვერდის სტუმრების მონაცემებს?",
  "No. Estas páginas no usan cookies, analítica ni rastreadores propios. Si eliges un idioma, esa preferencia se guarda solo en tu navegador. Los iconos y las capturas se cargan desde GitHub, que aplica su propia política.": "არა. ეს გვერდები არ იყენებს საკუთარ cookie-ებს, ანალიტიკას ან ტრექერებს. თუ ენას აირჩევ, ეს არჩევანი მხოლოდ შენს ბრაუზერში ინახება. ხატულები და ეკრანის ანაბეჭდები იტვირთება GitHub-იდან, რომელიც საკუთარ პოლიტიკას იყენებს.",
  "¿Cómo puedo colaborar?": "როგორ შემიძლია წვლილი შევიტანო?",
- "Abre una incidencia, propón un cambio o ayuda con las traducciones en el repositorio de cada proyecto. También puedes escribir a hola@getnodalia.com.": "გახსენი ხარვეზი, შემოგვთავაზე ცვლილება ან დაგვეხმარე თარგმანებში თითოეული პროექტის რეპოზიტორიაში. ასევე შეგიძლია მისწერო hola@getnodalia.com-ზე.",
+ "Abre una incidencia, propón un cambio o ayuda con las traducciones en el repositorio de cada proyecto. También puedes escribir a hello@getnodalia.com.": "გახსენი ხარვეზი, შემოგვთავაზე ცვლილება ან დაგვეხმარე თარგმანებში თითოეული პროექტის რეპოზიტორიაში. ასევე შეგიძლია მისწერო hello@getnodalia.com-ზე.",
  "¿Una duda, una idea o un fallo que contar?": "გაქვს კითხვა, იდეა ან შესატყობინებელი ხარვეზი?",
  "Software independiente desarrollado en público: un sistema operativo Linux, aplicaciones de escritorio y componentes para Home Assistant.": "დამოუკიდებელი პროგრამული უზრუნველყოფა, შექმნილი ღიად: Linux-ის ოპერაციული სისტემა, დესკტოპ აპლიკაციები და კომპონენტები Home Assistant-ისთვის.",
  "Proyecto": "პროექტი",
@@ -2377,5 +2377,11 @@
  "Nodalia Launcher en el tema claro, en vista de lista": "Nodalia Launcher ღია თემაში, სიის სახით",
  "Nodalia Launcher en el tema claro, en vista de lista (abrir imagen completa)": "Nodalia Launcher ღია თემაში, სიის სახით (სრული სურათის გახსნა)",
  "Nodalia Launcher en el tema claro, en vista de lista · Captura publicada por el proyecto": "Nodalia Launcher ღია თემაში, სიის სახით · პროექტის მიერ გამოქვეყნებული ეკრანის ანაბეჭდი",
- "Cada aplicación lleva la cara de alguien que abrió camino en su oficio.": "თითოეულ აპს აქვს სახე ადამიანისა, რომელმაც თავის საქმეში გზა გაკვალა."
+ "Cada aplicación lleva la cara de alguien que abrió camino en su oficio.": "თითოეულ აპს აქვს სახე ადამიანისა, რომელმაც თავის საქმეში გზა გაკვალა.",
+ "Soporte": "მხარდაჭერა",
+ "Prensa": "პრესა",
+ "Colaboraciones": "პარტნიორობა",
+ "Patrocinios": "სპონსორობა",
+ "Investigación": "კვლევა",
+ "Aeroespacial": "აეროკოსმოსი"
 }

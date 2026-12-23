@@ -154,7 +154,7 @@
  "¿Recogéis datos de quien visita la web?": "Keräättekö tietoa sivuston kävijöistä?",
  "No. Estas páginas no usan cookies, analítica ni rastreadores propios. Si eliges un idioma, esa preferencia se guarda solo en tu navegador. Los iconos y las capturas se cargan desde GitHub, que aplica su propia política.": "Ei. Nämä sivut eivät käytä evästeitä, analytiikkaa tai omia seurantatyökaluja. Jos valitset kielen, asetus tallennetaan vain selaimeesi. Kuvakkeet ja kuvakaappaukset ladataan GitHubista, jolla on oma käytäntönsä.",
  "¿Cómo puedo colaborar?": "Miten voin osallistua?",
- "Abre una incidencia, propón un cambio o ayuda con las traducciones en el repositorio de cada proyecto. También puedes escribir a hola@getnodalia.com.": "Avaa vikailmoitus, ehdota muutosta tai auta käännöksissä kunkin projektin repositoriossa. Voit myös kirjoittaa osoitteeseen hola@getnodalia.com.",
+ "Abre una incidencia, propón un cambio o ayuda con las traducciones en el repositorio de cada proyecto. También puedes escribir a hello@getnodalia.com.": "Avaa vikailmoitus, ehdota muutosta tai auta käännöksissä kunkin projektin repositoriossa. Voit myös kirjoittaa osoitteeseen hello@getnodalia.com.",
  "¿Una duda, una idea o un fallo que contar?": "Kysyttävää, ideaa vai vika kerrottavana?",
  "Software independiente desarrollado en público: un sistema operativo Linux, aplicaciones de escritorio y componentes para Home Assistant.": "Itsenäistä ohjelmistoa, kehitetty avoimesti: Linux-käyttöjärjestelmä, työpöytäsovelluksia ja komponentteja Home Assistantille.",
  "Proyecto": "Projekti",
@@ -2377,5 +2377,11 @@
  "Nodalia Launcher en el tema claro, en vista de lista": "Nodalia Launcher vaaleassa teemassa, luettelona",
  "Nodalia Launcher en el tema claro, en vista de lista (abrir imagen completa)": "Nodalia Launcher vaaleassa teemassa, luettelona (avaa koko kuva)",
  "Nodalia Launcher en el tema claro, en vista de lista · Captura publicada por el proyecto": "Nodalia Launcher vaaleassa teemassa, luettelona · Projektin julkaisema kuvakaappaus",
- "Cada aplicación lleva la cara de alguien que abrió camino en su oficio.": "Jokaisella sovelluksella on sellaisen ihmisen kasvot, joka raivasi uuden tien omalla alallaan."
+ "Cada aplicación lleva la cara de alguien que abrió camino en su oficio.": "Jokaisella sovelluksella on sellaisen ihmisen kasvot, joka raivasi uuden tien omalla alallaan.",
+ "Soporte": "Tuki",
+ "Prensa": "Lehdistö",
+ "Colaboraciones": "Yhteistyö",
+ "Patrocinios": "Sponsorointi",
+ "Investigación": "Tutkimus",
+ "Aeroespacial": "Ilmailu ja avaruus"
 }

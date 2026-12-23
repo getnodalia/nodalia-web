@@ -24,6 +24,8 @@ try { browser = await pw.chromium.launch(); } catch (e) { console.log('layout: n
 
 const open = async (w, h, path = '') => {
   const page = await browser.newPage({ viewport: { width: w, height: h }, locale: 'es-ES' });
+  // Only this server answers: waiting for pictures on other hosts made every page slow.
+  await page.route((url) => url.origin !== new URL(base).origin, (route) => route.abort());
   await page.goto(base + path);
   await page.waitForTimeout(300);
   return page;
@@ -63,7 +65,7 @@ for (const [w, h] of sizes) {
 // Pointing at a family calls its members and borrows its colour; leaving gives both back.
 {
   const page = await open(1440, 900);
-  const colour = () => page.evaluate(() => document.body.className);
+  const colour = () => page.evaluate(() => [...document.body.classList].sort().join(' '));
   const before = await colour();
   await page.hover('a[data-family="ingenieria"]');
   assert.equal(await page.locator('.crowd .is-called').count(), 5, 'the five engineers step up');

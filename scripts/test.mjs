@@ -143,7 +143,12 @@ assert.ok(githubSponsors === null || githubSponsors === organizationSponsors);
 assert.ok(githubSponsorsFallback === null || githubSponsorsFallback === personalSponsors);
 for (const { code, tag, rtl } of i18n.locales) {
   const promo = await readFile(path.join(site, i18n.localePath(code).slice(1), 'index.html'), 'utf8');
+  for (const address of ['hello', 'support', 'daniel', 'press', 'security', 'sponsors', 'partnerships', 'research', 'aerospace']) {
+    assert.ok(promo.includes(`href="mailto:${address}@getnodalia.com"`), `${code}: falta el contacto ${address}`);
+  }
+  assert.doesNotMatch(promo, /(?:hola|noreply)@getnodalia\.com/i);
   const page = await readFile(path.join(site, 'sponsor', i18n.localePath(code).slice(1), 'index.html'), 'utf8');
+  assert.ok(page.includes('href="mailto:sponsors@getnodalia.com"'));
   const canonical = `https://getnodalia.com/sponsor${i18n.localePath(code)}`;
   assert.ok(promo.includes(`<a class="support-link" href="${canonical}"`), `${code} sin enlace al fondo en la barra superior`);
   assert.ok(promo.includes(`<a href="${canonical}" class="drawer-main drawer-support"`), `${code} sin enlace al fondo en el menú móvil`);
@@ -386,9 +391,10 @@ console.log('✓ Portal y veinticinco productos en getnodalia.com/<app>/, redire
   }
   assert.equal(await readFile(path.join(root, 'assets', 'css', '05-hues.css'), 'utf8'), hueCss(), 'assets/css/05-hues.css no está al día: node scripts/palette.mjs');
   for (const app of apps) {
-    assert.ok(hues[app.accent], `${app.id}: el color «${app.accent}» no está en scripts/palette.mjs`);
+    const hue = app.accent || 'aqua';
+    assert.ok(hues[hue], `${app.id}: el color «${hue}» no está en scripts/palette.mjs`);
     const page = await readFile(path.join(root, 'dist', 'portal', app.id, 'index.html'), 'utf8');
-    for (const theme of ['light', 'dark']) assert.ok(page.includes(`<meta name="theme-color" content="${palette(app.accent)[theme].bg}" media="(prefers-color-scheme: ${theme})"/>`), `${app.id}: theme-color de ${theme} no coincide con su página`);
+    for (const theme of ['light', 'dark']) assert.ok(page.includes(`<meta name="theme-color" content="${palette(hue)[theme].bg}" media="(prefers-color-scheme: ${theme})"/>`), `${app.id}: theme-color de ${theme} no coincide con su página`);
   }
   console.log('✓ Los textos se leen (4,5:1) en los dos temas de cada color, y theme-color coincide con la página.');
 }

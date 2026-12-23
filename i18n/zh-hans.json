@@ -154,7 +154,7 @@
  "¿Recogéis datos de quien visita la web?": "你们会收集访问者的数据吗？",
  "No. Estas páginas no usan cookies, analítica ni rastreadores propios. Si eliges un idioma, esa preferencia se guarda solo en tu navegador. Los iconos y las capturas se cargan desde GitHub, que aplica su propia política.": "不会。这些页面不使用 Cookie，也没有自己的分析或跟踪工具。如果你选择了语言，该偏好只保存在你的浏览器中。图标和截图从 GitHub 加载，适用 GitHub 自己的政策。",
  "¿Cómo puedo colaborar?": "我该如何参与？",
- "Abre una incidencia, propón un cambio o ayuda con las traducciones en el repositorio de cada proyecto. También puedes escribir a hola@getnodalia.com.": "在各项目的仓库中提交问题、提出修改建议或协助翻译。你也可以写信到 hola@getnodalia.com。",
+ "Abre una incidencia, propón un cambio o ayuda con las traducciones en el repositorio de cada proyecto. También puedes escribir a hello@getnodalia.com.": "在各项目的仓库中提交问题、提出修改建议或协助翻译。你也可以写信到 hello@getnodalia.com。",
  "¿Una duda, una idea o un fallo que contar?": "有疑问、想法或要反馈的问题？",
  "Software independiente desarrollado en público: un sistema operativo Linux, aplicaciones de escritorio y componentes para Home Assistant.": "公开开发的独立软件：Linux 操作系统、桌面应用和 Home Assistant 组件。",
  "Proyecto": "项目",
@@ -2377,5 +2377,11 @@
  "Nodalia Launcher en el tema claro, en vista de lista": "浅色主题下的 Nodalia Launcher,列表视图",
  "Nodalia Launcher en el tema claro, en vista de lista (abrir imagen completa)": "浅色主题下的 Nodalia Launcher,列表视图（打开完整图像）",
  "Nodalia Launcher en el tema claro, en vista de lista · Captura publicada por el proyecto": "浅色主题下的 Nodalia Launcher,列表视图 · 项目发布的截图",
- "Cada aplicación lleva la cara de alguien que abrió camino en su oficio.": "每个应用都有一张面孔，属于在这一行开辟道路的人。"
+ "Cada aplicación lleva la cara de alguien que abrió camino en su oficio.": "每个应用都有一张面孔，属于在这一行开辟道路的人。",
+ "Soporte": "支持",
+ "Prensa": "媒体",
+ "Colaboraciones": "合作",
+ "Patrocinios": "赞助",
+ "Investigación": "研究",
+ "Aeroespacial": "航空航天"
 }

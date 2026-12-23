@@ -154,7 +154,7 @@
  "¿Recogéis datos de quien visita la web?": "Raccogliete dati di chi visita il sito?",
  "No. Estas páginas no usan cookies, analítica ni rastreadores propios. Si eliges un idioma, esa preferencia se guarda solo en tu navegador. Los iconos y las capturas se cargan desde GitHub, que aplica su propia política.": "No. Queste pagine non usano cookie, analisi né tracker propri. Se scegli una lingua, la preferenza viene salvata solo nel tuo browser. Le icone e le schermate vengono caricate da GitHub, che applica una propria informativa.",
  "¿Cómo puedo colaborar?": "Come posso collaborare?",
- "Abre una incidencia, propón un cambio o ayuda con las traducciones en el repositorio de cada proyecto. También puedes escribir a hola@getnodalia.com.": "Apri una segnalazione, proponi una modifica o aiuta con le traduzioni nel repository di ogni progetto. Puoi anche scrivere a hola@getnodalia.com.",
+ "Abre una incidencia, propón un cambio o ayuda con las traducciones en el repositorio de cada proyecto. También puedes escribir a hello@getnodalia.com.": "Apri una segnalazione, proponi una modifica o aiuta con le traduzioni nel repository di ogni progetto. Puoi anche scrivere a hello@getnodalia.com.",
  "¿Una duda, una idea o un fallo que contar?": "Un dubbio, un'idea o un errore da segnalare?",
  "Software independiente desarrollado en público: un sistema operativo Linux, aplicaciones de escritorio y componentes para Home Assistant.": "Software indipendente sviluppato in pubblico: un sistema operativo Linux, app desktop e componenti per Home Assistant.",
  "Proyecto": "Progetto",
@@ -2377,5 +2377,11 @@
  "Nodalia Launcher en el tema claro, en vista de lista": "Nodalia Launcher nel tema chiaro, in elenco",
  "Nodalia Launcher en el tema claro, en vista de lista (abrir imagen completa)": "Nodalia Launcher nel tema chiaro, in elenco (apri immagine completa)",
  "Nodalia Launcher en el tema claro, en vista de lista · Captura publicada por el proyecto": "Nodalia Launcher nel tema chiaro, in elenco · Schermata pubblicata dal progetto",
- "Cada aplicación lleva la cara de alguien que abrió camino en su oficio.": "Ogni app porta il volto di qualcuno che ha aperto la strada nel suo mestiere."
+ "Cada aplicación lleva la cara de alguien que abrió camino en su oficio.": "Ogni app porta il volto di qualcuno che ha aperto la strada nel suo mestiere.",
+ "Soporte": "Assistenza",
+ "Prensa": "Stampa",
+ "Colaboraciones": "Collaborazioni",
+ "Patrocinios": "Sponsorizzazioni",
+ "Investigación": "Ricerca",
+ "Aeroespacial": "Aerospazio"
 }

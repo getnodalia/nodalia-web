@@ -103,8 +103,11 @@ const learnAction = (app, stacked) => {
 };
 const tutorialBlock = (app) => (tutorials[app.id] ? `<section class="section tutorial-section" id="aprender"><div class="container"><div class="section-head"><h2>Aprende a usar ${e(app.name)}.</h2><p>Un recorrido por la aplicación real, paso a paso. Pulsa un paso para ir a ese momento del vídeo.</p></div>${tutorialLayout(app)}</div><script type="module" src="${tutorialSrc}"></script></section>` : '');
 const faqSchema = (items) => ({'@type':'FAQPage',mainEntity:items.map(([q, a]) => ({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))});
+const contactLink = (address) => A(`mailto:${address}`, `<bdi translate="no" dir="ltr">${e(address)}</bdi>`, 'text-link');
+// Un correo por asunto, debajo del general.
+const contactDirectory = () => `<dl class="contact-directory">${brand.contacts.map(([label, address]) => `<div><dt>${e(label)}</dt><dd>${contactLink(address)}</dd></div>`).join('')}</dl>`;
 const faqBlock = (items) => `<section class="section faq-section" id="faq"><div class="container faq-layout">
-  <div><h2>Preguntas frecuentes</h2><p>¿No encuentras tu duda? Escribe a ${A(`mailto:${brand.email}`, e(brand.email), 'text-link')}</p></div>
+  <div><h2>Preguntas frecuentes</h2><p>¿No encuentras tu duda? Escribe a ${contactLink(brand.support)}</p></div>
   <div class="faq">${items.map(([q, a]) => `<details class="faq-item"><summary>${e(q)}<span class="faq-mark" aria-hidden="true"></span></summary><p>${e(a)}</p></details>`).join('')}</div>
 </div></section>`;
 const table = (head, rows) => `<div class="table-wrap"><table class="table"><thead><tr>${head.map((h) => `<th scope="col">${e(h)}</th>`).join('')}</tr></thead><tbody>${rows.map((row) => `<tr>${row.map((cell, i) => (i === 0 ? `<th scope="row">${e(cell)}</th>` : `<td>${e(cell)}</td>`)).join('')}</tr>`).join('')}</tbody></table></div>`;
@@ -379,7 +382,7 @@ const communitySection = () => {
       ${A(sponsorUrl, 'Apoyar a Nodalia', 'btn btn-secondary')}
     </div>
     <div class="author" id="autor"><span class="author-av"><span aria-hidden="true" translate="no">${e(author.name.split(" ").filter((w, i, all) => i === 0 || i === all.length - 1).map((w) => w[0]).join(""))}</span><img src="${safeUrl(author.avatar)}" alt="Retrato de ${e(author.name)}" width="96" height="96" loading="lazy" decoding="async"/></span>
-      <div><strong>${e(author.name)}</strong><span>${e(author.role)}</span><p>${e(author.bio[0])}</p>${A(author.website, `danielmigueltejedor.com`, 'text-link', true)}</div></div>
+      <div><strong>${e(author.name)}</strong><span>${e(author.role)}</span><p>${e(author.bio[0])}</p>${A(author.website, `danielmigueltejedor.com`, 'text-link', true)}<br/>${contactLink(brand.founder)}</div></div>
   </div>
 </div></section>`;
 };
@@ -413,7 +416,7 @@ async function home() {
     ${philosophySection()}
     ${communitySection()}
     <div class="accent-aqua" data-hue="aqua">${faqBlock(site.faq)}</div>
-    <section class="contact" data-hue="${DEFAULT_HUE}"><div class="container"><p class="contact-lead">¿Una duda, una idea o un fallo que contar?</p><div class="fit-box"><a class="contact-mail fit" style="${fit(brand.email, 12, 12)}" href="${safeUrl(`mailto:${brand.email}`)}" translate="no">${e(brand.email)}</a></div></div></section>`,
+    <section class="contact" data-hue="${DEFAULT_HUE}"><div class="container"><p class="contact-lead">¿Una duda, una idea o un fallo que contar?</p><div class="fit-box"><a class="contact-mail fit" style="${fit(brand.email, 13, 13)}" href="${safeUrl(`mailto:${brand.email}`)}" translate="no">${e(brand.email)}</a></div>${contactDirectory()}</div></section>`,
   });
 }
 
@@ -826,7 +829,7 @@ function sponsorPage() {
   const provider = githubSponsors ?? githubSponsorsFallback;
   const usingPersonalProfile = !githubSponsors && Boolean(githubSponsorsFallback);
   const reportsUrl = `${brand.github}/foundation/tree/main/funding/reports`;
-  const mail = `mailto:${brand.email}`;
+  const mail = `mailto:${brand.sponsors}`;
   const faq = [
     ['¿Cuánto cuesta?', 'Todas las aplicaciones y sus funcionalidades son gratuitas. Cada licencia permite el uso personal, educativo y comercial según sus condiciones.'],
     ['¿Qué recibe un patrocinador?', 'Agradecimiento voluntario. Las aportaciones no compran acceso exclusivo, soporte ni influencia sobre las decisiones técnicas.'],

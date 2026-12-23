@@ -154,7 +154,7 @@
  "¿Recogéis datos de quien visita la web?": "Чи збираєте ви дані про відвідувачів сайту?",
  "No. Estas páginas no usan cookies, analítica ni rastreadores propios. Si eliges un idioma, esa preferencia se guarda solo en tu navegador. Los iconos y las capturas se cargan desde GitHub, que aplica su propia política.": "Ні. Ці сторінки не використовують власних файлів cookie, аналітики чи трекерів. Якщо ви оберете мову, цей вибір зберігається лише у вашому браузері. Значки та знімки екрана завантажуються з GitHub, який діє за власною політикою.",
  "¿Cómo puedo colaborar?": "Як я можу долучитися?",
- "Abre una incidencia, propón un cambio o ayuda con las traducciones en el repositorio de cada proyecto. También puedes escribir a hola@getnodalia.com.": "Створіть issue, запропонуйте зміну або допоможіть з перекладами в репозиторії відповідного проєкту. Також можете написати на hola@getnodalia.com.",
+ "Abre una incidencia, propón un cambio o ayuda con las traducciones en el repositorio de cada proyecto. También puedes escribir a hello@getnodalia.com.": "Створіть issue, запропонуйте зміну або допоможіть з перекладами в репозиторії відповідного проєкту. Також можете написати на hello@getnodalia.com.",
  "¿Una duda, una idea o un fallo que contar?": "Маєте запитання, ідею чи помилку, про яку хочете повідомити?",
  "Software independiente desarrollado en público: un sistema operativo Linux, aplicaciones de escritorio y componentes para Home Assistant.": "Незалежне програмне забезпечення, що розробляється відкрито: операційна система Linux, застосунки для робочого столу та компоненти для Home Assistant.",
  "Proyecto": "Проєкт",
@@ -2377,5 +2377,11 @@
  "Nodalia Launcher en el tema claro, en vista de lista": "Nodalia Launcher у світлій темі, у вигляді списку",
  "Nodalia Launcher en el tema claro, en vista de lista (abrir imagen completa)": "Nodalia Launcher у світлій темі, у вигляді списку (відкрити повне зображення)",
  "Nodalia Launcher en el tema claro, en vista de lista · Captura publicada por el proyecto": "Nodalia Launcher у світлій темі, у вигляді списку · Знімок екрана, опублікований проєктом",
- "Cada aplicación lleva la cara de alguien que abrió camino en su oficio.": "Кожен застосунок має обличчя людини, яка проклала шлях у своєму ремеслі."
+ "Cada aplicación lleva la cara de alguien que abrió camino en su oficio.": "Кожен застосунок має обличчя людини, яка проклала шлях у своєму ремеслі.",
+ "Soporte": "Підтримка",
+ "Prensa": "Преса",
+ "Colaboraciones": "Співпраця",
+ "Patrocinios": "Спонсорство",
+ "Investigación": "Дослідження",
+ "Aeroespacial": "Авіація і космос"
 }

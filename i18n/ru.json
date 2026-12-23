@@ -154,7 +154,7 @@
  "¿Recogéis datos de quien visita la web?": "Вы собираете данные о посетителях сайта?",
  "No. Estas páginas no usan cookies, analítica ni rastreadores propios. Si eliges un idioma, esa preferencia se guarda solo en tu navegador. Los iconos y las capturas se cargan desde GitHub, que aplica su propia política.": "Нет. Эти страницы не используют ни cookie, ни аналитику, ни собственные трекеры. Если вы выберете язык, этот выбор сохранится только в вашем браузере. Значки и скриншоты загружаются с GitHub, который действует по собственной политике.",
  "¿Cómo puedo colaborar?": "Как я могу помочь?",
- "Abre una incidencia, propón un cambio o ayuda con las traducciones en el repositorio de cada proyecto. También puedes escribir a hola@getnodalia.com.": "Создайте задачу, предложите изменение или помогите с переводами в репозитории любого проекта. Можно также написать на hola@getnodalia.com.",
+ "Abre una incidencia, propón un cambio o ayuda con las traducciones en el repositorio de cada proyecto. También puedes escribir a hello@getnodalia.com.": "Создайте задачу, предложите изменение или помогите с переводами в репозитории любого проекта. Можно также написать на hello@getnodalia.com.",
  "¿Una duda, una idea o un fallo que contar?": "Есть вопрос, идея или сообщение об ошибке?",
  "Software independiente desarrollado en público: un sistema operativo Linux, aplicaciones de escritorio y componentes para Home Assistant.": "Независимое программное обеспечение, разрабатываемое в открытую: операционная система на базе Linux, настольные приложения и компоненты для Home Assistant.",
  "Proyecto": "Проект",
@@ -2377,5 +2377,11 @@
  "Nodalia Launcher en el tema claro, en vista de lista": "Nodalia Launcher в светлой теме, в виде списка",
  "Nodalia Launcher en el tema claro, en vista de lista (abrir imagen completa)": "Nodalia Launcher в светлой теме, в виде списка (открыть изображение целиком)",
  "Nodalia Launcher en el tema claro, en vista de lista · Captura publicada por el proyecto": "Nodalia Launcher в светлой теме, в виде списка · Скриншот, опубликованный проектом",
- "Cada aplicación lleva la cara de alguien que abrió camino en su oficio.": "У каждого приложения лицо человека, который проложил путь в своём ремесле."
+ "Cada aplicación lleva la cara de alguien que abrió camino en su oficio.": "У каждого приложения лицо человека, который проложил путь в своём ремесле.",
+ "Soporte": "Поддержка",
+ "Prensa": "Пресса",
+ "Colaboraciones": "Сотрудничество",
+ "Patrocinios": "Спонсорство",
+ "Investigación": "Исследования",
+ "Aeroespacial": "Авиация и космос"
 }

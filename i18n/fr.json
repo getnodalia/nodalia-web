@@ -154,7 +154,7 @@
  "¿Recogéis datos de quien visita la web?": "Collectez-vous des données sur les visiteurs ?",
  "No. Estas páginas no usan cookies, analítica ni rastreadores propios. Si eliges un idioma, esa preferencia se guarda solo en tu navegador. Los iconos y las capturas se cargan desde GitHub, que aplica su propia política.": "Non. Ces pages n'utilisent ni cookies, ni mesure d'audience, ni traceurs propres. Si vous choisissez une langue, cette préférence est enregistrée uniquement dans votre navigateur. Les icônes et les captures sont chargées depuis GitHub, qui applique sa propre politique.",
  "¿Cómo puedo colaborar?": "Comment puis-je contribuer ?",
- "Abre una incidencia, propón un cambio o ayuda con las traducciones en el repositorio de cada proyecto. También puedes escribir a hola@getnodalia.com.": "Ouvrez un ticket, proposez une modification ou aidez aux traductions dans le dépôt de chaque projet. Vous pouvez aussi écrire à hola@getnodalia.com.",
+ "Abre una incidencia, propón un cambio o ayuda con las traducciones en el repositorio de cada proyecto. También puedes escribir a hello@getnodalia.com.": "Ouvrez un ticket, proposez une modification ou aidez aux traductions dans le dépôt de chaque projet. Vous pouvez aussi écrire à hello@getnodalia.com.",
  "¿Una duda, una idea o un fallo que contar?": "Une question, une idée ou un bug à signaler ?",
  "Software independiente desarrollado en público: un sistema operativo Linux, aplicaciones de escritorio y componentes para Home Assistant.": "Des logiciels indépendants développés en public : un système d'exploitation Linux, des applications de bureau et des composants pour Home Assistant.",
  "Proyecto": "Projet",
@@ -2377,5 +2377,11 @@
  "Nodalia Launcher en el tema claro, en vista de lista": "Nodalia Launcher en thème clair, en liste",
  "Nodalia Launcher en el tema claro, en vista de lista (abrir imagen completa)": "Nodalia Launcher en thème clair, en liste (ouvrir l'image complète)",
  "Nodalia Launcher en el tema claro, en vista de lista · Captura publicada por el proyecto": "Nodalia Launcher en thème clair, en liste · Capture publiée par le projet",
- "Cada aplicación lleva la cara de alguien que abrió camino en su oficio.": "Chaque application porte le visage de quelqu’un qui a ouvert la voie dans son métier."
+ "Cada aplicación lleva la cara de alguien que abrió camino en su oficio.": "Chaque application porte le visage de quelqu’un qui a ouvert la voie dans son métier.",
+ "Soporte": "Assistance",
+ "Prensa": "Presse",
+ "Colaboraciones": "Partenariats",
+ "Patrocinios": "Parrainage",
+ "Investigación": "Recherche",
+ "Aeroespacial": "Aérospatiale"
 }

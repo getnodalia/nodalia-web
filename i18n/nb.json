@@ -154,7 +154,7 @@
  "¿Recogéis datos de quien visita la web?": "Samler dere inn data om besøkende?",
  "No. Estas páginas no usan cookies, analítica ni rastreadores propios. Si eliges un idioma, esa preferencia se guarda solo en tu navegador. Los iconos y las capturas se cargan desde GitHub, que aplica su propia política.": "Nei. Disse sidene bruker ingen egne informasjonskapsler, analyse eller sporere. Hvis du velger et språk, lagres valget bare i nettleseren din. Ikoner og skjermbilder lastes fra GitHub, som har sin egen policy.",
  "¿Cómo puedo colaborar?": "Hvordan kan jeg bidra?",
- "Abre una incidencia, propón un cambio o ayuda con las traducciones en el repositorio de cada proyecto. También puedes escribir a hola@getnodalia.com.": "Opprett en sak, foreslå en endring eller hjelp til med oversettelsene i hvert prosjekts depot. Du kan også skrive til hola@getnodalia.com.",
+ "Abre una incidencia, propón un cambio o ayuda con las traducciones en el repositorio de cada proyecto. También puedes escribir a hello@getnodalia.com.": "Opprett en sak, foreslå en endring eller hjelp til med oversettelsene i hvert prosjekts depot. Du kan også skrive til hello@getnodalia.com.",
  "¿Una duda, una idea o un fallo que contar?": "Et spørsmål, en idé eller en feil å melde fra om?",
  "Software independiente desarrollado en público: un sistema operativo Linux, aplicaciones de escritorio y componentes para Home Assistant.": "Uavhengig programvare utviklet i det åpne: et Linux-operativsystem, skrivebordsapper og komponenter for Home Assistant.",
  "Proyecto": "Prosjekt",
@@ -2377,5 +2377,11 @@
  "Nodalia Launcher en el tema claro, en vista de lista": "Nodalia Launcher i det lyse temaet, som liste",
  "Nodalia Launcher en el tema claro, en vista de lista (abrir imagen completa)": "Nodalia Launcher i det lyse temaet, som liste (åpne hele bildet)",
  "Nodalia Launcher en el tema claro, en vista de lista · Captura publicada por el proyecto": "Nodalia Launcher i det lyse temaet, som liste · Skjermbilde publisert av prosjektet",
- "Cada aplicación lleva la cara de alguien que abrió camino en su oficio.": "Hver app bærer ansiktet til en som brøt ny mark i faget sitt."
+ "Cada aplicación lleva la cara de alguien que abrió camino en su oficio.": "Hver app bærer ansiktet til en som brøt ny mark i faget sitt.",
+ "Soporte": "Brukerstøtte",
+ "Prensa": "Presse",
+ "Colaboraciones": "Samarbeid",
+ "Patrocinios": "Sponsing",
+ "Investigación": "Forskning",
+ "Aeroespacial": "Luft- og romfart"
 }

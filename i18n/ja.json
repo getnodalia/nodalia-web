@@ -154,7 +154,7 @@
  "¿Recogéis datos de quien visita la web?": "サイトの訪問者のデータを収集していますか？",
  "No. Estas páginas no usan cookies, analítica ni rastreadores propios. Si eliges un idioma, esa preferencia se guarda solo en tu navegador. Los iconos y las capturas se cargan desde GitHub, que aplica su propia política.": "いいえ。これらのページでは、独自の Cookie、解析ツール、トラッカーを一切使用していません。言語を選択した場合、その設定はお使いのブラウザーにのみ保存されます。アイコンとスクリーンショットは GitHub から読み込まれ、GitHub 独自のポリシーが適用されます。",
  "¿Cómo puedo colaborar?": "どうすれば協力できますか？",
- "Abre una incidencia, propón un cambio o ayuda con las traducciones en el repositorio de cada proyecto. También puedes escribir a hola@getnodalia.com.": "各プロジェクトのリポジトリで、Issue を立てたり、変更を提案したり、翻訳を手伝ったりできます。hola@getnodalia.com までご連絡いただくこともできます。",
+ "Abre una incidencia, propón un cambio o ayuda con las traducciones en el repositorio de cada proyecto. También puedes escribir a hello@getnodalia.com.": "各プロジェクトのリポジトリで、Issue を立てたり、変更を提案したり、翻訳を手伝ったりできます。hello@getnodalia.com までご連絡いただくこともできます。",
  "¿Una duda, una idea o un fallo que contar?": "ご質問、ご提案、不具合のご報告はありますか？",
  "Software independiente desarrollado en público: un sistema operativo Linux, aplicaciones de escritorio y componentes para Home Assistant.": "オープンに開発されている独立系ソフトウェア。Linux オペレーティングシステム、デスクトップアプリ、Home Assistant 用コンポーネントを提供しています。",
  "Proyecto": "プロジェクト",
@@ -2377,5 +2377,11 @@
  "Nodalia Launcher en el tema claro, en vista de lista": "ライトテーマの Nodalia Launcher。リスト表示",
  "Nodalia Launcher en el tema claro, en vista de lista (abrir imagen completa)": "ライトテーマの Nodalia Launcher。リスト表示（画像全体を開く）",
  "Nodalia Launcher en el tema claro, en vista de lista · Captura publicada por el proyecto": "ライトテーマの Nodalia Launcher。リスト表示 · プロジェクトが公開しているスクリーンショット",
- "Cada aplicación lleva la cara de alguien que abrió camino en su oficio.": "どのアプリにも、その道を切り開いた人物の顔があります。"
+ "Cada aplicación lleva la cara de alguien que abrió camino en su oficio.": "どのアプリにも、その道を切り開いた人物の顔があります。",
+ "Soporte": "サポート",
+ "Prensa": "報道関係",
+ "Colaboraciones": "提携",
+ "Patrocinios": "スポンサー",
+ "Investigación": "研究",
+ "Aeroespacial": "航空宇宙"
 }
