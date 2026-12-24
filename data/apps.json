@@ -1355,6 +1355,14 @@
   "icon": "/screens/agora/agora-icon-2.png",
   "previews": [
    [
+    "/screens/agora/agora-voice-dark.jpg",
+    "Un mensaje de voz en una conversación directa de Ágora, con el perfil de la otra persona a la derecha"
+   ],
+   [
+    "/screens/agora/agora-profile-light.jpg",
+    "El perfil propio en Ágora, con foto, banner, cargo, color y estado"
+   ],
+   [
     "/screens/agora/agora-channel-dark.jpg",
     "Ágora en el tema oscuro: un canal de diseño con una imagen que se ve en el propio mensaje, el espacio de trabajo y los canales a la izquierda y los detalles del canal a la derecha"
    ],
@@ -1383,6 +1391,18 @@
    [
     "Cifrado de extremo a extremo",
     "Cada canal y mensaje directo se cifra con MLS (RFC 9420). El servidor guarda solo texto cifrado y cada dispositivo muestra su huella."
+   ],
+   [
+    "Mensajes de voz",
+    "Graba un audio y escúchalo a 1×, 1,5× o 2× sin que cambie el tono de la voz. Va cifrado de extremo a extremo, como cualquier archivo."
+   ],
+   [
+    "Perfiles y estado",
+    "Foto, banner, cargo y color, un estado que se quita solo y un modo No molestar. Los perfiles no van cifrados: los puede leer tu servidor."
+   ],
+   [
+    "Encuestas y avisos",
+    "Pregunta al canal, cita o reenvía un mensaje y elige qué conversaciones te avisan."
    ],
    [
     "Llamadas de voz y vídeo",
