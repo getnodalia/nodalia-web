@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -28,6 +29,9 @@ export const brand = {
   x: 'https://x.com/getnodalia',
 };
 
+const iconVersion = (id) =>
+  createHash('sha256').update(readFileSync(path.join(root, 'assets', 'icons', `${id}.webp`))).digest('hex').slice(0, 10);
+
 function defineApp(entry) {
   const { id, repo, branch = 'main', previews = [], ...rest } = entry;
   // Every product lives under the portal, getnodalia.com/<id>/, so a new app needs no DNS or Pages project.
@@ -43,7 +47,9 @@ function defineApp(entry) {
     repo: githubRepo(repo),
     // Icons are self-hosted (assets/icons/<id>.webp, 192px): no third-party request, and they keep
     // loading when GitHub's CDN is slow or blocked. `icon` in apps.json only records where each came from.
-    icon: `${brand.portal}/icons/${id}.webp`,
+    // The version is the picture's own hash: with a fixed address, browsers and Cloudflare kept showing the old
+    // drawing for hours after a new one was published.
+    icon: `${brand.portal}/icons/${id}.webp?v=${iconVersion(id)}`,
     previews: previews.map(([assetPath, alt]) => [asset(assetPath), alt]),
     // Screenshots that start with /screens/ are served by the product's own page.
     localScreens: previews.map(([assetPath]) => assetPath).filter((assetPath) => assetPath.startsWith('/screens/')),

@@ -313,6 +313,9 @@ for (const [id, accent] of [['anima', 'periwinkle'], ['trama', 'lilac'], ['plieg
   assert.ok((await stat(path.join(root, `dist/portal/icons/${id}.webp`))).size > 1000, `Falta el icono de ${id}`);
   assert.ok(portal.includes(`https://getnodalia.com/icons/${id}.webp`), `El portal no usa el icono local de ${id}`);
 }
+// A new drawing has a new address, or caches keep showing the old one.
+assert.match(portal, /\/icons\/pluma\.webp\?v=[0-9a-f]{10}"/);
+assert.doesNotMatch(portal, /\/icons\/[a-z]+\.webp(?!\?v=[0-9a-f]{10})/, 'Hay iconos de app sin versión en su dirección');
 // Relieve joins the latest releases once its first one is published.
 assert.match(await readFile(path.join(root, 'dist/portal/relieve/index.html'), 'utf8'), /<body class="accent-bronze[ "]/);
 const brujulaHtml = await readFile(path.join(root, 'dist/portal/brujula/index.html'), 'utf8');
