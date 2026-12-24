@@ -35,7 +35,7 @@ Todo se publica en el proyecto Cloudflare Pages `nodalia-portal`. Los subdominio
 
 ## Diseño
 
-Dirección «El reparto» (ver [`DESIGN.md`](DESIGN.md)): los retratos de los iconos recortados en blanco y negro sobre un solo color por página, con títulos de cartel que llenan el ancho, Anybody y Onest autoalojadas, y capturas reales en `assets/screens/<app>/`. Sin mockups falsos, métricas inventadas ni promesas de funciones no publicadas.
+Dirección «El reparto» (ver [`DESIGN.md`](DESIGN.md)): los retratos de las figuras de los iconos, recortados en blanco y negro sobre un solo color por página, con títulos de cartel que llenan el ancho, Anybody y Onest autoalojadas, y capturas reales en `assets/screens/<app>/`. Sin mockups falsos, métricas inventadas ni promesas de funciones no publicadas.
 
 - `assets/css/*.css`: el sistema de estilos; se concatenan por orden de nombre y se publican como `styles.<hash>.css` (sin CDN de tipografías). Los tokens están en `00-tokens.css`; los colores, en `05-hues.css`, que escribe `node scripts/palette.mjs`.
 - `assets/atlas.js`: megamenú, buscador (Ctrl/⌘+K), menú móvil, color de la página según la sección, familias que llaman a sus figuras, comparador de temas y selector de necesidades. Sin JavaScript todo enlaza a `/aplicaciones/`.

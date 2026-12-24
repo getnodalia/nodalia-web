@@ -1,4 +1,4 @@
-// The cast: every app wears the face of someone who opened the way in its craft, the same portrait as its icon.
+// The cast: every app wears the face of someone who opened the way in its craft, the same person its icon draws.
 // Cut-outs live in assets/figures/<id>-320.webp and -760.webp (760 px wide, `height` px high). `scale` evens out the size
 // of the heads when they stand together. Nodalix OS and the Launcher have no portrait: their mark stands in.
 export const cast = {
