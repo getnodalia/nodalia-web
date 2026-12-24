@@ -64,7 +64,7 @@ and German.
 ## Adding an app
 
 1. Its entry in `data/apps.json` (with `accent`, a hue of `palette.mjs`) and its id in a family of `scripts/site-data.mjs`.
-2. Its figure: a cut-out of the icon's portrait, greyscale, with a white edge, as `assets/figures/<id>-320.webp` and
+2. Its figure: a cut-out of the portrait of the person its icon draws, greyscale, with a white edge, as `assets/figures/<id>-320.webp` and
    `<id>-760.webp`; then its row in `scripts/cast.mjs` (`cast`, and a place in `rows`).
 3. Screenshots in `assets/screens/<id>/`.
 4. `npm test`. It fails when a figure, a hue or a translation in `i18n/<code>.json` is missing.

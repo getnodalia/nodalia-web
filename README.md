@@ -28,13 +28,14 @@ Cada producto vive en una ruta del portal, así que una app nueva solo necesita 
 | Luz | https://getnodalia.com/luz/ | `dist/portal/luz` |
 | Buzón | https://getnodalia.com/buzon/ | `dist/portal/buzon` |
 | Hito | https://getnodalia.com/hito/ | `dist/portal/hito` |
+| Relieve | https://getnodalia.com/relieve/ | `dist/portal/relieve` |
 | Nodalix OS | https://getnodalia.com/nodalix/ | `dist/portal/nodalix` |
 
 Todo se publica en el proyecto Cloudflare Pages `nodalia-portal`. Los subdominios antiguos (`vortia.`, `vinilo.`, `lienzo.` y `nodalix.getnodalia.com`) conservan sus proyectos (`nodalia-<app>`), que ahora solo redirigen con un 301 a la misma ruta bajo `getnodalia.com/<app>/` (`dist/legacy/<app>/_redirects`), para que los enlaces antiguos sigan funcionando.
 
 ## Diseño
 
-Dirección «El reparto» (ver [`DESIGN.md`](DESIGN.md)): los retratos de los iconos recortados en blanco y negro sobre un solo color por página, con títulos de cartel que llenan el ancho, Anybody y Onest autoalojadas, y capturas reales en `assets/screens/<app>/`. Sin mockups falsos, métricas inventadas ni promesas de funciones no publicadas.
+Dirección «El reparto» (ver [`DESIGN.md`](DESIGN.md)): los retratos de las figuras de los iconos, recortados en blanco y negro sobre un solo color por página, con títulos de cartel que llenan el ancho, Anybody y Onest autoalojadas, y capturas reales en `assets/screens/<app>/`. Sin mockups falsos, métricas inventadas ni promesas de funciones no publicadas.
 
 - `assets/css/*.css`: el sistema de estilos; se concatenan por orden de nombre y se publican como `styles.<hash>.css` (sin CDN de tipografías). Los tokens están en `00-tokens.css`; los colores, en `05-hues.css`, que escribe `node scripts/palette.mjs`.
 - `assets/atlas.js`: megamenú, buscador (Ctrl/⌘+K), menú móvil, color de la página según la sección, familias que llaman a sus figuras, comparador de temas y selector de necesidades. Sin JavaScript todo enlaza a `/aplicaciones/`.

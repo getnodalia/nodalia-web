@@ -3054,6 +3054,98 @@
   }
  },
  {
+  "id": "relieve",
+  "name": "Relieve",
+  "category": "Modelado y render 3D",
+  "status": "Primera versión · fase temprana",
+  "statusKind": "early",
+  "eyebrow": "Modelado, materiales y render en 3D",
+  "headline": "Dale forma en tres dimensiones.",
+  "tagline": "Modelado, escultura, materiales y render en 3D, en una aplicación nativa.",
+  "description": "Una aplicación nativa de modelado y render en 3D, escrita en Rust con motores propios y el diseño de Nodalia: modelas y esculpes mallas, les das materiales hechos con nodos o con imágenes y las renderizas. Lee y escribe glTF, OBJ, STL y PLY, y envía tus modelos a un proyecto de Orbe. Sin cuenta, sin nube.",
+  "platforms": "Linux x86_64 · macOS (Universal) · Windows x64",
+  "technology": "Rust · Nodalia Design",
+  "license": "MIT OR Apache-2.0",
+  "repo": "relieve",
+  "icon": "/screens/relieve/relieve-icon-3.png",
+  "previews": [
+   [
+    "/screens/relieve/relieve-materials-dark.jpg",
+    "Relieve en el tema oscuro, con tres jarrones sobre una tabla, las herramientas a la izquierda y el material del objeto elegido a la derecha"
+   ],
+   [
+    "/screens/relieve/relieve-sculpt-light.jpg",
+    "El espacio de escultura de Relieve en el tema claro, con sus pinceles"
+   ]
+  ],
+  "features": [
+   [
+    "Modelado y escultura",
+    "Modo de edición con extruir, biselar y cortes en bucle, modificadores, operaciones booleanas y ocho pinceles de escultura."
+   ],
+   [
+    "Materiales y render",
+    "Materiales basados en física, texturas hechas con nodos, un editor de mapas de textura y un trazador de caminos con reducción de ruido."
+   ],
+   [
+    "Listo para tu juego",
+    "Convierte sombra, luz y detalle en imágenes para mallas ligeras y envía el modelo directamente a un proyecto de Orbe."
+   ]
+  ],
+  "specs": [
+   [
+    "Licencia",
+    "MIT OR Apache-2.0"
+   ],
+   [
+    "Plataformas",
+    "Linux x86_64 · macOS (Universal) · Windows x64"
+   ],
+   [
+    "Paquetes",
+    "AppImage · .deb · .rpm · .tar.gz (Linux x86_64) · DMG (macOS) · .msi y zip portátil (Windows x64)"
+   ],
+   [
+    "Tecnología",
+    "Rust · Nodalia Design"
+   ]
+  ],
+  "credit": "El icono de Relieve es un retrato de Miguel Ángel, que sacaba las figuras del bloque de piedra.",
+  "faq": [
+   [
+    "¿Dónde lo descargo?",
+    "En esta página: el botón principal ofrece el paquete para tu sistema desde la última versión publicada en GitHub. También puedes instalarlo y mantenerlo al día desde Nodalia Launcher."
+   ],
+   [
+    "¿Qué puede hacer hoy?",
+    "Modelar, esculpir, poner materiales y renderizar imágenes fijas. Todavía no hay animación ni simulación."
+   ]
+  ],
+  "limitation": "Relieve está en una fase temprana: no tiene animación ni simulación, y los paquetes de macOS y Windows aún no se han probado a mano.",
+  "cta": "Descargar Relieve",
+  "accent": "bronze",
+  "downloads": {
+   "linux": "^relieve-[0-9].*-linux-x86_64\\.AppImage$",
+   "mac": "^relieve-[0-9].*-macos-universal\\.dmg$",
+   "windows": "^relieve-[0-9].*-windows-x64\\.msi$"
+  },
+  "downloadDescriptions": {
+   "linux": "Archivo ejecutable para distribuciones Linux de 64 bits con arquitectura x86_64.",
+   "mac": "El DMG universal funciona en Macs con Apple Silicon e Intel.",
+   "windows": "Instalador MSI para Windows de 64 bits con arquitectura x64."
+  },
+  "formats": [
+   "glTF",
+   "GLB",
+   "OBJ",
+   "STL",
+   "PLY",
+   "PNG",
+   "EXR",
+   ".relieve"
+  ]
+ },
+ {
   "id": "circuito",
   "name": "Circuito",
   "category": "Electrónica",
@@ -3322,7 +3414,20 @@
   "license": "MIT OR Apache-2.0",
   "repo": "nodalia-launcher",
   "icon": "/screens/launcher/launcher-icon.png",
-  "previews": [["/screens/launcher/launcher-all-dark.jpg", "Nodalia Launcher en el tema oscuro, con todas las aplicaciones en tarjetas"], ["/screens/launcher/launcher-all-light.jpg", "Nodalia Launcher en el tema claro"], ["/screens/launcher/launcher-table-light.jpg", "Nodalia Launcher en el tema claro, en vista de lista"]],
+  "previews": [
+   [
+    "/screens/launcher/launcher-all-dark.jpg",
+    "Nodalia Launcher en el tema oscuro, con todas las aplicaciones en tarjetas"
+   ],
+   [
+    "/screens/launcher/launcher-all-light.jpg",
+    "Nodalia Launcher en el tema claro"
+   ],
+   [
+    "/screens/launcher/launcher-table-light.jpg",
+    "Nodalia Launcher en el tema claro, en vista de lista"
+   ]
+  ],
   "features": [
    [
     "Instala con un clic",

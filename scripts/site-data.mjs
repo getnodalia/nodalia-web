@@ -4,7 +4,7 @@
 // `hue` is the colour of the family's page and of its chapter on the home page (scripts/palette.mjs).
 export const families = [
   { id: 'oficina', label: 'Oficina', title: 'Documentos que se abren donde quieras.', blurb: 'Escribe, calcula, presenta y firma tus documentos.', trait: 'Mismo inicio, mismas preferencias y mismos atajos en las cuatro, y abren los formatos de siempre.', ids: ['letra', 'celdas', 'lamina', 'papel'], hue: 'azure' },
-  { id: 'creatividad', label: 'Creatividad', title: 'Imagen, vector, vídeo y movimiento.', blurb: 'Imagen, vector, fotografía, vídeo, animación, interfaces, maquetación, movimiento y juegos.', trait: 'Una barra superior con selector de espacio de trabajo, el mismo inicio y los mismos diálogos: aprender una es aprender todas.', ids: ['lienzo', 'pluma', 'luz', 'toma', 'anima', 'trama', 'pliego', 'pulso', 'orbe'], hue: 'rose' },
+  { id: 'creatividad', label: 'Creatividad', title: 'Imagen, vector, vídeo y movimiento.', blurb: 'Imagen, vector, fotografía, vídeo, animación, interfaces, maquetación, movimiento, 3D y juegos.', trait: 'Una barra superior con selector de espacio de trabajo, el mismo inicio y los mismos diálogos: aprender una es aprender todas.', ids: ['lienzo', 'pluma', 'luz', 'toma', 'anima', 'trama', 'pliego', 'pulso', 'orbe', 'relieve'], hue: 'rose' },
   { id: 'ingenieria', label: 'Ingeniería', title: 'Piezas, planos, fluidos, circuitos y cálculo.', blurb: 'Modela piezas, dibuja planos, simula fluidos, diseña circuitos y calcula.', trait: 'Lienzo de trabajo a pantalla completa, menús y paneles compartidos, y motores propios escritos en Rust.', ids: ['torno', 'vortia', 'forja', 'circuito', 'abaco'], hue: 'orange' },
   { id: 'empresa', label: 'Empresa', title: 'Tu equipo, en tu propio servidor.', blurb: 'Habla con tu equipo y lleva el trabajo hasta el final, en tu propio servidor.', trait: 'Se instalan en tu servidor, cifran los mensajes de extremo a extremo y se conectan entre sí.', ids: ['agora', 'hito'], hue: 'leaf' },
   { id: 'desarrollo', label: 'Desarrollo e inteligencia', title: 'Programar con ayuda, sin entregar tu código.', blurb: 'Un editor de código nativo y herramientas para trabajar con modelos de IA.', trait: 'Herramientas para quien programa: un IDE propio y piezas de IA que puedes ejecutar en tu equipo.', ids: ['codigo', 'lumbre'], hue: 'jade' },
@@ -26,6 +26,7 @@ export const intents = [
   { app: 'pliego', words: 'maquetación revista libro indesign publicación' },
   { app: 'pulso', words: 'motion graphics efectos after effects composición' },
   { app: 'orbe', words: 'videojuegos motor de juegos godot unity 2d 3d' },
+  { app: 'relieve', words: 'modelado 3d escultura render materiales texturas blender' },
   { app: 'letra', words: 'procesador de textos documentos word docx escribir cartas' },
   { app: 'celdas', words: 'hoja de cálculo excel xlsx tablas fórmulas' },
   { app: 'lamina', words: 'presentaciones diapositivas powerpoint pptx' },
