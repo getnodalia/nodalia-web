@@ -28,6 +28,7 @@ Cada producto vive en una ruta del portal, así que una app nueva solo necesita 
 | Luz | https://getnodalia.com/luz/ | `dist/portal/luz` |
 | Buzón | https://getnodalia.com/buzon/ | `dist/portal/buzon` |
 | Hito | https://getnodalia.com/hito/ | `dist/portal/hito` |
+| Relieve | https://getnodalia.com/relieve/ | `dist/portal/relieve` |
 | Nodalix OS | https://getnodalia.com/nodalix/ | `dist/portal/nodalix` |
 
 Todo se publica en el proyecto Cloudflare Pages `nodalia-portal`. Los subdominios antiguos (`vortia.`, `vinilo.`, `lienzo.` y `nodalix.getnodalia.com`) conservan sus proyectos (`nodalia-<app>`), que ahora solo redirigen con un 301 a la misma ruta bajo `getnodalia.com/<app>/` (`dist/legacy/<app>/_redirects`), para que los enlaces antiguos sigan funcionando.

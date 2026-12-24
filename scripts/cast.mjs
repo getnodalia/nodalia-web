@@ -22,6 +22,7 @@ export const cast = {
   pliego: { name: 'Benjamin Franklin', years: '1706–1790', height: 778, scale: 1.08 },
   pluma: { name: 'René Descartes', years: '1596–1650', height: 837, scale: 0.9 },
   pulso: { name: 'Eadweard Muybridge', years: '1830–1904', height: 818, scale: 0.94 },
+  relieve: { name: 'Miguel Ángel', years: '1475–1564', height: 774, scale: 0.94 },
   toma: { name: 'Georges Méliès', years: '1861–1938', height: 688, scale: 0.98 },
   torno: { name: 'Henry Maudslay', years: '1771–1831', height: 751, scale: 1.14 },
   trama: { name: 'Charles Babbage', years: '1791–1871', height: 696, scale: 1.14 },
@@ -31,10 +32,10 @@ export const cast = {
   launcher: { name: '', years: '', height: 760, scale: 0.8 },
 };
 
-// The group photo of the home page, back row first. On wide screens the rows hold 8, 9 and 8, so every head falls
-// between the two in front of it; on phones the same order makes five rows of five.
+// The group photo of the home page, back row first. On wide screens the rows hold 9, 8 and 9, so every head falls
+// between the two in front of it; on phones the same order makes five rows of five or six.
 export const rows = [
-  ['luz', 'brujula', 'lumbre', 'torno', 'abaco', 'trama', 'circuito', 'forja'],
-  ['letra', 'pliego', 'codigo', 'orbe', 'hito', 'toma', 'buzon', 'celdas', 'anima'],
-  ['papel', 'vinilo', 'agora', 'lienzo', 'vortia', 'pulso', 'pluma', 'lamina'],
+  ['luz', 'brujula', 'lumbre', 'torno', 'abaco', 'trama', 'circuito', 'forja', 'relieve'],
+  ['letra', 'pliego', 'codigo', 'orbe', 'hito', 'toma', 'buzon', 'celdas'],
+  ['papel', 'vinilo', 'agora', 'lienzo', 'vortia', 'pulso', 'pluma', 'lamina', 'anima'],
 ];

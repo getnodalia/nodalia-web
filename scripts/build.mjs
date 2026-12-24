@@ -112,11 +112,11 @@ const faqBlock = (items) => `<section class="section faq-section" id="faq"><div 
 </div></section>`;
 const table = (head, rows) => `<div class="table-wrap"><table class="table"><thead><tr>${head.map((h) => `<th scope="col">${e(h)}</th>`).join('')}</tr></thead><tbody>${rows.map((row) => `<tr>${row.map((cell, i) => (i === 0 ? `<th scope="row">${e(cell)}</th>` : `<td>${e(cell)}</td>`)).join('')}</tr>`).join('')}</tbody></table></div>`;
 const specCard = (app) => `<div class="spec-card"><div class="spec-card-head">${iconImg(app, 'spec-icon', 60)}<div><strong>${e(app.name)}</strong><span>${e(app.category)}</span></div></div><dl class="spec-list">${app.specs.map(([k, v]) => `<div><dt>${e(k)}</dt><dd>${e(v)}</dd></div>`).join('')}</dl></div>`;
-const order = ['nodalix', 'brujula', 'vinilo', 'vortia', 'lienzo', 'forja', 'torno', 'pluma', 'luz', 'toma', 'anima', 'trama', 'pliego', 'pulso', 'agora', 'letra', 'celdas', 'lamina', 'papel', 'buzon', 'hito', 'codigo', 'orbe', 'circuito', 'abaco'];
+const order = ['nodalix', 'brujula', 'vinilo', 'vortia', 'lienzo', 'forja', 'torno', 'pluma', 'luz', 'toma', 'anima', 'trama', 'pliego', 'pulso', 'agora', 'letra', 'celdas', 'lamina', 'papel', 'buzon', 'hito', 'codigo', 'orbe', 'relieve', 'circuito', 'abaco'];
 const byId = Object.fromEntries(apps.map((app) => [app.id, app]));
 const ordered = order.map((id) => byId[id]);
 // The tint each product uses on the portal (tabs, stacked cards), the same values as .product-card--<id>.
-const cardRgb = { nodalix: '143,184,255', brujula: '95,217,161', vinilo: '185,168,255', vortia: '90,169,255', lienzo: '242,163,184', forja: '232,166,111', pluma: '255,154,87', letra: '108,182,236', celdas: '79,207,125', lamina: '238,125,157', torno: '227,182,90', toma: '234,111,198', anima: '175,173,241', trama: '199,165,242', agora: '92,194,191', pliego: '127,136,242', pulso: '158,219,101', papel: '172,180,193', luz: '255,178,61', buzon: '240,122,110', hito: '108,195,90', codigo: '43,202,169', orbe: '229,170,36', circuito: '222,173,35', abaco: '233,157,192' };
+const cardRgb = { nodalix: '143,184,255', brujula: '95,217,161', vinilo: '185,168,255', vortia: '90,169,255', lienzo: '242,163,184', forja: '232,166,111', pluma: '255,154,87', letra: '108,182,236', celdas: '79,207,125', lamina: '238,125,157', torno: '227,182,90', toma: '234,111,198', anima: '175,173,241', trama: '199,165,242', agora: '92,194,191', pliego: '127,136,242', pulso: '158,219,101', papel: '172,180,193', luz: '255,178,61', buzon: '240,122,110', hito: '108,195,90', codigo: '43,202,169', orbe: '229,170,36', circuito: '222,173,35', abaco: '233,157,192', relieve: '214,154,95' };
 
 const globe = svg('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 3.9 5.8 3.9 9s-1.3 6.2-3.9 9c-2.6-2.8-3.9-5.8-3.9-9S9.4 5.8 12 3z"/>');
 const langSelect = (base) => `<details class="lang"><summary aria-label="Idioma">${globe}<span>${localeInfo(locale).short}</span></summary><ul>${locales.map(({ code, name }) => `<li><a href="${safeUrl(base + localePath(code).slice(1))}" hreflang="${localeInfo(code).tag}" lang="${localeInfo(code).tag}" data-lang="${code}"${code === locale ? ' aria-current="true"' : ''}>${name}</a></li>`).join('')}</ul></details>`;
@@ -251,7 +251,7 @@ ${schema ? jsonLd({'@context':'https://schema.org','@graph':[].concat(schema)}) 
 </head><body class="${e([`accent-${accent || DEFAULT_HUE}`, page ? `page-${page}` : ''].filter(Boolean).join(' '))}"><a class="visually-hidden" href="#contenido">Saltar al contenido</a>
 ${nav(active, canonical)}<main id="contenido">${content}</main>${footer(canonical)}${drawer()}${searchDialog()}<script type="module" src="${themeSrc}"></script><script type="module" src="${atlasSrc}"></script>${scripts}</body></html>`;
 
-const headlines = {nodalix:'Tu ordenador. Con otra perspectiva.',brujula:'Tu rumbo en la web.',vortia:'Ingeniería de fluidos sin cajas negras.',vinilo:'Escucha como tú quieras.',lienzo:'Un espacio para crear.',forja:'Del primer trazo al plano.',pluma:'Cada curva, en su sitio.',letra:'Escribe sin distracciones.',celdas:'Tus números, en orden.',lamina:'Cuenta tu historia.',torno:'Cada pieza, paso a paso.',toma:'Cada corte, en su fotograma.',anima:'Cada dibujo, en movimiento.',trama:'Cada pantalla, bien tejida.',agora:'Tu equipo, en tu servidor.',pliego:'Cada página, en su retícula.',pulso:'Cada fotograma, con ritmo.',luz:'Cada foto, con su luz.',papel:'Cada página, en su sitio.',buzon:'Tu correo, en orden.',hito:'Cada tarea, hacia su hito.',codigo:'Escribe código sin esperas.',orbe:'Construye tu juego, nodo a nodo.',circuito:'Cada circuito, a la vista.',abaco:'Los números de tu proyecto, en orden.'};
+const headlines = {nodalix:'Tu ordenador. Con otra perspectiva.',brujula:'Tu rumbo en la web.',vortia:'Ingeniería de fluidos sin cajas negras.',vinilo:'Escucha como tú quieras.',lienzo:'Un espacio para crear.',forja:'Del primer trazo al plano.',pluma:'Cada curva, en su sitio.',letra:'Escribe sin distracciones.',celdas:'Tus números, en orden.',lamina:'Cuenta tu historia.',torno:'Cada pieza, paso a paso.',toma:'Cada corte, en su fotograma.',anima:'Cada dibujo, en movimiento.',trama:'Cada pantalla, bien tejida.',agora:'Tu equipo, en tu servidor.',pliego:'Cada página, en su retícula.',pulso:'Cada fotograma, con ritmo.',luz:'Cada foto, con su luz.',papel:'Cada página, en su sitio.',buzon:'Tu correo, en orden.',hito:'Cada tarea, hacia su hito.',codigo:'Escribe código sin esperas.',orbe:'Construye tu juego, nodo a nodo.',relieve:'Dale forma en tres dimensiones.',circuito:'Cada circuito, a la vista.',abaco:'Los números de tu proyecto, en orden.'};
 headlines.lumbre = 'Modelos de IA, en tu propio equipo.';
 headlines.launcher = 'Todas las apps, desde un solo sitio.';
 
@@ -278,8 +278,11 @@ const crowd = () => {
   return `<ul class="crowd" aria-label="Aplicaciones">${everyone.map((id, i) => {
     const app = byId[id];
     const { x, y, w, z } = place[i];
-    const row = Math.floor(i / 5);
-    const phone = `--mx:${(((i % 5) + 0.5) / 5) * 86 + 7 + (row % 2 ? 4.3 : -4.3)};--my:${(4 - row) * 14.5};--mw:${(27 * cast[id].scale).toFixed(1)};--mz:${row + 1}`;
+    // Five rows on a phone; the extra ones go to the rows at the back.
+    let row = 0, col = i;
+    const count = (r) => Math.floor(everyone.length / 5) + (r < everyone.length % 5 ? 1 : 0);
+    while (col >= count(row)) col -= count(row++);
+    const phone = `--mx:${((col + 0.5) / count(row)) * 86 + 7 + (row % 2 ? 4.3 : -4.3)};--my:${(4 - row) * 14.5};--mw:${(27 * cast[id].scale).toFixed(1)};--mz:${row + 1}`;
     return `<li style="--x:${x.toFixed(2)};--y:${y.toFixed(2)};--w:${w.toFixed(2)};--z:${z};${phone};--i:${i}" data-f="${e(familyOf(app)?.id || '')}"><a href="${safeUrl(app.url)}">${figure(id, '(max-width: 760px) 30vw, 17vw', { eager: true })}<span class="crowd-tag"><b translate="no">${e(app.name)}</b>${sitter(id)}</span></a></li>`;
   }).join('')}</ul>`;
 };

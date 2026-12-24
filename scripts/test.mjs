@@ -17,7 +17,7 @@ const sourceCss = (await Promise.all((await readdir(cssDir)).filter((name) => na
 const hash = createHash('sha256').update(sourceCss).digest('hex').slice(0, 12);
 const versionedCss = `styles.${hash}.css`;
 // One site: the portal at the root of dist/portal and each product in dist/portal/<id>/.
-const SITES = ['portal', 'brujula', 'vortia', 'vinilo', 'lienzo', 'forja', 'pluma', 'luz', 'toma', 'anima', 'trama', 'pliego', 'pulso', 'agora', 'letra', 'celdas', 'lamina', 'papel', 'buzon', 'hito', 'codigo', 'orbe', 'circuito', 'abaco', 'torno', 'launcher', 'nodalix', 'lumbre'];
+const SITES = ['portal', 'brujula', 'vortia', 'vinilo', 'lienzo', 'forja', 'pluma', 'luz', 'toma', 'anima', 'trama', 'pliego', 'pulso', 'agora', 'letra', 'celdas', 'lamina', 'papel', 'buzon', 'hito', 'codigo', 'orbe', 'relieve', 'circuito', 'abaco', 'torno', 'launcher', 'nodalix', 'lumbre'];
 const PAGES = ['aplicaciones', 'estado'];
 const site = path.join(root, 'dist', 'portal');
 const dirOf = (id) => (id === 'portal' ? site : path.join(site, id));
@@ -56,7 +56,7 @@ for (const id of SITES) {
 }
 const portal=await readFile(path.join(root,'dist/portal/index.html'),'utf8');
 // Each family has a page that lists its apps, what they share and the Launcher.
-const SUITES = { oficina: ['letra', 'celdas', 'lamina', 'papel'], creatividad: ['lienzo', 'pluma', 'luz', 'toma', 'anima', 'trama', 'pliego', 'pulso', 'orbe'], ingenieria: ['torno', 'vortia', 'forja', 'circuito', 'abaco'], empresa: ['agora', 'hito'], desarrollo: ['codigo', 'lumbre'], sistema: ['nodalix', 'brujula', 'vinilo', 'buzon', 'launcher'], domotica: [], aprender: [] };
+const SUITES = { oficina: ['letra', 'celdas', 'lamina', 'papel'], creatividad: ['lienzo', 'pluma', 'luz', 'toma', 'anima', 'trama', 'pliego', 'pulso', 'orbe', 'relieve'], ingenieria: ['torno', 'vortia', 'forja', 'circuito', 'abaco'], empresa: ['agora', 'hito'], desarrollo: ['codigo', 'lumbre'], sistema: ['nodalix', 'brujula', 'vinilo', 'buzon', 'launcher'], domotica: [], aprender: [] };
 const listed = Object.values(SUITES).flat();
 assert.equal(new Set(listed).size, listed.length, 'una app está en dos familias');
 assert.deepEqual(SITES.filter((id) => id !== 'portal').filter((id) => !listed.includes(id)), [], 'apps sin familia');
@@ -89,7 +89,7 @@ assert.match(await readFile(path.join(site, '_redirects'), 'utf8'), /^\/dia-a-di
 assert.match(portal, /class="burger"/, 'el menú de navegación para móviles');
 for(const name of ['Brújula','Vortia','Vinilo','Lienzo','Forja','Torno','Pluma','Letra','Nodalix OS','Lumbre'])assert.match(portal,new RegExp(name));
 // Products are linked by path, never by the old subdomains.
-for (const id of ['brujula','vortia','vinilo','lienzo','forja','pluma','luz','toma','anima','trama','pliego','pulso','agora','letra','celdas','lamina','papel','buzon','hito','codigo','orbe','circuito','abaco','torno','nodalix']) assert.ok(portal.includes(`href="https://getnodalia.com/${id}/"`), `Portal sin enlace a /${id}/`);
+for (const id of ['brujula','vortia','vinilo','lienzo','forja','pluma','luz','toma','anima','trama','pliego','pulso','agora','letra','celdas','lamina','papel','buzon','hito','codigo','orbe','relieve','circuito','abaco','torno','nodalix']) assert.ok(portal.includes(`href="https://getnodalia.com/${id}/"`), `Portal sin enlace a /${id}/`);
 assert.doesNotMatch(portal, /https:\/\/(?:vortia|vinilo|lienzo|nodalix)\.getnodalia\.com/);
 for (const id of ['familias','necesidades','ecosistema','nodalix','principios','comunidad','faq']) assert.ok(portal.includes(`id="${id}"`), `Portal sin sección ${id}`);
 assert.ok(!portal.includes('id="en-camino"'), 'Portal con una sección «en camino» vacía');
@@ -185,7 +185,7 @@ for (const id of SITES) {
     assert.ok(page.includes(`<link rel="canonical" href="${base}/${code}/"/>`), `${id}/${code} sin canonical propio`);
     for (const other of i18n.localeCodes) assert.ok(page.includes(`hreflang="${i18n.localeInfo(other).tag}" href="${base}${i18n.localePath(other)}"`), `${id}/${code} sin alternate ${other}`);
     assert.ok(page.includes(`hreflang="x-default" href="${base}/"`));
-    assert.ok(!/href="https:\/\/getnodalia\.com(?:\/(?:vortia|vinilo|lienzo|forja|pluma|luz|toma|anima|trama|pliego|pulso|agora|letra|celdas|lamina|papel|buzon|hito|codigo|orbe|circuito|abaco|torno|launcher|nodalix))?\/(?:#[^"]*)?"/.test(page.split('<').filter((tag) => !tag.includes('hreflang')).join('<')), `${id}/${code} enlaza a la versión en español`);
+    assert.ok(!/href="https:\/\/getnodalia\.com(?:\/(?:vortia|vinilo|lienzo|forja|pluma|luz|toma|anima|trama|pliego|pulso|agora|letra|celdas|lamina|papel|buzon|hito|codigo|orbe|relieve|circuito|abaco|torno|launcher|nodalix))?\/(?:#[^"]*)?"/.test(page.split('<').filter((tag) => !tag.includes('hreflang')).join('<')), `${id}/${code} enlaza a la versión en español`);
     const h1 = spanish.match(/<h1[^>]*>([^<]*)/)[1];
     if (!productNames.has(h1.trim())) assert.notEqual(page.match(/<h1[^>]*>([^<]*)/)[1], h1, `${id}/${code} con titular sin traducir`);
     JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
@@ -226,7 +226,7 @@ assert.equal(releasesModule.relativeDate('2026-01-01T00:00:00Z', Date.parse('202
 }
 assert.match(portal, /data-release="nodalix-os"/);
 const viniloHtml = await readFile(path.join(root, 'dist/portal/vinilo/index.html'), 'utf8');
-for (const id of ['vinilo', 'lienzo', 'forja', 'pluma', 'luz', 'toma', 'anima', 'trama', 'pliego', 'pulso', 'agora', 'lamina', 'papel', 'buzon', 'hito', 'codigo', 'orbe', 'circuito', 'abaco', 'torno']) {
+for (const id of ['vinilo', 'lienzo', 'forja', 'pluma', 'luz', 'toma', 'anima', 'trama', 'pliego', 'pulso', 'agora', 'lamina', 'papel', 'buzon', 'hito', 'codigo', 'orbe', 'relieve', 'circuito', 'abaco', 'torno']) {
   const html = await readFile(path.join(dirOf(id), 'index.html'), 'utf8');
   assert.match(html, /id="app-primary-download" class="btn btn-primary" href="https:\/\/github\.com\/getnodalia\//, `${id}: botón de descarga`);
   assert.match(html, /id="app-primary-icon"/);
@@ -313,6 +313,8 @@ for (const [id, accent] of [['anima', 'periwinkle'], ['trama', 'lilac'], ['plieg
   assert.ok((await stat(path.join(root, `dist/portal/icons/${id}.webp`))).size > 1000, `Falta el icono de ${id}`);
   assert.ok(portal.includes(`https://getnodalia.com/icons/${id}.webp`), `El portal no usa el icono local de ${id}`);
 }
+// Relieve joins the latest releases once its first one is published.
+assert.match(await readFile(path.join(root, 'dist/portal/relieve/index.html'), 'utf8'), /<body class="accent-bronze[ "]/);
 const brujulaHtml = await readFile(path.join(root, 'dist/portal/brujula/index.html'), 'utf8');
 assert.match(brujulaHtml, /<body class="accent-green[ "]/);
 for (const shot of ['newtab', 'appearance', 'extensions']) assert.ok(brujulaHtml.includes(`getnodalia/brujula/main/docs/screenshots/${shot}.webp`), `Brújula sin ${shot}`);
@@ -336,7 +338,7 @@ assert.ok((await stat(path.join(root, 'dist/portal/releases.js'))).size > 100);
 await import('./test-vortia-download.mjs');
 await import('./test-app-download.mjs');
 await import('./test-nodalix-releases.mjs');
-console.log('✓ Portal y veinticinco productos en getnodalia.com/<app>/, redirecciones de los subdominios, CSS con hash anti-caché, cabeceras, módulos ES y descargas ISO/Vortia validados.');
+console.log('✓ Portal y veintiséis productos en getnodalia.com/<app>/, redirecciones de los subdominios, CSS con hash anti-caché, cabeceras, módulos ES y descargas ISO/Vortia validados.');
 
 // Visor de capturas: presente donde hay capturas, ausente donde no, y con sus textos traducidos.
 {
