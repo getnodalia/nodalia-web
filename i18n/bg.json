@@ -1,5 +1,4 @@
 {
- "Edición con interfaz nativa de macOS. Incluye Liquid Glass en macOS 26 o posterior.": "Версия с нативен интерфейс за macOS. Включва Liquid Glass в macOS 26 или по-нова.",
  "Edición con el diseño de Nodalia, igual que en Linux.": "Версия с дизайна на Nodalia, същата като в Linux.",
  "El DMG universal funciona en Macs con Apple Silicon e Intel.": "Универсалният DMG работи на Mac с Apple Silicon и Intel.",
  "Instalador MSI para Windows de 64 bits con arquitectura x64.": "MSI инсталатор за 64-битов Windows с архитектура x64.",
@@ -506,10 +505,10 @@
  "Apariencia: estilo, color de resaltado y fondos de Nodalix": "Външен вид: стил, акцентен цвят и тапети на Nodalix",
  "Apariencia: estilo, color de resaltado y fondos de Nodalix (abrir imagen completa)": "Външен вид: стил, акцентен цвят и тапети на Nodalix (отвори пълното изображение)",
  "Un reproductor musical nativo, hecho con Rust y GTK4 en el lenguaje de diseño de Nodalia. Tus archivos y los servicios que ya pagas, en una sola cola.": "Нативен музикален плейър, направен с Rust и GTK4 на дизайнерския език на Nodalia. Твоите файлове и услугите, за които вече плащаш, в една опашка.",
- "Linux · macOS Apple Silicon (Native y Nodalia) · Apple Music en Linux x86_64 y macOS": "Linux · macOS Apple Silicon (Native и Nodalia) · Apple Music в Linux x86_64 и macOS",
+ "Linux · macOS Apple Silicon · Apple Music en Linux x86_64 y macOS": "Linux · macOS Apple Silicon · Apple Music в Linux x86_64 и macOS",
  "Vinilo — Tu música en Linux y macOS | Nodalia": "Vinilo — Твоята музика в Linux и macOS | Nodalia",
  "Tu música en Linux y macOS": "Твоята музика в Linux и macOS",
- "Apple Music requiere suscripción y conexión continua, y funciona en Linux x86_64 y en macOS con Apple Silicon. YouTube Music está en beta y Tidal en alfa. Vinilo se descarga como AppImage, como paquete para tu distribución o como DMG para Mac con Apple Silicon, en dos ediciones: Vinilo Native, con interfaz SwiftUI, y Vinilo Nodalia, con la interfaz de Nodalia.": "Apple Music изисква абонамент и постоянна връзка и работи в Linux x86_64 и в macOS с Apple Silicon. YouTube Music е в бета, а Tidal в алфа. Vinilo се изтегля като AppImage, като пакет за твоята дистрибуция или като DMG за Mac с Apple Silicon, в две издания: Vinilo Native, с интерфейс на SwiftUI, и Vinilo Nodalia, с интерфейса на Nodalia.",
+ "Apple Music requiere suscripción y conexión continua, y funciona en Linux x86_64 y en macOS con Apple Silicon. YouTube Music está en beta y Tidal en alfa. Vinilo se descarga como AppImage, como paquete para tu distribución o como DMG para Mac con Apple Silicon.": "Apple Music изисква абонамент и постоянна връзка и работи в Linux x86_64 и в macOS с Apple Silicon. YouTube Music е в бета, а Tidal в алфа. Vinilo се изтегля като AppImage, като пакет за твоята дистрибуция или като DMG за Mac с Apple Silicon.",
  "El diseño propio de Nodalia": "Собственият дизайн на Nodalia",
  "Islas redondeadas, títulos en Sora, iconos en negrita y controles de ventana propios. GTK4 nativo, sin libadwaita ni una web metida en una ventana.": "Заоблени острови, заглавия в Sora, удебелени икони и собствени контроли на прозореца. Нативен GTK4, без libadwaita и без уебсайт, натъпкан в прозорец.",
  "Sin pausas entre pistas, fundido cruzado y una cola que se abre arrastrando el reproductor hacia arriba.": "Без паузи между песните, плавен преход и опашка, която се отваря, като издърпаш плейъра нагоре.",

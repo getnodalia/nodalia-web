@@ -1,5 +1,4 @@
 {
- "Edición con interfaz nativa de macOS. Incluye Liquid Glass en macOS 26 o posterior.": "Phiên bản dùng giao diện gốc của macOS. Có Liquid Glass trên macOS 26 trở lên.",
  "Edición con el diseño de Nodalia, igual que en Linux.": "Phiên bản dùng thiết kế Nodalia, giống như trên Linux.",
  "El DMG universal funciona en Macs con Apple Silicon e Intel.": "DMG universal chạy được trên Mac dùng Apple Silicon lẫn Intel.",
  "Instalador MSI para Windows de 64 bits con arquitectura x64.": "Trình cài đặt MSI cho Windows 64 bit kiến trúc x64.",
@@ -506,10 +505,10 @@
  "Apariencia: estilo, color de resaltado y fondos de Nodalix": "Giao diện: kiểu dáng, màu nhấn và hình nền Nodalix",
  "Apariencia: estilo, color de resaltado y fondos de Nodalix (abrir imagen completa)": "Giao diện: kiểu dáng, màu nhấn và hình nền Nodalix (mở ảnh đầy đủ)",
  "Un reproductor musical nativo, hecho con Rust y GTK4 en el lenguaje de diseño de Nodalia. Tus archivos y los servicios que ya pagas, en una sola cola.": "Trình phát nhạc gốc, viết bằng Rust và GTK4 theo ngôn ngữ thiết kế Nodalia. Tệp của bạn và các dịch vụ bạn đã trả tiền, trong một hàng đợi duy nhất.",
- "Linux · macOS Apple Silicon (Native y Nodalia) · Apple Music en Linux x86_64 y macOS": "Linux · macOS Apple Silicon (Native và Nodalia) · Apple Music trên Linux x86_64 và macOS",
+ "Linux · macOS Apple Silicon · Apple Music en Linux x86_64 y macOS": "Linux · macOS Apple Silicon · Apple Music trên Linux x86_64 và macOS",
  "Vinilo — Tu música en Linux y macOS | Nodalia": "Vinilo — Âm nhạc của bạn trên Linux và macOS | Nodalia",
  "Tu música en Linux y macOS": "Âm nhạc của bạn trên Linux và macOS",
- "Apple Music requiere suscripción y conexión continua, y funciona en Linux x86_64 y en macOS con Apple Silicon. YouTube Music está en beta y Tidal en alfa. Vinilo se descarga como AppImage, como paquete para tu distribución o como DMG para Mac con Apple Silicon, en dos ediciones: Vinilo Native, con interfaz SwiftUI, y Vinilo Nodalia, con la interfaz de Nodalia.": "Apple Music yêu cầu gói đăng ký và kết nối liên tục, và chạy trên Linux x86_64 cũng như macOS dùng Apple Silicon. YouTube Music đang ở bản beta và Tidal ở bản alpha. Vinilo có thể tải về dưới dạng AppImage, gói cho bản phân phối của bạn hoặc DMG cho Mac dùng Apple Silicon, với hai phiên bản: Vinilo Native, giao diện SwiftUI, và Vinilo Nodalia, giao diện Nodalia.",
+ "Apple Music requiere suscripción y conexión continua, y funciona en Linux x86_64 y en macOS con Apple Silicon. YouTube Music está en beta y Tidal en alfa. Vinilo se descarga como AppImage, como paquete para tu distribución o como DMG para Mac con Apple Silicon.": "Apple Music yêu cầu gói đăng ký và kết nối liên tục, và chạy trên Linux x86_64 cũng như macOS dùng Apple Silicon. YouTube Music đang ở bản beta và Tidal ở bản alpha. Vinilo có thể tải về dưới dạng AppImage, gói cho bản phân phối của bạn hoặc DMG cho Mac dùng Apple Silicon.",
  "El diseño propio de Nodalia": "Thiết kế riêng của Nodalia",
  "Islas redondeadas, títulos en Sora, iconos en negrita y controles de ventana propios. GTK4 nativo, sin libadwaita ni una web metida en una ventana.": "Các đảo bo tròn, tiêu đề dùng Sora, biểu tượng nét đậm và nút điều khiển cửa sổ riêng. GTK4 gốc, không libadwaita, cũng không phải một trang web nhét vào cửa sổ.",
  "Sin pausas entre pistas, fundido cruzado y una cola que se abre arrastrando el reproductor hacia arriba.": "Phát liền mạch giữa các bài, hòa âm chuyển bài và hàng đợi mở ra khi bạn kéo trình phát lên.",
