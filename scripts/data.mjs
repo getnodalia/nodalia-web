@@ -12,13 +12,20 @@ const rawAsset = (repo, assetPath, branch = 'main') =>
 
 export const brand = {
   name: 'Nodalia',
-  email: 'hola@getnodalia.com',
+  email: 'hello@getnodalia.com',
+  support: 'support@getnodalia.com',
+  sponsors: 'sponsors@getnodalia.com',
+  founder: 'daniel@getnodalia.com',
+  // Un correo por asunto, con el nombre que se lee en la portada.
+  contacts: [
+    ['Soporte', 'support@getnodalia.com'], ['Seguridad', 'security@getnodalia.com'], ['Prensa', 'press@getnodalia.com'],
+    ['Colaboraciones', 'partnerships@getnodalia.com'], ['Patrocinios', 'sponsors@getnodalia.com'],
+    ['Investigación', 'research@getnodalia.com'], ['Aeroespacial', 'aerospace@getnodalia.com'],
+  ],
   github: "https://github.com/getnodalia",
   portal: 'https://getnodalia.com',
   instagram: 'https://www.instagram.com/getnodalia/',
   x: 'https://x.com/getnodalia',
-  // Donaciones. Pon aquí la página de Buy Me a Coffee; vacío oculta la sección y el enlace del pie.
-  coffee: 'https://buymeacoffee.com/danielmigueltejedor',
 };
 
 function defineApp(entry) {
@@ -46,4 +53,5 @@ function defineApp(entry) {
 const catalog = JSON.parse(readFileSync(path.join(root, 'data', 'apps.json'), 'utf8'));
 export const apps = catalog.map(defineApp);
 export const site = JSON.parse(readFileSync(path.join(root, 'data', 'site.json'), 'utf8'));
+export const funding = JSON.parse(readFileSync(path.join(root, 'data', 'funding.json'), 'utf8'));
 export const repoUrl = githubRepo;

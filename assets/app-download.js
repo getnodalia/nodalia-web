@@ -80,9 +80,9 @@ export function combine(releases, config) {
 /** What a file is, in words that read the same in every language the site speaks. */
 export function kind(os, asset) {
   if (!asset) return '';
-  if (os === 'mac' || os === 'macAlt') return /universal/i.test(asset.name) ? 'DMG · Universal' : 'DMG · Apple Silicon';
-  if (os === 'windows') return /\.msi$/i.test(asset.name) ? 'MSI · Windows x64' : 'Windows x64';
-  return /\.AppImage$/i.test(asset.name) ? 'AppImage · x86_64' : 'Linux x86_64';
+  if (os === 'mac' || os === 'macAlt') return /universal/i.test(asset.name) ? 'DMG, Universal' : 'DMG, Apple Silicon';
+  if (os === 'windows') return /\.msi$/i.test(asset.name) ? 'MSI, Windows x64' : 'Windows x64';
+  return /\.AppImage$/i.test(asset.name) ? 'AppImage, x86_64' : 'Linux x86_64';
 }
 
 export function megabytes(bytes, locale = lang()) {
@@ -119,13 +119,13 @@ export function choose(release, config, os = 'other', arch = 'unknown') {
 /** The line under the button: what the file is, its size and the version. */
 export function detail(choice, locale) {
   if (!choice.asset) return choice.version;
-  return [kind(choice.os, choice.asset), megabytes(choice.asset.size, locale), choice.version].filter(Boolean).join(' · ');
+  return [kind(choice.os, choice.asset), megabytes(choice.asset.size, locale), choice.version].filter(Boolean).join(', ');
 }
 
 /** The card's label: "Descargar" translates, the file kind (DMG, AppImage...) stays as it is. */
 function setCardLabel(card, fileKind) {
   if (!fileKind) {
-    card.textContent = t('Consultar en GitHub ↗');
+    card.textContent = t('Consultar en GitHub');
     return;
   }
   const doc = card.ownerDocument;

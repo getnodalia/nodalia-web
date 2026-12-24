@@ -1,132 +1,70 @@
-# Nodalia web: design system
+# Nodalia web: design system ("The cast")
 
-The site applies the Nodalia Design Language (NDL, from `nodalia-design`) to the web. It is a
-Nodalia-specific direction, not a copy of any other site, and it was not derived from a set of
-reference sites. Tokens live at the top of `assets/styles.css`; pages use the names, never raw values.
+The getnodalia.com direction. Every Nodalia app wears the portrait of someone who opened the way in its craft: Cervantes
+for the word processor, Eiffel for drafting, Turing for the code editor. The site puts that cast on stage: large black and
+white cut-outs with a white paper edge, on one flat colour, next to poster-size type. It is the web's own language; NDL
+lives in the apps.
 
 ## Principles
 
-1. **Islands on a canvas.** Content sits on rounded white (light) or raised (dark) surfaces over a
-   neutral window colour. Depth comes from the surface step and a soft shadow, not from effects.
-2. **Bold type does the work.** Large Sora headlines, calm Inter text. No decoration competes with them.
-3. **One accent per app, used for meaning.** Links, focus, status and the app's own signature. Never as a wash.
-4. **No decorative gradients, glows, blurred halos or gradient text.** Product screenshots and the
-   per-app signatures (identity.js) are the only places with richer imagery.
-5. **Light and dark are equal.** The site follows the system and the header button overrides it (`data-theme`
-   on `<html>`, saved in `localStorage`). Screenshot stages are always dark islands in either theme.
-6. **Say what exists.** Real screenshots, real versions, real limits. No simulated windows or invented numbers.
+1. **One hue on screen.** A page takes the hue of its app or family and builds everything from it. Two hues never meet in
+   the same view; a section that changes hue changes the whole page as it arrives.
+2. **The faces are the imagery.** No illustrations, stock pictures or decorative shapes. The other pictures are real
+   screenshots in `assets/screens/<app>/`.
+3. **Flat and solid.** No gradients, shadows, glows or outlines around cards. Black is the only second material: the
+   counter the cast stands behind, buttons and 4px rules.
+4. **Honest state.** Each app shows its real status and the version read from GitHub Releases. No invented numbers,
+   testimonials or promises.
+5. **Complete without JavaScript or motion.** Menu, search and drawer fall back to `/aplicaciones/`.
+6. **Plain writing.** Headings stand alone, with no small label above them. No arrows on buttons, no em dashes and no
+   middle dots between items: `punctuate` in `scripts/i18n.mjs` writes lists from the data with commas in every language.
 
 ## Colour
 
-| Role | Light | Dark | Use |
-|---|---|---|---|
-| `--bg` (surface.window) | `#E4E6EB` | `#0B0C10` | page canvas |
-| `--bg-2` (surface.sunken) | `#ECEEF2` | `#101116` | alternating bands |
-| `--surface` (surface.panel) | `#FFFFFF` | `#15171E` | islands, cards, panels |
-| `--surface-2` | `#F6F7F9` | `#1D2029` | nested fills, chips |
-| `--ink` | `#15171E` | `#EEF0F4` | headlines, primary buttons (fill) |
-| `--on-ink` | `#FFFFFF` | `#0C0D13` | text on primary buttons |
-| `--text` | `#444A5C` | `#B4B8C6` | body |
-| `--muted` / `--soft` | `#575E72` / `#6A7186` | `#9DA2B3` / `#7E8295` | secondary text, metadata |
-| `--line` / `--line-2` | ink at 10% / 18% | white at 8% / 16% | hairlines, borders |
-| `--ok` / `--warn` | `#1E7A4A` / `#8A5A0B` | `#8FD9B2` / `#E2C08A` | status text |
-| `--accent` | app ramp `-l` | app ramp `-d` | links, focus ring, tags, signatures |
+`scripts/palette.mjs` holds one line per hue (hue angle, lightness, chroma, in OKLCH) and derives the page, a lighter band,
+the sheets, the text and the accent for day and night. It writes `assets/css/05-hues.css`; never edit that file by hand.
 
-Each app sets its accent through `.accent-<name>` (`--accent-l/-d`, `--accent-fill-*`, `--accent-subtle-*`),
-taken from the NDL accent ramps. The `-l` values meet 4.5:1 on white and the `-d` values on `#15171E`; use
-the text variant for text and the fill variant for buttons and dots. Translucent colours are built from the
-channel variables (`--fg`, `--shade`, `--bg-rgb`) so they follow the theme.
+- `.accent-<hue>` on `<body>` or on a section sets the palette; `data-hue` on a section makes the page follow it on scroll.
+- By day the page is the saturated colour with near-black ink. By night it is the same hue, deep, with white ink.
+- `--counter` (#0B0D13) is the black of the counter and the footer in both themes.
+- `npm test` checks 4.5:1 for every text role on every background of every hue, that `05-hues.css` is up to date and that
+  `theme-color` matches each page.
 
-## Typography
+The theme follows the system, can be switched in the header and is stored in `localStorage`; the boot script sets it before
+paint.
 
-- **Sora** (display, 600): h1–h3, large numbers, wordmark-like titles. Tracking −0.035em, balanced wrapping.
-- **Inter** (text, 400/500/600): everything else. Both self-hosted, variable, latin subset, SIL OFL 1.1.
-- **Monospace** (system stack): versions, specs, shortcuts, code.
+## Typography (self-hosted, SIL OFL)
 
-| Step | Size | Line height | Use |
-|---|---|---|---|
-| Hero title | `clamp(44px, 6vw, 84px)` | 1.0 | home h1 |
-| Section title | `clamp(34px, 4.4vw, 60px)` | 1.1 | h2 |
-| Card title | 22–28px | 1.15 | tiles, panels |
-| Lead | 18–21px | 1.65 | hero and section intros |
-| Body | 16px | 1.7 | prose, max ~68ch |
-| Small / meta | 13–14px | 1.5 | tags, metadata, footers |
-| Mono | 12–13px | 1.5 | versions, specs |
+- **Anybody** (variable, width 50 to 150, weight 900): display. A name or a title is stretched to fill the page.
+- **Onest** (variable): everything else, with Cyrillic. Other scripts use the system's heaviest face.
 
-## Spacing and layout
+`fit(text)` in `scripts/type-metrics.mjs` measures the text at build time and returns the size and width that fill its
+`.fit-box` on a desktop and, in two lines, on a phone. It works without JavaScript and in every language.
 
-- 4px base. Common steps: 8, 12, 16, 24, 32, 48, 72, 104.
-- Container 1200px (`--max`), 32px side gutter (24px on phones). Sections breathe with 88–112px vertical padding.
-- The home page is an index of six families (System, Office, Creative, Engineering, Enterprise, Everyday).
-  Each family is a 6-column tile grid; tiles span 2 columns, and the 2-, 5- and 7-app families use wider tiles
-  so no row is left orphaned.
-- Layout never scrolls horizontally at 390px; wide content (code, tab strips) scrolls inside its own container.
+## Layout
 
-## Shape and depth
+Radii 8, 12 and 20. Home: the title, the group photo behind
+the counter with a button per family, then the reasons, the families, Nodalix OS, community and contact. Product page: a
+poster (name across the page, portrait over it), how it works, features, data sheet, downloads and screenshots.
 
-- Radius: 10px (controls), 16px (cards), 22–28px (islands, showcase), 999px (tags, pills).
-- Borders: 1px `--line`/`--line-2` on islands in dark; light islands rely on the white-on-grey step plus a soft shadow.
-- Shadow: one soft, large and low-opacity shadow for raised islands, scaled by `--sh` (0.2 light, 1 dark). None on text.
-
-## Components
-
-- **Buttons.** Primary: `--ink` fill, `--on-ink` text. Secondary: `--surface` with `--line-2` border. Quiet text link
-  with arrow. 46px high, 11px radius, hover shifts fill (no scale), visible 2px accent focus ring.
-- **Theme toggle** and **language picker** sit in the top bar; both are keyboard operable and labelled.
-- **Top bar.** Sticky, translucent window colour with a hairline; wordmark swaps between white and black variants.
-- **Suite index (home hero).** Six rows: family name, the apps' icons, arrow; anchors to the family section.
-- **App tile.** Screenshot on top (with the status tag overlaid), app icon + name + category, one-line promise,
-  short description, platforms and a "Conocer …" link. Accent colours the link only.
-- **Showcase.** Tabs per app over a dark stage with the real screenshot; auto-advances, pauses on interaction,
-  respects `prefers-reduced-motion`.
-- **Release strip.** Monospace list of the latest versions, read from GitHub at build time and refreshed in the browser.
-- **Download button.** Detects the OS: Apple + DMG on macOS, penguin + AppImage on Linux, installer on Windows.
-  Versions and URLs are never edited by hand.
-- **Product page.** Hero with signature, download panel, guided three-step demonstration, features, status, footer.
-
-## Imagery and icons
-
-- App icons are the Nodalia portraits (a historical figure per app), self-hosted as 192px WebP in `assets/icons/<id>.webp`
-  (source: each app's repository and `getnodalia/foundation/brand/`). No page requests an icon from a third party.
-- Screenshots are real, in Spanish, light and dark where the app has both, self-hosted in `assets/screens/<app>/`
-  (1440px JPEG) with translated alt text. Demo content in them must be calm and beautiful.
-- UI icons are inline SVG, 24px grid, rounded line style at 1.6–2px stroke; filled for brand marks only.
-- No stock photography, emoji as icons, or illustrations that say nothing.
+`rows` in `scripts/cast.mjs` is the group photo, back row first; `scale` evens out the size of the heads. The front figure
+of each pair is drawn later so nobody hides a neighbour's face.
 
 ## Motion
 
-Motion is native CSS, layered on top of a page that already reads without it. Every effect sits behind
-`@supports` and `prefers-reduced-motion: no-preference`; without them the page shows its final state.
-
-- **Between pages.** Cross-document view transitions (`@view-transition { navigation: auto }`): the top bar
-  stays put, content cross-fades, and an app's icon morphs from its home tile to its product page
-  (`view-transition-name: vt-<app>`).
-- **On scroll.** Scroll-driven animations (`animation-timeline: view()` / `scroll()`), all on the
-  compositor: a native progress line under the top bar, tile entrances and a slight screenshot drift,
-  sticky family headings, and the light/dark wipe (a `clip-path` driven by a named view timeline).
-- **Numbers.** The facts strip counts up with an `@property` integer; the markup holds the final value.
-- **Hero and marquee.** One staged entrance for the giant headline; the portrait strip scrolls slowly and
-  pauses on hover and focus, with masked edges.
-- Durations are 200-500ms ease-out for hover and reveal. Nothing animates forever except the marquee,
-  which stops under `prefers-reduced-motion`. Content is visible without JavaScript.
-
-## Information architecture
-
-Three levels, never more: **home** (the six families as islands, one compact row per app with its version),
-**family page** (`/oficina/`, `/creatividad/`, `/ingenieria/`, `/empresa/`, `/sistema/`, `/dia-a-dia/`: what the
-apps share, one large tile per app, the Launcher offer) and **app page** (`/<id>/`). Families are defined once, in
-`suiteList` in `scripts/build.mjs`; an app belongs to exactly one (a test enforces it). The top bar links the
-families on wide screens; below 1180px a `<details>` menu replaces those links (it works without JavaScript, and
-`theme.js` only adds Escape and click-away). Version chips (`data-release`) come from the build-time GitHub
-snapshot, and the browser only asks GitHub when the page is older than three hours.
-
-## Home page rhythm
-
-Hero (Sora headline, the six families) → showcase tabs → portrait strip → family islands → Launcher offer →
-light/dark wipe over real Lienzo, Toma and Torno screenshots (radio tabs, `:has()`, no JavaScript) → facts →
-Nodalix → Home Assistant → Studium → principles → author → support → FAQ.
+Only what answers the person: pointing at a family makes its members step forward and lends the page its hue; the cast
+rises once when the page opens. `prefers-reduced-motion` turns both off. No reveal on scroll.
 
 ## Accessibility
 
-Text contrast ≥ 4.5:1 in both themes, visible focus on every control, landmarks and heading order, `lang` per
-page, `aria-pressed` on the theme toggle, translated labels, no meaning by colour alone.
+WCAG 2.2 AA target: visible focus, 44px touch targets in navigation, skip link, `dialog` for search and drawer, RTL through
+logical properties. `npm run test:layout` checks sideways scroll, titles and menus from 320 to 1920px in Spanish, Arabic
+and German.
+
+## Adding an app
+
+1. Its entry in `data/apps.json` (with `accent`, a hue of `palette.mjs`) and its id in a family of `scripts/site-data.mjs`.
+2. Its figure: a cut-out of the icon's portrait, greyscale, with a white edge, as `assets/figures/<id>-320.webp` and
+   `<id>-760.webp`; then its row in `scripts/cast.mjs` (`cast`, and a place in `rows`).
+3. Screenshots in `assets/screens/<id>/`.
+4. `npm test`. It fails when a figure, a hue or a translation in `i18n/<code>.json` is missing.

@@ -7,6 +7,7 @@ Cada producto vive en una ruta del portal, así que una app nueva solo necesita 
 | Producto | Dirección | Carpeta generada |
 | --- | --- | --- |
 | Nodalia | https://getnodalia.com | `dist/portal` |
+| Nodalia Development Fund | https://getnodalia.com/sponsor/ | `dist/portal/sponsor` |
 | Brújula | https://getnodalia.com/brujula/ | `dist/portal/brujula` |
 | Vortia | https://getnodalia.com/vortia/ | `dist/portal/vortia` |
 | Vinilo | https://getnodalia.com/vinilo/ | `dist/portal/vinilo` |
@@ -33,19 +34,19 @@ Todo se publica en el proyecto Cloudflare Pages `nodalia-portal`. Los subdominio
 
 ## Diseño
 
-Dirección visual: el Nodalia Design Language (NDL) aplicado a la web. Tema claro y oscuro (sigue al sistema y se puede cambiar con el botón de la cabecera, guardado en `localStorage`), «islas» redondeadas sobre un lienzo neutro, titulares Sora + Inter autoalojada y un acento por app; sin mockups falsos, degradados ni brillos decorativos, ventanas simuladas ni promesas de funciones no publicadas. Las reglas completas (colores con su función, tipografía, espaciado, formas, componentes e imágenes) están en [`DESIGN.md`](DESIGN.md). Las capturas se alojan en `assets/screens/<app>/`; si un proyecto aún no tiene, se muestra una ficha de estado.
+Dirección «El reparto» (ver [`DESIGN.md`](DESIGN.md)): los retratos de los iconos recortados en blanco y negro sobre un solo color por página, con títulos de cartel que llenan el ancho, Anybody y Onest autoalojadas, y capturas reales en `assets/screens/<app>/`. Sin mockups falsos, métricas inventadas ni promesas de funciones no publicadas.
 
-- `assets/styles.css`: único sistema de estilos (sin CDN de tipografías). Los tokens del tema claro y oscuro y los acentos por app (rampas de NDL) están al principio.
+- `assets/css/*.css`: el sistema de estilos; se concatenan por orden de nombre y se publican como `styles.<hash>.css` (sin CDN de tipografías). Los tokens están en `00-tokens.css`; los colores, en `05-hues.css`, que escribe `node scripts/palette.mjs`.
+- `assets/atlas.js`: megamenú, buscador (Ctrl/⌘+K), menú móvil, color de la página según la sección, familias que llaman a sus figuras, comparador de temas y selector de necesidades. Sin JavaScript todo enlaza a `/aplicaciones/`.
+- `scripts/site-data.mjs`: las ocho familias, las intenciones de búsqueda y las necesidades. `scripts/cast.mjs`: quién es la cara de cada aplicación y su sitio en la foto de grupo; los recortes están en `assets/figures/`.
 - `assets/theme.js`: selector de tema claro/oscuro; el `<script>` de arranque en `<head>` aplica la elección guardada antes de pintar para evitar el parpadeo.
-- `assets/fonts/`: Sora (titulares) e Inter (texto), variables, subconjunto latino, autoalojadas. Licencia SIL OFL 1.1.
+- `assets/fonts/`: Anybody (títulos) y Onest (texto), autoalojadas. Licencia SIL OFL 1.1 (`OFL-*.txt`).
 - `scripts/releases.mjs`: al generar, lee la última versión publicada de cada app en GitHub Releases, así las páginas salen con la versión y los enlaces de descarga actuales sin editarlas. Si GitHub no responde usa `data/releases.json`, la última lectura guardada (`npm run releases` la renueva; `NODALIA_OFFLINE=1` no consulta la red).
+- `scripts/web-apps.mjs`: descarga la versión web de cada app desde su última versión publicada, comprueba su suma SHA-256 y la deja en `dist/portal/<id>/web/` antes de publicar. Ver [Versiones web](#versiones-web-de-las-apps).
 - `assets/releases.js`: franja de últimas versiones del portal; consulta GitHub Releases en el navegador y muestra un proyecto en cuanto publica su primera versión.
 - `assets/app-download.js`: botón de descarga de Vinilo, Lienzo y cualquier app con `downloads` en `data/apps.json` (patrones de nombre de archivo por sistema). Ofrece el DMG con la manzana en un Mac, el AppImage con el pingüino en Linux y el instalador en Windows; parte de la versión con la que se generó la página y comprueba en GitHub si hay otra más nueva.
-- `assets/motion.js`: animaciones de scroll (aparición, parallax, barra de progreso, sección activa), el escaparate de capturas de la portada (pestañas que avanzan solas), los principios que se iluminan al pasar por el centro y las cifras que cuentan. Se desactivan con `prefers-reduced-motion` y el contenido es visible sin JavaScript.
 - Donaciones: `brand.coffee` en `scripts/data.mjs` es la página de Buy Me a Coffee; muestra la sección «Apoya Nodalia» de la portada y el enlace del pie. Vacío, no aparece ninguno de los dos.
-- `scripts/scroll-story.mjs` y `assets/scroll-story.js`: una demostración de tres pasos en cada página de producto (la portada es un índice de familias de apps y no la tiene). El panel fijo usa el scroll nativo como línea de tiempo y ofrece un salto al contenido siguiente. Sin JavaScript, con movimiento reducido o en ventanas bajas, los tres pasos aparecen juntos.
-- `assets/identity.js`: firma visual de cada producto en la cabecera. Vortia: flujo potencial alrededor de un cilindro con trazadores y sonda (las líneas de corriente se generan en `build.mjs`). Lienzo: dimensiones reales de la captura en la selección. Pluma: una curva Bézier que se dibuja con sus anclas y manejadores. Letra: una línea que se escribe con su cursor parpadeando. Celdas: una celda seleccionada con su controlador de relleno y la fórmula que contiene. Lámina: el contador de diapositivas y el botón Presentar. Luz: un histograma con el control de exposición del revelado, que se asienta en su valor. Papel: una firma manuscrita que se traza sola y la insignia que dice que es válida. Torno: los ejes X, Y y Z de una vista 3D, que giran hasta su sitio. Toma: el cabezal de reproducción de una línea de tiempo con su código de tiempo, que se desliza hasta su sitio. Ánima: una pelota dibujada en tres fotogramas, con los anteriores en papel cebolla. Trama: el cursor de otra persona con su nombre, como lo muestra la colaboración en directo. Pulso: una curva de velocidad suavizada que se dibuja entre dos fotogramas clave, como en el editor de gráficos. Pliego: dos marcos de texto enlazados, del puerto de salida de uno al de entrada del siguiente. Ágora: alguien escribiendo en un bocadillo, con el candado del cifrado de extremo a extremo. Buzón: la bandeja de entrada con su contador de no leídos, que sube al llegar un mensaje. Hito: un hito con la barra de progreso de sus tareas, que se llena. Brújula (rosa de los vientos con la aguja que se asienta al norte), Nodalix OS (arranque) y Vinilo (disco a 33⅓ rpm) son solo HTML y CSS.
-- Idiomas: español (origen), inglés, francés, alemán y portugués. La plantilla y los datos se escriben en español; `scripts/i18n.mjs` traduce el HTML generado con `i18n/<idioma>.json` (clave = texto en español) y publica cada idioma en `/<idioma>/`. Los textos que no cambian (nombres, tecnologías) van en `i18n/keep.json`. Si falta una traducción, `npm test` falla y `dist/i18n-missing.json` dice cuál. Los scripts del navegador usan `t()` de `assets/i18n.js`. La portada en español redirige al idioma del navegador solo si no se ha elegido otro en el selector; la elección se guarda en `localStorage`.
+- Idiomas: español (origen) y 29 más, con árabe y hebreo de derecha a izquierda. La plantilla y los datos se escriben en español; `scripts/i18n.mjs` traduce el HTML generado con `i18n/<idioma>.json` (clave = texto en español) y publica cada idioma en `/<idioma>/`. Los textos que no cambian (nombres, tecnologías) van en `i18n/keep.json`. Si falta una traducción, `npm test` falla y `dist/i18n-missing.json` dice cuál. Los scripts del navegador usan `t()` de `assets/i18n.js`. La portada en español redirige al idioma del navegador solo si no se ha elegido otro en el selector; la elección se guarda en `localStorage`.
 - `assets/_headers`: cabeceras de seguridad y caché para Cloudflare Pages.
 - `assets/nodalia-wordmark.svg` / `assets/nodalia-mark.svg`: identidad compartida.
 - `data/apps.json` + `scripts/data.mjs`: catálogo de productos y resolución de URLs oficiales.
@@ -101,6 +102,16 @@ gh api repos/getnodalia/nodalia-web/dispatches -f event_type=app-released
 Aunque no se regeneren, las páginas consultan GitHub en el navegador y muestran la versión nueva en cuanto existe.
 
 Los despliegues automáticos se ejecutan solamente después de superar las pruebas; los pull requests se validan sin publicar. Wrangler está fijado a una versión conocida. No hace falta cambiar DNS, los subdominios privados de Cloudflare ni los registros de correo. Los secretos no deben guardarse en los archivos del repositorio.
+
+## Versiones web de las apps
+
+Una app que publica un zip con su versión para el navegador se abre en `getnodalia.com/<id>/web/`. Para añadir otra:
+
+1. Su repositorio adjunta a cada versión `<id>-web-<versión>.zip`: una sola carpeta con `index.html` y rutas relativas, sin ningún archivo de más de 25 MiB (el límite de Cloudflare Pages).
+2. En `data/apps.json`, `"web": { "asset": "<expresión regular del zip>", "size": "<lo que descarga>", "differences": [["Qué cambia", "En el navegador", "En el escritorio"]] }`. Las diferencias comunes a todas las apps están en `webDifferences` (`scripts/build.mjs`); aquí van solo las suyas, comprobadas en un navegador.
+3. Las traducciones de los textos nuevos en `i18n/`.
+
+El botón, la sección «Versión web» y su entrada en el menú aparecen solos cuando la última versión publicada (o una de las anteriores) trae el zip. Para verlos antes: `NODALIA_WEB_PREVIEW=1 node scripts/build.mjs` y `node scripts/web-apps.mjs <id>=<zip local>`.
 
 ## Vortia: descargas por sistema operativo
 

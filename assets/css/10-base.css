@@ -1,0 +1,68 @@
+*,*::before,*::after{box-sizing:border-box}
+/* No background here: the colour of <body> paints the whole canvas, so it can change as one. */
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 20px);-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;font-family:var(--sans);font-size:17px;font-weight:450;line-height:1.55;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-variant-emoji:text;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img,svg,video{max-width:100%}
+img{display:block}
+h1,h2,h3,h4,p,figure,dl,dd,ul,ol,blockquote{margin:0}
+ul,ol{padding:0;list-style:none}
+h1,h2,h3,h4{font-family:var(--display);font-weight:900;font-stretch:100%;line-height:.98;letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
+h3,h4{font-weight:800;line-height:1.1;letter-spacing:-.01em}
+p{text-wrap:pretty}
+code,kbd,pre{font-family:var(--mono);font-size:.9em}
+::selection{background:var(--ink);color:var(--on-ink)}
+:where(a,button,summary,input,select,[tabindex]):focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:var(--r-s)}
+[hidden]{display:none!important}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.visually-hidden:focus{position:fixed;top:12px;left:12px;z-index:200;width:auto;height:auto;clip-path:none;padding:12px 18px;background:var(--ink);color:var(--on-ink);border-radius:var(--r-m)}
+.container{width:min(var(--max),calc(100% - var(--gut) * 2));margin-inline:auto}
+.i{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+[dir=rtl] .text-link .i,[dir=rtl] .btn .i{transform:scaleX(-1)}
+.i-fill{fill:currentColor!important;stroke:none!important}
+.lede{font-size:clamp(18px,1.45vw,21px);line-height:1.5;color:var(--text);max-width:54ch}
+
+/* A page that carries a hue paints with it. With JavaScript the body takes the hue of the section on screen
+   instead (atlas.js), so two colours never meet on screen. */
+[class*="accent-"]{background:var(--bg);color:var(--text)}
+html[data-atlas] body{transition:background-color .7s var(--ease)}
+html[data-atlas] main [data-hue]{background:transparent}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}html[data-atlas] body{transition:none}}
+
+/* Fitted type: scripts/type-metrics.mjs works out the size and the width of the letters so that the words fill the
+   box: one line on wide screens (--fs, --wd), two on phones (--fs2, --wd2). */
+.fit-box{container-type:inline-size}
+.fit{font-size:var(--fs);font-stretch:var(--wd);line-height:.86;letter-spacing:0;white-space:nowrap;text-wrap:nowrap}
+:lang(ja) .fit,:lang(ko) .fit,:lang(zh) .fit,:lang(ar) .fit,:lang(he) .fit,:lang(hi) .fit,:lang(th) .fit,:lang(vi) .fit{line-height:1.12;letter-spacing:0}
+:lang(ru) .fit,:lang(uk) .fit,:lang(bg) .fit,:lang(sr) .fit,:lang(ka) .fit{word-spacing:.1em}
+@media (max-width:760px){.fit{font-size:var(--fs2);font-stretch:var(--wd2);line-height:.9;white-space:normal;text-wrap:balance}}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 22px;border:0;border-radius:var(--r-m);background:var(--press);color:var(--ink);font:650 16px/1.2 var(--sans);text-align:center;cursor:pointer;transition:background-color .2s,color .2s,transform .25s var(--pop)}
+.btn:hover{background:var(--ink);color:var(--on-ink)}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--ink);color:var(--on-ink)}
+.btn-primary:hover{background:var(--signal);color:var(--bg)}
+.btn .i{width:18px;height:18px}
+.btn-sm{min-height:48px;padding:8px 18px;font-size:15px}
+.text-link{display:inline-flex;align-items:center;gap:8px;font-weight:650;color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.28em}
+.text-link:hover{text-decoration-thickness:4px}
+.text-link .i{width:16px;height:16px}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;padding:7px 13px;border-radius:var(--r-s);background:var(--press);font-size:15px;font-weight:550;line-height:1.35;color:var(--ink)}
+.note{font-size:15px;color:var(--muted)}
+
+/* How far along an app is: a full disc, half a disc or an empty ring, always with its word. */
+.status{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--ink)}
+.status::before{content:"";flex:none;width:12px;height:12px;border:2px solid currentColor;border-radius:50%;background:currentColor}
+.status[data-kind=early]::before{background:linear-gradient(to top,currentColor 50%,transparent 50%)}
+.status[data-kind=soon]::before{background:transparent}
+.ver{font-size:15px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* The cast */
+.figure{width:100%;height:auto}
+.sitter{display:inline-flex;flex-wrap:wrap;gap:0 .5em}
+/* Long words (German, Finnish, Hungarian) hyphenate or break on a phone instead of pushing the page sideways. */
+@media (max-width:760px){h1,h2,h3,h4,.ch-lead,.product-title,.trait-text,.hero-families a,.suite-others a,.spec-list dd,.product-meta,.fund-ledger dt{hyphens:auto;overflow-wrap:anywhere}
+  h2,.product-title{font-stretch:88%}}

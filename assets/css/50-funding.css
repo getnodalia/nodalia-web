@@ -1,0 +1,19 @@
+/* Development fund */
+.fund-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:end;gap:clamp(28px,5vw,80px)}
+.fund-grid-list{align-items:start}
+.page-sponsor .section .fund-grid{align-items:start}
+.fund-figure{border-bottom:4px solid var(--ink)}
+.fund-figure .figure{max-width:460px;margin-inline:auto}
+.fund-figure figcaption{position:absolute;clip-path:inset(50%)}
+.fund-band{hyphens:auto}
+.section.fund-band h2{font-size:clamp(28px,3vw,48px);overflow-wrap:anywhere}
+.fund-copy{max-width:62ch;margin-block:16px}
+.fund-copy p+p{margin-block-start:12px}
+.fund-status{padding-block:8px}
+.fund-link-list,.fund-amounts{display:flex;flex-wrap:wrap;gap:10px 20px;margin-block:18px}
+.fund-ledger{margin-block:24px;border-top:4px solid var(--ink)}
+.fund-ledger>div{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:16px;align-items:baseline;padding-block:13px;border-block-end:1px solid var(--line)}
+.fund-ledger dt{overflow-wrap:anywhere}
+.fund-ledger dd{font:800 22px/1.1 var(--display);color:var(--ink)}
+.fund-amounts li{padding:9px 14px;border-radius:var(--r-s);background:var(--press);font-weight:650;color:var(--ink)}
+@media (max-width:800px){.fund-grid{grid-template-columns:minmax(0,1fr)}}
