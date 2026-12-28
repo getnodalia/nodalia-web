@@ -5,7 +5,7 @@
 .hero-title{padding-block:clamp(14px,2.5vw,40px) .075em}
 .hero-crowd{container-type:inline-size;max-width:1900px;margin-inline:auto;clip-path:inset(-12cqi 0 0)}
 .crowd{position:relative;isolation:isolate;height:32cqi}
-.crowd li{position:absolute;left:calc(var(--x) * 1%);bottom:calc(var(--y) * 1cqi - .6cqi);width:calc(var(--w) * 1cqi);margin-left:calc(var(--w) * -.5cqi)}
+.crowd li{position:absolute;left:calc(var(--x) * 1%);bottom:calc(var(--y) * 1cqi - .6cqi);width:calc(var(--w) * 1cqi);margin-left:calc(var(--w) * -.5cqi);pointer-events:none}
 .crowd a{display:block;position:relative;pointer-events:none}
 /* The picture keeps its place in the rows and only the name tag comes to the front. */
 .crowd .figure{position:relative;z-index:var(--z);transform:translateY(calc(var(--lift,0) * -1%));transition:transform .35s var(--pop)}
@@ -23,9 +23,11 @@
 /* A family called from the counter: its members step up, the others stay down. */
 .hero[data-calling] .crowd li:not(.is-called) .figure{transform:translateY(24%)}
 .hero[data-calling] .crowd li.is-called .figure{transform:translateY(-10%)}
-/* They come up from behind the counter once, when the page opens. */
-@keyframes rise{from{transform:translateY(calc(115% + var(--y) * 1cqi))}}
-.js .crowd li{animation:rise .75s var(--pop) backwards;animation-delay:calc(var(--i) * 22ms + 80ms)}
+/* Keep every row in the same stacking context throughout the stagger. Transforming the
+   li would bring each finished portrait in front of the ones still moving. The separate
+   translate leaves transform free for the pointer, keyboard and family interactions. */
+@keyframes rise{from{translate:0 calc(115% + var(--y) * 1cqi)}}
+.js .crowd .figure,.js .crowd a::after{animation:rise .75s var(--pop) backwards;animation-delay:calc(var(--i) * 22ms + 80ms)}
 @keyframes spread{from{opacity:0;transform:translateY(.075em)}}
 .js .hero-title,.js .product-name,.js .suite-title{animation:spread .48s var(--ease) backwards}
 
@@ -54,7 +56,7 @@
   .crowd::before{height:59cqi}
   .crowd li{left:calc(var(--mx) * 1%);bottom:calc(var(--my) * 1cqi - 1.5cqi);width:calc(var(--mw) * 1cqi);margin-left:calc(var(--mw) * -.5cqi)}
   .crowd .figure,.crowd a::after{z-index:var(--mz)}
-  @keyframes rise{from{transform:translateY(calc(115% + var(--my) * 1cqi))}}
+  @keyframes rise{from{translate:0 calc(115% + var(--my) * 1cqi)}}
   .counter-row{grid-template-columns:minmax(0,1fr)}
   .hero-families{justify-content:flex-start;gap:0 20px}
   .counter .btn{width:100%}
