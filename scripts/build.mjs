@@ -81,7 +81,7 @@ const chips = (app) => `<ul class="chips" aria-label="Tecnología">${app.technol
 const jsonLd = (data) => `<script type="application/ld+json">${JSON.stringify(data).replaceAll('<', '\\u003c')}</script>`;
 // Iconos de las apps en camino: se sirven desde la portada porque no todas tienen repositorio.
 const upcomingIcons = site.upcoming.apps.map(([, key]) => `${key}.png`);
-const fontFiles = ['anybody-latin-standard-normal.woff2', 'anybody-latin-ext-standard-normal.woff2', 'anybody-vietnamese-standard-normal.woff2', 'onest-latin-wght-normal.woff2', 'onest-latin-ext-wght-normal.woff2', 'onest-cyrillic-wght-normal.woff2', 'onest-cyrillic-ext-wght-normal.woff2', 'onest-vietnamese-wght-normal.woff2'];
+const fontFiles = ["NodaliaArco-Regular-1250.woff2", "NodaliaArco-Medium-1250.woff2", "NodaliaArco-SemiBold-1250.woff2", "NodaliaArco-Bold-1250.woff2", "NodaliaArco-ExtraBold-1250.woff2", "NodaliaArcoMono-Medium-1250.woff2", "NodaliaArco-OFL.txt"];
 // Activa las animaciones solo con JavaScript y sin reduced-motion; si motion.js no carga, el contenido vuelve a mostrarse.
 const motionBoot = `<script>(function(d){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('js');setTimeout(function(){if(!window.__nodaliaMotion)d.classList.remove('js')},2500)})(document.documentElement)</script>`;
 const gallerySrc = `/gallery.js?v=${await assetVersion('gallery.js')}`;
@@ -242,8 +242,8 @@ ${preview ? `<meta property="og:image" content="${safeUrl(preview)}"/>${previewA
 <link rel="icon" type="image/svg+xml" href="${faviconSrc}"/>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin/>
-<link rel="preload" href="/fonts/anybody-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin/>
-<link rel="preload" href="/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="preload" href="/fonts/NodaliaArco-ExtraBold-1250.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="preload" href="/fonts/NodaliaArco-Regular-1250.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="stylesheet" href="/${cssFileName}"/>
 ${themeBoot}${langBoot()}${motionBoot}
 ${clientStrings ? `<script type="application/json" id="i18n">${JSON.stringify(clientStrings).replaceAll('<', '\\u003c')}</script>` : ''}
@@ -393,8 +393,8 @@ const communitySection = () => {
 // ---------- Home ----------
 async function home() {
   return shell({
-    title: 'Nodalia — Software con oficio: Nodalix OS, aplicaciones de escritorio y Home Assistant',
-    description: 'Nodalia es un taller de software independiente: Nodalix OS, aplicaciones de escritorio para oficina, creatividad e ingeniería, y componentes para Home Assistant. Código abierto y desarrollado en público por Daniel Miguel Tejedor.',
+    title: 'Nodalia — Tecnología con oficio.',
+    description: 'En Nodalia desarrollamos software libre y herramientas de ingeniería. Queremos llevar ese trabajo al hardware y a la aeronáutica.',
     canonical: brand.portal + '/',
     preview: byId.vinilo.previews[0][0],
     previewAlt: byId.vinilo.previews[0][1],
@@ -403,12 +403,18 @@ async function home() {
     scripts: `<script type="module" src="/releases.js?v=${await assetVersion('releases.js')}"></script>`,
     schema: [{'@type':'Organization',name:brand.name,url:brand.portal,logo:`${brand.portal}/logo.svg`,email:brand.email,sameAs:[brand.github, brand.instagram, brand.x],founder:{'@type':'Person',name:site.author.name,url:site.author.website,sameAs:[brand.github]}}, faqSchema(site.faq)],
     content: `<section class="hero" id="inicio" data-hue="${DEFAULT_HUE}">
-      <div class="container">${fitted('h1', 'Software con oficio.', { cls: 'hero-title', tall: 24 })}</div>
+      <div class="container">${fitted('h1', 'Tecnología con oficio.', { cls: 'hero-title', tall: 24 })}</div>
       <div class="hero-crowd">${crowd()}</div>
       <div class="counter"><div class="container">
-        <nav class="hero-families" aria-label="Familias">${families.map((family) => `<a href="${safeUrl(suiteUrl(family))}" data-family="${e(family.id)}" data-family-hue="${e(family.hue)}">${e(family.label)}</a>`).join('')}</nav>
-        <div class="counter-row"><p class="lede">Un sistema operativo y una familia de aplicaciones de escritorio, nativas, abiertas y desarrolladas en público.</p>
+        <nav class="disciplines" aria-label="Nodalia">
+          <a href="${brand.portal}/aplicaciones/">Software</a>
+          <a href="${brand.portal}/ingenieria/">Ingeniería</a>
+          <a href="mailto:research@getnodalia.com">Hardware</a>
+          <a href="mailto:aerospace@getnodalia.com">Aeronáutica</a>
+        </nav>
+        <div class="counter-row"><p class="lede">En Nodalia desarrollamos software libre y herramientas de ingeniería. Queremos llevar ese trabajo al hardware y a la aeronáutica.</p>
         <div class="counter-actions"><div class="actions hero-actions">${A(`${brand.portal}/aplicaciones/`, `Explorar aplicaciones`, 'btn btn-primary')}${launcherHeroButton()}</div>${launcherHeroDetail()}</div></div>
+        <nav class="hero-families" aria-label="Familias">${families.map((family) => `<a href="${safeUrl(suiteUrl(family))}" data-family="${e(family.id)}" data-family-hue="${e(family.hue)}">${e(family.label)}</a>`).join('')}</nav>
       </div></div></section>
     <section class="manifesto" id="familias" data-hue="${DEFAULT_HUE}"><div class="container"><h2>Cada aplicación lleva la cara de alguien que abrió camino en su oficio.</h2><p class="sec-lede">Cada familia comparte diseño, atajos y piezas. Cada aplicación dice su estado real antes de que descargues nada.</p></div></section>
     ${families.map(chapter).join('')}

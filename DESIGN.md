@@ -35,8 +35,8 @@ paint.
 
 ## Typography (self-hosted, SIL OFL)
 
-- **Anybody** (variable, width 50 to 150, weight 900): display. A name or a title is stretched to fill the page.
-- **Onest** (variable): everything else, with Cyrillic. Other scripts use the system's heaviest face.
+- **Nodalia Arco ExtraBold** for display type. The build sizes headlines from the 1.250 advances without distorting the letterforms.
+- **Nodalia Arco** Regular for reading and SemiBold for navigation. Arco Mono Medium sets code. Regional system families supply the remaining scripts.
 
 `fit(text)` in `scripts/type-metrics.mjs` measures the text at build time and returns the size and width that fill its
 `.fit-box` on a desktop and, in two lines, on a phone. It works without JavaScript and in every language.

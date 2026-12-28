@@ -12,7 +12,7 @@ html[data-atlas] .topbar{transition:background-color .7s var(--ease)}
 :root .footer .logo-on-dark{display:block}
 :root .footer .logo-on-light{display:none}
 .primary{display:flex;align-items:center;gap:2px;margin-inline-start:4px}
-.navlink{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 13px;font-size:16px;font-weight:600;color:var(--ink);border-radius:var(--r-m)}
+.navlink{letter-spacing:-.012em;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 13px;font-size:16px;font-weight:600;color:var(--ink);border-radius:var(--r-m)}
 .navlink:hover,.navlink[aria-expanded=true]{background:var(--press)}
 .navlink.is-current{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.4em}
 .navlink .i{width:15px;height:15px;transition:transform .25s var(--ease)}

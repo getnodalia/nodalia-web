@@ -100,6 +100,12 @@ for (const url of ['https://www.instagram.com/getnodalia/', 'https://x.com/getno
 for (const asset of ['favicon.svg','favicon.ico','apple-touch-icon.png','atlas.js']) assert.ok((await stat(path.join(root,'dist/portal',asset))).size>100, `Falta ${asset}`);
 assert.match(portal,/data-theme-toggle/);
 assert.match(portal,/class="hero-/);
+assert.ok(portal.includes('Tecnología con oficio.'));
+assert.ok(portal.includes('Queremos llevar ese trabajo al hardware y a la aeronáutica.'));
+const disciplines = portal.match(/<nav class="disciplines"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+for (const link of ['/aplicaciones/', '/ingenieria/', 'mailto:research@getnodalia.com', 'mailto:aerospace@getnodalia.com']) {
+  assert.ok(disciplines?.includes(link), 'missing company link ' + link);
+}
 assert.match(portal,/getnodalia\.com\/vinilo\/screens\/vinilo\/vinilo-songs-dark\.jpg/);
 assert.match(portal,/getnodalia\.com\/lienzo\/screens\/lienzo\/lienzo-editor-dark\.jpg/);
 assert.ok(portal.includes('href="https://getnodalia.com/buzon/"'), 'Buzón sin enlace a su página');
@@ -130,6 +136,21 @@ for (const asset of ['vortia-download.js', 'platform-apple.svg', 'platform-linux
 }
 assert.ok((await stat(path.join(root, 'dist/portal/_headers'))).size > 40);
 assert.doesNotMatch(sourceCss, /fonts\.googleapis/);
+// The generated portal carries its own Arco files and licence, including the mono face.
+for (const face of ['-Regular', '-Medium', '-SemiBold', '-Bold', '-ExtraBold', 'Mono-Medium']) {
+  const file = 'NodaliaArco' + face + '-1250.woff2';
+  assert.ok(sourceCss.includes('/fonts/' + file));
+  const content = await readFile(path.join(site, 'fonts', file));
+  assert.equal(content.toString('ascii', 0, 4), 'wOF2');
+}
+assert.ok((await stat(path.join(site, 'fonts/NodaliaArco-OFL.txt'))).size > 0);
+const { fit } = await import('./type-metrics.mjs');
+for (const line of ['Ábaco', 'Software con oficio.', 'שלום', 'العربية', '日本語', 'A\u0301']) {
+  assert.match(fit(line), /^--fs:[0-9.]+cqi;--fs2:[0-9.]+cqi$/);
+}
+assert.equal(fit('A\u0301rbol'), fit('Árbol'));
+assert.notEqual(fit('IIIIIIIIIIII'), fit('MMMMMMMMMMMM'));
+
 assert.match(vortiaHtml, /type="module" src="\/vortia-download\.js\?v=[0-9a-f]{10}"/);
 assert.match(iso, /type="module" src="\/nodalix-releases\.js"/);
 // Idiomas: cada sitio se publica en cinco idiomas, sin textos pendientes de traducir.

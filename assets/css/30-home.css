@@ -2,7 +2,7 @@
 
 /* The hero: a line of type and, under it, everyone standing behind a black counter. */
 .hero{position:relative;overflow-x:clip}
-.hero-title{padding-top:clamp(14px,1.8vw,28px)}
+.hero-title{padding-top:clamp(14px,2.5vw,40px)}
 .hero-crowd{container-type:inline-size;max-width:1900px;margin-inline:auto;clip-path:inset(-12cqi 0 0)}
 .crowd{position:relative;isolation:isolate;height:32cqi}
 .crowd li{position:absolute;left:calc(var(--x) * 1%);bottom:calc(var(--y) * 1cqi - .6cqi);width:calc(var(--w) * 1cqi);margin-left:calc(var(--w) * -.5cqi)}
@@ -26,16 +26,23 @@
 /* They come up from behind the counter once, when the page opens. */
 @keyframes rise{from{transform:translateY(calc(115% + var(--y) * 1cqi))}}
 .js .crowd li{animation:rise .75s var(--pop) backwards;animation-delay:calc(var(--i) * 22ms + 80ms)}
-@keyframes spread{from{font-stretch:50%}}
-.js .hero-title,.js .product-name,.js .suite-title{animation:spread .9s var(--ease) backwards}
+@keyframes spread{from{opacity:0;transform:translateY(.075em)}}
+.js .hero-title,.js .product-name,.js .suite-title{animation:spread .48s var(--ease) backwards}
 
 .counter{position:relative;z-index:10;margin-top:-1px;padding-block:clamp(18px,2vw,30px) clamp(26px,3vw,44px);background:var(--counter);color:#E4E6EC}
+.disciplines{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 24px;margin-block:0 clamp(16px,2vw,34px)}
+.disciplines a{display:inline-flex;align-items:center;gap:.45em;min-height:44px;color:#fff;font:700 clamp(20px,2.1vw,36px)/1.1 var(--sans);letter-spacing:-.025em;overflow-wrap:anywhere}
+.disciplines a::after{content:"↗";font:400 .69em/1 var(--sans);color:#8adbe0}
+.disciplines a[href^="mailto:"]::after{content:"";width:.69em;height:.5em;border:1.6px solid #8adbe0;border-radius:.09em;background:linear-gradient(34deg,transparent 46%,#8adbe0 47% 54%,transparent 55%) left top/52% 80% no-repeat,linear-gradient(-34deg,transparent 46%,#8adbe0 47% 54%,transparent 55%) right top/52% 80% no-repeat}
+.disciplines a:hover,.disciplines a:focus-visible{color:#8adbe0}
+.counter .hero-families{border-top:1px solid #ffffff36;margin-block:clamp(24px,3vw,48px) 0;padding-top:16px}
+@media(max-width:760px){.disciplines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px}.disciplines a{font-size:clamp(16px,4.55vw,22px);inline-size:fit-content;max-width:100%}}
 .counter :focus-visible{outline-color:#fff}
 .hero-families{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 22px;margin-bottom:clamp(20px,2.4vw,36px)}
-.hero-families a{display:inline-flex;align-items:center;min-height:44px;font:800 clamp(18px,1.34vw,25px)/1.1 var(--display);font-stretch:88%;color:#fff;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:3px;text-underline-offset:.3em;transition:text-decoration-color .2s}
+.hero-families a{display:inline-flex;align-items:center;min-height:44px;font:600 clamp(18px,1.34vw,25px)/1.1 var(--sans);letter-spacing:-.012em;color:#fff;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:3px;text-underline-offset:.3em;transition:text-decoration-color .2s}
 .hero-families a:hover,.hero-families a:focus-visible{text-decoration-color:currentColor}
 .counter-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px clamp(28px,5vw,80px);align-items:start}
-.counter .lede{max-width:36ch;font-size:clamp(20px,1.9vw,28px);line-height:1.35;color:#fff}
+.counter .lede{max-width:48ch;font-size:clamp(19px,1.64vw,26px);line-height:1.35;color:#fff}
 .counter .btn{background:rgb(255 255 255 / .16);color:#fff}
 .counter .btn:hover{background:rgb(255 255 255 / .3)}
 .counter .btn-primary,.counter .btn-primary:hover{background:#fff;color:#0B0D13}
@@ -105,7 +112,7 @@
 .big-list a{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr) 28px;gap:4px clamp(20px,4vw,60px);align-items:center;min-height:84px;padding-block:14px;border-bottom:1px solid var(--line)}
 .big-list li:last-child a{border-bottom:0}
 .big-list b{font:900 clamp(26px,3.9vw,60px)/1 var(--display);font-stretch:100%;letter-spacing:-.02em;color:var(--ink);overflow-wrap:anywhere;transition:font-stretch .35s var(--ease)}
-.big-list a:hover b{font-stretch:125%}
+.big-list a:hover b{text-decoration:underline;text-underline-offset:.1em}
 .big-list .i{width:26px;height:26px;color:var(--ink)}
 @media (max-width:760px){.big-list a{grid-template-columns:minmax(0,1fr) 24px}.big-list span{grid-column:1;grid-row:2}}
 .reels{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:28px 20px;margin-top:clamp(28px,4vw,64px)}
@@ -207,7 +214,7 @@ html[data-atlas] .cmp-range{display:block}
 @media (max-width:900px){.faq-layout{grid-template-columns:minmax(0,1fr)}}
 .contact{padding-block:clamp(40px,6vw,96px) 0}
 .contact-lead{margin-bottom:clamp(14px,2vw,30px);font-size:clamp(20px,2vw,28px);font-weight:600;color:var(--ink)}
-.contact .fit-box a{display:block;font-family:var(--display);font-weight:900;letter-spacing:-.005em;color:var(--ink);transition:font-stretch .3s}
+.contact .fit-box a{display:block;font-family:var(--display);font-weight:900;letter-spacing:-.012em;color:var(--ink);transition:color .3s}
 .contact-directory{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 clamp(24px,4vw,64px);margin-top:clamp(24px,3vw,48px);padding-bottom:clamp(40px,5vw,80px)}
 .contact-directory div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 16px;padding-block:14px;border-top:1px solid var(--line)}
 .contact-directory dt{font-weight:700;color:var(--ink)}
