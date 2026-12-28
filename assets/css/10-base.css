@@ -32,9 +32,10 @@ html[data-atlas] main [data-hue]{background:transparent}
 /* Arco ExtraBold has one width. The build computes one-line and two-line sizes. */
 .fit-box{container-type:inline-size}
 .fit{font-size:var(--fs);line-height:.98;letter-spacing:-.012em;font-kerning:normal;font-weight:800;white-space:nowrap;text-wrap:nowrap}
-:lang(ja) .fit,:lang(ko) .fit,:lang(zh) .fit,:lang(ar) .fit,:lang(he) .fit,:lang(hi) .fit,:lang(th) .fit,:lang(vi) .fit{line-height:1.12;letter-spacing:0}
+:lang(ja) .fit,:lang(ko) .fit,:lang(zh) .fit,:lang(ar) .fit,:lang(he) .fit,:lang(hi) .fit,:lang(th) .fit{line-height:1.12;letter-spacing:0}
 :lang(ru) .fit,:lang(uk) .fit,:lang(bg) .fit,:lang(sr) .fit,:lang(ka) .fit{word-spacing:normal}
-@media (max-width:760px){.fit{font-size:var(--fs2);letter-spacing:-.015em;white-space:normal;text-wrap:balance}}
+:lang(vi) .fit{line-height:1.16}
+@media (max-width:760px){.fit{line-height:1.12;font-size:var(--fs2);letter-spacing:-.015em;white-space:normal;text-wrap:balance}}
 
 /* Buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 22px;border:0;border-radius:var(--r-m);background:var(--press);color:var(--ink);font:650 16px/1.2 var(--sans);text-align:center;cursor:pointer;transition:background-color .2s,color .2s,transform .25s var(--pop)}

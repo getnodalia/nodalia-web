@@ -2,7 +2,7 @@
 
 /* The hero: a line of type and, under it, everyone standing behind a black counter. */
 .hero{position:relative;overflow-x:clip}
-.hero-title{padding-top:clamp(14px,2.5vw,40px)}
+.hero-title{padding-block:clamp(14px,2.5vw,40px) .075em}
 .hero-crowd{container-type:inline-size;max-width:1900px;margin-inline:auto;clip-path:inset(-12cqi 0 0)}
 .crowd{position:relative;isolation:isolate;height:32cqi}
 .crowd li{position:absolute;left:calc(var(--x) * 1%);bottom:calc(var(--y) * 1cqi - .6cqi);width:calc(var(--w) * 1cqi);margin-left:calc(var(--w) * -.5cqi)}
