@@ -205,6 +205,7 @@ const footer = (base) => `${footerCast(base)}<footer class="footer"><div class="
     <div class="footer-col"><h2>Recursos</h2><nav class="footer-links" aria-label="Recursos">
       ${A(`${brand.portal}/aplicaciones/`, 'Catálogo de aplicaciones')}
       ${A(byId.launcher.url, 'Descargas')}
+      ${process.env.NODALIA_ACCOUNTS === '1' ? A('https://cuenta.getnodalia.com/cuenta/', 'Nodalia Cloud') : ''}
       ${A(`${brand.portal}/aprender/`, 'Aprender')}
       ${A(`${brand.portal}/estado/`, 'Novedades y estado')}
       ${A(`${brand.portal}/#faq`, 'Preguntas frecuentes')}

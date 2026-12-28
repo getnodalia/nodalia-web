@@ -146,3 +146,8 @@ No subir imágenes ISO a Cloudflare Pages: sus límites de tamaño por archivo s
 `assets/brand/` contiene el logotipo de Nodalia en blanco y en negro. No se publican en las webs; los
 README de las aplicaciones los enlazan desde este repositorio para mostrar el logotipo en el tema claro
 y en el oscuro de GitHub.
+
+
+### Cuenta opcional
+
+Al compilar con `NODALIA_ACCOUNTS=1` aparece un único enlace «Nodalia Cloud» en Recursos al pie de página. Mantenerlo desactivado hasta que la página de cuenta tenga HTTPS, registro y acceso verificados. El alta directa usa `https://cuenta.getnodalia.com/cuenta/#crear`. La interfaz de cuenta y su API se sirven juntas desde `nodalia-design/packages/cloud/server`. La web estática no recibe claves ni carga scripts de pago. No hay banners, ventanas emergentes ni redirecciones automáticas.
