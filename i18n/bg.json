@@ -2469,5 +2469,11 @@
  "El espacio de escultura de Relieve en el tema claro, con sus pinceles": "Работното пространство за скулптиране на Relieve в светлата тема с четките му",
  "Modelar, esculpir, poner materiales y renderizar imágenes fijas. Todavía no hay animación ni simulación.": "Моделиране, скулптиране, материали и рендиране на неподвижни изображения. Все още няма анимация и симулация.",
  "Imagen, vector, fotografía, vídeo, animación, interfaces, maquetación, movimiento, 3D y juegos. Aplicaciones de Nodalia, de código abierto y con el mismo diseño.": "Изображения, вектор, фотография, видео, анимация, интерфейси, оформление на страници, движение, 3D и игри. Приложения на Nodalia, с отворен код и същия дизайн.",
- "Conocer Relieve": "Запознай се с Relieve"
+ "Conocer Relieve": "Запознай се с Relieve",
+ "Tecnología con oficio.": "Технологии с майсторство.",
+ "En Nodalia desarrollamos software libre y herramientas de ingeniería. Queremos llevar ese trabajo al hardware y a la aeronáutica.": "В Nodalia създаваме свободен софтуер и инженерни инструменти. Целта ни е да разширим работата си в областта на хардуера и авиацията.",
+ "Software": "Софтуер",
+ "Hardware": "Хардуер",
+ "Aeronáutica": "Авиация",
+ "Nodalia — Tecnología con oficio.": "Nodalia — Технологии с майсторство."
 }

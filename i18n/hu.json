@@ -2469,5 +2469,11 @@
  "El espacio de escultura de Relieve en el tema claro, con sus pinceles": "A Relieve szobrászmunkaterülete világos témában, az ecsetekkel",
  "Modelar, esculpir, poner materiales y renderizar imágenes fijas. Todavía no hay animación ni simulación.": "Modellezés, szobrászkodás, anyagok és állóképek renderelése. Animáció és szimuláció még nincs.",
  "Imagen, vector, fotografía, vídeo, animación, interfaces, maquetación, movimiento, 3D y juegos. Aplicaciones de Nodalia, de código abierto y con el mismo diseño.": "Kép, vektor, fotó, videó, animáció, felületek, tördelés, mozgás, 3D és játékok. Nodalia-alkalmazások, nyíltak és azonos formatervvel.",
- "Conocer Relieve": "Ismerje meg az Ábacót"
+ "Conocer Relieve": "Ismerje meg az Ábacót",
+ "Tecnología con oficio.": "Technológia szakértelemmel.",
+ "En Nodalia desarrollamos software libre y herramientas de ingeniería. Queremos llevar ese trabajo al hardware y a la aeronáutica.": "A Nodaliánál szabad szoftvereket és mérnöki eszközöket fejlesztünk. Ezt a munkát a hardverek és a repülés területére is szeretnénk kiterjeszteni.",
+ "Software": "Szoftver",
+ "Hardware": "Hardver",
+ "Aeronáutica": "Repülés",
+ "Nodalia — Tecnología con oficio.": "Nodalia — Technológia szakértelemmel."
 }

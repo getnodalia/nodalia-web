@@ -2469,5 +2469,11 @@
  "El espacio de escultura de Relieve en el tema claro, con sus pinceles": "Relieve-ის ძერწვის სამუშაო სივრცე ღია თემაში ფუნჯებით",
  "Modelar, esculpir, poner materiales y renderizar imágenes fijas. Todavía no hay animación ni simulación.": "მოდელირება, ძერწვა, მასალები და უძრავი სურათების რენდერი. ანიმაცია და სიმულაცია ჯერ არ არის.",
  "Imagen, vector, fotografía, vídeo, animación, interfaces, maquetación, movimiento, 3D y juegos. Aplicaciones de Nodalia, de código abierto y con el mismo diseño.": "გამოსახულება, ვექტორი, ფოტოგრაფია, ვიდეო, ანიმაცია, ინტერფეისები, დაკაბადონება, მოძრაობა, 3D და თამაშები. ღია კოდის Nodalia-ს აპლიკაციები იმავე დიზაინით.",
- "Conocer Relieve": "გაიცანით Relieve"
+ "Conocer Relieve": "გაიცანით Relieve",
+ "Tecnología con oficio.": "ოსტატობით შექმნილი ტექნოლოგია.",
+ "En Nodalia desarrollamos software libre y herramientas de ingeniería. Queremos llevar ese trabajo al hardware y a la aeronáutica.": "Nodalia-ში ვქმნით თავისუფალ პროგრამულ უზრუნველყოფასა და საინჟინრო ხელსაწყოებს. გვსურს ჩვენი საქმიანობა აპარატურასა და ავიაციაზეც გავავრცელოთ.",
+ "Software": "პროგრამები",
+ "Hardware": "აპარატურა",
+ "Aeronáutica": "ავიაცია",
+ "Nodalia — Tecnología con oficio.": "Nodalia — ოსტატობით შექმნილი ტექნოლოგია."
 }

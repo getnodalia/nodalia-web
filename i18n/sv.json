@@ -2469,5 +2469,11 @@
  "El espacio de escultura de Relieve en el tema claro, con sus pinceles": "Skulpteringsytan i Relieve i ljust tema med sina penslar",
  "Modelar, esculpir, poner materiales y renderizar imágenes fijas. Todavía no hay animación ni simulación.": "Modellera, skulptera, lägga på material och rendera stillbilder. Animation och simulering finns inte ännu.",
  "Imagen, vector, fotografía, vídeo, animación, interfaces, maquetación, movimiento, 3D y juegos. Aplicaciones de Nodalia, de código abierto y con el mismo diseño.": "Bild, vektor, foto, video, animation, gränssnitt, sidlayout, rörelse, 3D och spel. Nodalia-appar, öppna och med samma design.",
- "Conocer Relieve": "Upptäck Relieve"
+ "Conocer Relieve": "Upptäck Relieve",
+ "Tecnología con oficio.": "Teknik med hantverk.",
+ "En Nodalia desarrollamos software libre y herramientas de ingeniería. Queremos llevar ese trabajo al hardware y a la aeronáutica.": "På Nodalia utvecklar vi fri programvara och verktyg för ingenjörer. Vi vill ta arbetet vidare till hårdvara och flygteknik.",
+ "Software": "Programvara",
+ "Hardware": "Hårdvara",
+ "Aeronáutica": "Flygteknik",
+ "Nodalia — Tecnología con oficio.": "Nodalia — Teknik med hantverk."
 }

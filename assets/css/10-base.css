@@ -1,13 +1,13 @@
 *,*::before,*::after{box-sizing:border-box}
 /* No background here: the colour of <body> paints the whole canvas, so it can change as one. */
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 20px);-webkit-text-size-adjust:100%}
-body{margin:0;min-height:100vh;font-family:var(--sans);font-size:17px;font-weight:450;line-height:1.55;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-variant-emoji:text;overflow-x:clip}
+body{margin:0;min-height:100vh;font-family:var(--sans);font-size:17px;font-weight:400;line-height:1.55;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-variant-emoji:text;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 img,svg,video{max-width:100%}
 img{display:block}
 h1,h2,h3,h4,p,figure,dl,dd,ul,ol,blockquote{margin:0}
 ul,ol{padding:0;list-style:none}
-h1,h2,h3,h4{font-family:var(--display);font-weight:900;font-stretch:100%;line-height:.98;letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
+h1,h2,h3,h4{font-family:var(--display);font-weight:800;font-stretch:100%;line-height:.98;letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
 h3,h4{font-weight:800;line-height:1.1;letter-spacing:-.01em}
 p{text-wrap:pretty}
 code,kbd,pre{font-family:var(--mono);font-size:.9em}
@@ -29,13 +29,13 @@ html[data-atlas] body{transition:background-color .7s var(--ease)}
 html[data-atlas] main [data-hue]{background:transparent}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}html[data-atlas] body{transition:none}}
 
-/* Fitted type: scripts/type-metrics.mjs works out the size and the width of the letters so that the words fill the
-   box: one line on wide screens (--fs, --wd), two on phones (--fs2, --wd2). */
+/* Arco ExtraBold has one width. The build computes one-line and two-line sizes. */
 .fit-box{container-type:inline-size}
-.fit{font-size:var(--fs);font-stretch:var(--wd);line-height:.86;letter-spacing:0;white-space:nowrap;text-wrap:nowrap}
-:lang(ja) .fit,:lang(ko) .fit,:lang(zh) .fit,:lang(ar) .fit,:lang(he) .fit,:lang(hi) .fit,:lang(th) .fit,:lang(vi) .fit{line-height:1.12;letter-spacing:0}
-:lang(ru) .fit,:lang(uk) .fit,:lang(bg) .fit,:lang(sr) .fit,:lang(ka) .fit{word-spacing:.1em}
-@media (max-width:760px){.fit{font-size:var(--fs2);font-stretch:var(--wd2);line-height:.9;white-space:normal;text-wrap:balance}}
+.fit{font-size:var(--fs);line-height:.98;letter-spacing:-.012em;font-kerning:normal;font-weight:800;white-space:nowrap;text-wrap:nowrap}
+:lang(ja) .fit,:lang(ko) .fit,:lang(zh) .fit,:lang(ar) .fit,:lang(he) .fit,:lang(hi) .fit,:lang(th) .fit{line-height:1.12;letter-spacing:0}
+:lang(ru) .fit,:lang(uk) .fit,:lang(bg) .fit,:lang(sr) .fit,:lang(ka) .fit{word-spacing:normal}
+:lang(vi) .fit{line-height:1.16}
+@media (max-width:760px){.fit{line-height:1.12;font-size:var(--fs2);letter-spacing:-.015em;white-space:normal;text-wrap:balance}}
 
 /* Buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 22px;border:0;border-radius:var(--r-m);background:var(--press);color:var(--ink);font:650 16px/1.2 var(--sans);text-align:center;cursor:pointer;transition:background-color .2s,color .2s,transform .25s var(--pop)}

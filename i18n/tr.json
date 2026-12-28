@@ -2469,5 +2469,11 @@
  "El espacio de escultura de Relieve en el tema claro, con sus pinceles": "Açık temada Relieve'in yontma çalışma alanı ve fırçaları",
  "Modelar, esculpir, poner materiales y renderizar imágenes fijas. Todavía no hay animación ni simulación.": "Modelleme, yontma, malzeme verme ve durağan görüntü işleme. Animasyon ve benzetim henüz yok.",
  "Imagen, vector, fotografía, vídeo, animación, interfaces, maquetación, movimiento, 3D y juegos. Aplicaciones de Nodalia, de código abierto y con el mismo diseño.": "Görsel, vektör, fotoğraf, video, animasyon, arayüzler, sayfa düzeni, hareket, 3B ve oyunlar. Açık kaynaklı, aynı tasarıma sahip Nodalia uygulamaları.",
- "Conocer Relieve": "Relieve'yu Tanıyın"
+ "Conocer Relieve": "Relieve'yu Tanıyın",
+ "Tecnología con oficio.": "Ustalıkla üretilen teknoloji.",
+ "En Nodalia desarrollamos software libre y herramientas de ingeniería. Queremos llevar ese trabajo al hardware y a la aeronáutica.": "Nodalia’da özgür yazılım ve mühendislik araçları geliştiriyoruz. Çalışmalarımızı donanım ve havacılık alanlarına da taşımak istiyoruz.",
+ "Software": "Yazılım",
+ "Hardware": "Donanım",
+ "Aeronáutica": "Havacılık",
+ "Nodalia — Tecnología con oficio.": "Nodalia — Ustalıkla üretilen teknoloji."
 }
