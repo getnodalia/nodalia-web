@@ -3288,11 +3288,11 @@
   "previews": [
    [
     "/screens/circuito/circuito-editor-dark.jpg",
-    "Circuito en el tema oscuro con un amplificador de emisor común abierto: la lista de piezas a la izquierda, el esquema junto a su código, las propiedades del transistor seleccionado a la derecha y el punto de operación abajo"
+    "Circuito en el tema oscuro con un filtro RLC abierto: los componentes a la izquierda, el esquema con las dos sondas en el centro y, a la derecha, el osciloscopio y la respuesta en frecuencia"
    ],
    [
     "/screens/circuito/circuito-editor-light-es.jpg",
-    "El mismo amplificador en el tema claro, con la interfaz en español"
+    "El mismo filtro en el tema claro"
    ],
    [
     "/screens/circuito/circuito-context-menu-es.jpg",
