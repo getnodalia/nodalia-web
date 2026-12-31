@@ -17,7 +17,7 @@
   "previews": [
    [
     "/screens/vortia/vortia-heat-dark.jpg",
-    "Calor en Vortia en el tema oscuro: la conducción de calor en una placa reproducida en el tiempo, con el mapa de temperatura y la condición de cada borde"
+    "Calor en Vortia en el tema oscuro: una placa con un agujero y el mapa de temperatura entre sus bordes"
    ],
    [
     "/screens/vortia/vortia-stress-light.jpg",
@@ -29,7 +29,7 @@
    ],
    [
     "docs/screenshots/new-case-dark.webp",
-    "«Nuevo caso» de Vortia: una galería de tarjetas con los iconos CAD, agrupadas por lo que se empieza a dibujar"
+    "«Nuevo caso» de Vortia: una galería con un dibujo por cada caso, para tu geometría o uno ya preparado"
    ],
    [
     "docs/screenshots/cad-sketch-dark.webp",
@@ -41,7 +41,7 @@
    ],
    [
     "docs/screenshots/viewer-display-dark.webp",
-    "Visor 3D de Vortia con su panel «Mostrar» abierto: campo de color, plano de corte y escala flotando sobre la imagen"
+    "Visor 3D de Vortia: el flujo alrededor de una esfera, cortado por la mitad, con el mapa de color a un lado"
    ],
    [
     "docs/screenshots/new-case-light.webp",
@@ -53,7 +53,7 @@
    ],
    [
     "docs/screenshots/body-wake-dark.webp",
-    "Flujo alrededor de una esfera en Vortia: velocidad en un corte, líneas de corriente y estela, con el visor 3D a pantalla completa"
+    "Flujo alrededor de una esfera en Vortia: la velocidad en un corte y la estela"
    ],
    [
     "docs/screenshots/body-wake-light.webp",
@@ -73,7 +73,7 @@
    ],
    [
     "docs/screenshots/preferences-dark.webp",
-    "Preferencias de Vortia con los controles de ventana"
+    "Preferencias de Vortia: el tema y el tamaño de la interfaz"
    ]
   ],
   "features": [
