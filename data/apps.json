@@ -3209,7 +3209,7 @@
    ],
    [
     "MIDI e instrumentos propios",
-    "Un piano roll y cuatro instrumentos: sintetizador, síntesis FM, sampler y batería."
+    "Un piano roll, partitura exportable a MusicXML y cuatro instrumentos: sintetizador, síntesis FM, sampler y batería."
    ],
    [
     "Envolvente hasta 9.1.6",
@@ -3246,10 +3246,10 @@
    ],
    [
     "¿Admite plugins de otros fabricantes?",
-    "Todavía no. Los instrumentos y efectos de Onda son propios; los plugins CLAP, VST3 y AU están pendientes."
+    "Sí, plugins CLAP, como efectos y como instrumentos, cada uno en un proceso aparte. Los formatos VST3 y AU están pendientes."
    ]
   ],
-  "limitation": "Onda está en una fase temprana: todavía no admite plugins de terceros, partituras ni vídeo, y la grabación y la reproducción aún no se han probado a mano en equipos reales. Guarda una copia de los proyectos importantes.",
+  "limitation": "Onda está en una fase temprana: todavía no admite plugins VST3 ni AU y no trabaja con vídeo, y la grabación y la reproducción aún no se han probado a mano en equipos reales. Guarda una copia de los proyectos importantes.",
   "cta": "Descargar Onda",
   "accent": "aqua",
   "downloads": {
