@@ -17,6 +17,8 @@ export const cast = {
   lienzo: { name: 'Diego Velázquez', years: '1599–1660', height: 746, scale: 0.92 },
   lumbre: { name: 'Leonardo Torres Quevedo', years: '1852–1936', height: 724, scale: 1.15 },
   luz: { name: 'Louis Daguerre', years: '1787–1851', height: 668, scale: 1.2 },
+  // Cut from Julius Schaarwächter's 1884 photograph (public domain, Wikimedia Commons).
+  onda: { name: 'Hermann von Helmholtz', years: '1821–1894', height: 885, scale: 0.84 },
   orbe: { name: 'John von Neumann', years: '1903–1957', height: 735, scale: 0.98 },
   papel: { name: 'Aldo Manucio', years: 'c. 1449–1515', height: 944, scale: 0.78 },
   pliego: { name: 'Benjamin Franklin', years: '1706–1790', height: 778, scale: 1.08 },
@@ -32,10 +34,10 @@ export const cast = {
   launcher: { name: '', years: '', height: 760, scale: 0.8 },
 };
 
-// The group photo of the home page, back row first. On wide screens the rows hold 9, 8 and 9, so every head falls
-// between the two in front of it; on phones the same order makes five rows of five or six.
+// The group photo of the home page, back row first. On wide screens the rows hold 10, 8 and 9; the back row stands
+// closer together and the others fall between the two in front of them; on phones the same order makes five rows of five or six.
 export const rows = [
-  ['luz', 'brujula', 'lumbre', 'torno', 'abaco', 'trama', 'circuito', 'forja', 'relieve'],
+  ['luz', 'brujula', 'lumbre', 'torno', 'onda', 'abaco', 'trama', 'circuito', 'forja', 'relieve'],
   ['letra', 'pliego', 'codigo', 'orbe', 'hito', 'toma', 'buzon', 'celdas'],
   ['papel', 'vinilo', 'agora', 'lienzo', 'vortia', 'pulso', 'pluma', 'lamina', 'anima'],
 ];
