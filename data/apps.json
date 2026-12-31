@@ -3166,6 +3166,111 @@
   ]
  },
  {
+  "id": "onda",
+  "name": "Onda",
+  "category": "Audio",
+  "status": "Primera versión · fase temprana",
+  "statusKind": "early",
+  "eyebrow": "Grabación, edición y mezcla",
+  "headline": "Tu sonido, pista a pista.",
+  "tagline": "Un estudio de audio nativo, sin cuenta ni nube.",
+  "description": "Una estación de trabajo de audio nativa, escrita en Rust con motor propio y el diseño de Nodalia: grabas, editas, secuencias y mezclas, con instrumentos y efectos incluidos y mezcla envolvente hasta 9.1.6. Sin cuenta, sin nube.",
+  "platforms": "Linux x86_64 · macOS (Universal) · Windows x64",
+  "technology": "Rust · Nodalia Design",
+  "license": "MIT OR Apache-2.0",
+  "repo": "onda",
+  "icon": "/screens/onda/onda-icon.png",
+  "previews": [
+   [
+    "/screens/onda/onda-arrange-dark.jpg",
+    "Un proyecto de ejemplo en Onda, en el tema oscuro, con las pistas de batería, bajo y teclados en la línea de tiempo"
+   ],
+   [
+    "/screens/onda/onda-arrange-light.jpg",
+    "El mismo proyecto de Onda en el tema claro"
+   ],
+   [
+    "/screens/onda/onda-devices-dark.jpg",
+    "La pista de batería de Onda con sus envíos y, abajo, el instrumento y el compresor con sus mandos"
+   ],
+   [
+    "/screens/onda/onda-mixer-light.jpg",
+    "El mezclador de Onda, con una tira por pista, sus efectos, envíos y medidores"
+   ]
+  ],
+  "features": [
+   [
+    "Pistas y mezclador",
+    "Pistas de audio, de instrumento y buses, envíos, efectos en inserción y medidores, con su propio máster."
+   ],
+   [
+    "Automatización con curvas",
+    "Cada control de una pista tiene su línea: dibuja los puntos y curva las transiciones."
+   ],
+   [
+    "MIDI e instrumentos propios",
+    "Un piano roll y cuatro instrumentos: sintetizador, síntesis FM, sampler y batería."
+   ],
+   [
+    "Envolvente hasta 9.1.6",
+    "Mezcla en 5.1, 7.1 y formatos inmersivos: coloca cada pista en la sala y exporta la mezcla o su reducción a estéreo."
+   ],
+   [
+    "Tu audio, intacto",
+    "Recortar, dividir, fundidos, normalizar y cambiar el tiempo o el tono sin reescribir el archivo original."
+   ],
+   [
+    "Exportar y medir",
+    "WAV, AIFF o FLAC en 16, 24 o 32 bits, cada pista por separado y medida de sonoridad según BS.1770."
+   ]
+  ],
+  "specs": [
+   [
+    "Licencia",
+    "MIT OR Apache-2.0"
+   ],
+   [
+    "Plataformas",
+    "Linux x86_64 · macOS (Universal) · Windows x64"
+   ],
+   [
+    "Tecnología",
+    "Rust · Nodalia Design"
+   ]
+  ],
+  "credit": "El icono de Onda es un retrato de Hermann von Helmholtz, que explicó cómo oímos los timbres.",
+  "faq": [
+   [
+    "¿Dónde lo descargo?",
+    "En esta página: el botón principal ofrece el paquete para tu sistema desde la última versión publicada en GitHub. También puedes instalarlo y mantenerlo al día desde Nodalia Launcher."
+   ],
+   [
+    "¿Admite plugins de otros fabricantes?",
+    "Todavía no. Los instrumentos y efectos de Onda son propios; los plugins CLAP, VST3 y AU están pendientes."
+   ]
+  ],
+  "limitation": "Onda está en una fase temprana: todavía no admite plugins de terceros, partituras ni vídeo, y la grabación y la reproducción aún no se han probado a mano en equipos reales. Guarda una copia de los proyectos importantes.",
+  "cta": "Descargar Onda",
+  "accent": "aqua",
+  "downloads": {
+   "linux": "^onda-[0-9].*-linux-x86_64\\.AppImage$",
+   "mac": "^onda-[0-9].*-macos-universal\\.dmg$",
+   "windows": "^onda-[0-9].*-windows-x64\\.msi$"
+  },
+  "downloadDescriptions": {
+   "linux": "Archivo ejecutable para distribuciones Linux de 64 bits con arquitectura x86_64.",
+   "mac": "El DMG universal funciona en Macs con Apple Silicon e Intel.",
+   "windows": "Instalador MSI para Windows de 64 bits con arquitectura x64."
+  },
+  "formats": [
+   "WAV",
+   "AIFF",
+   "FLAC",
+   "MIDI",
+   ".ond"
+  ]
+ },
+ {
   "id": "circuito",
   "name": "Circuito",
   "category": "Electrónica",
