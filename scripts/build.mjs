@@ -32,6 +32,8 @@ const wordmarkSrc = `/nodalia-wordmark.svg?v=${await assetVersion('nodalia-wordm
 const wordmarkLightSrc = `/nodalia-wordmark-black.svg?v=${await assetVersion('nodalia-wordmark-black.svg')}`;
 const brandImg = (w, h, lazy = false) => `<img class="logo-on-dark" src="${wordmarkSrc}" alt="Nodalia" width="${w}" height="${h}"${lazy ? ' loading="lazy"' : ''}/><img class="logo-on-light" src="${wordmarkLightSrc}" alt="Nodalia" width="${w}" height="${h}"${lazy ? ' loading="lazy"' : ''}/>`;
 const faviconSrc = `/favicon.svg?v=${await assetVersion('favicon.svg')}`;
+const faviconIcoSrc = `/favicon.ico?v=${await assetVersion('favicon.ico')}`;
+const touchIconSrc = `/apple-touch-icon.png?v=${await assetVersion('apple-touch-icon.png')}`;
 const compactMarkSrc = `/nodalia-mark.svg?v=${await assetVersion('nodalia-mark.svg')}`;
 const figureVersions = Object.fromEntries(await Promise.all(Object.keys(cast).map(async (id) => [id, await assetVersion(`figures/${id}-760.webp`)])));
 const i18nSrc = `/i18n.js?v=${await assetVersion('i18n.js')}`;
@@ -238,9 +240,9 @@ ${locales.map(({ code }) => `<link rel="alternate" hreflang="${localeInfo(code).
 <meta property="og:description" content="${e(description)}"/><meta property="og:url" content="${safeUrl(canonical + localePath(locale).slice(1))}"/>
 ${preview ? `<meta property="og:image" content="${safeUrl(preview)}"/>${previewAlt ? `<meta property="og:image:alt" content="${e(previewAlt)}"/>` : ''}` : ''}
 <meta name="twitter:card" content="${preview ? 'summary_large_image' : 'summary'}"/>
-<link rel="icon" href="/favicon.ico" sizes="32x32"/>
-<link rel="icon" type="image/svg+xml" href="${faviconSrc}"/>
-<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<link rel="icon" href="${faviconIcoSrc}" sizes="16x16 32x32 48x48 64x64 128x128 256x256"/>
+<link rel="icon" type="image/svg+xml" href="${faviconSrc}" sizes="any"/>
+<link rel="apple-touch-icon" href="${touchIconSrc}" sizes="180x180"/>
 <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin/>
 <link rel="preload" href="/fonts/NodaliaArco-ExtraBold-1250.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="/fonts/NodaliaArco-Regular-1250.woff2" as="font" type="font/woff2" crossorigin/>
@@ -347,7 +349,8 @@ const osSection = () => {
   const nodalix = byId.nodalix;
   const specs = [['Base', 'Arch Linux'], ['Escritorio', 'GNOME · Wayland'], ['Arquitectura', 'x86_64 · BIOS / UEFI'], ['Teléfono', 'Phone Link para iPhone'], ['Instalación', 'ISO verificada con SHA-256']];
   return `<section class="os accent-blue" id="nodalix" data-hue="blue"><div class="container os-grid">
-  <div class="os-copy"><h2>El sistema operativo también cuenta.</h2>
+  <div class="os-copy">${iconImg(nodalix, 'os-icon', 80)}
+    <h2>El sistema operativo también cuenta.</h2>
     <p class="lede">Un escritorio GNOME sobre Arch Linux desarrollado como un solo sistema: instalador y actualizador propios, paquetes ajustados a tu procesador e integración con iPhone desde el primer arranque.</p>
     <dl class="os-specs">${specs.map(([k, v]) => `<div><dt>${e(k)}</dt><dd>${e(v)}</dd></div>`).join('')}</dl>
     <p class="os-note">${icon.alert}<span>La ISO actual no arranca con Secure Boot activado y necesita Internet durante la instalación. Haz una copia de seguridad antes de instalar.</span></p>
