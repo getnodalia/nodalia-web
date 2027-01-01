@@ -95,6 +95,14 @@ for (const id of ['familias','necesidades','ecosistema','nodalix','principios','
 assert.ok(!portal.includes('id="en-camino"'), 'Portal con una sección «en camino» vacía');
 { const learn = await readFile(path.join(site, 'aprender', 'index.html'), 'utf8'); assert.ok(learn.includes('id="studium"') && learn.includes('/studium/archive/refs/tags/') && learn.includes('studium mcp'), 'Aprender sin descarga o instrucciones de Studium'); }
 assert.match(portal,/href="\/favicon\.svg\?v=[0-9a-f]+"/);
+for (const asset of ['favicon.svg', 'favicon.ico', 'apple-touch-icon.png']) {
+  const bytes = await readFile(path.join(site, asset));
+  const version = createHash('sha256').update(bytes).digest('hex').slice(0, 10);
+  assert.ok(portal.includes(`href="/${asset}?v=${version}"`), `Icono del navegador sin actualizar: ${asset}`);
+}
+const favicon = await readFile(path.join(site, 'favicon.svg'), 'utf8');
+assert.match(favicon, /prefers-color-scheme:\s*dark/);
+assert.doesNotMatch(favicon, /<rect\b[^>]*\bwidth="(?:64|48|100%)"/, 'El favicon no debe llevar una placa de fondo');
 assert.match(portal,/"@type":"FAQPage"/);
 for (const url of ['https://www.instagram.com/getnodalia/', 'https://x.com/getnodalia']) assert.ok(portal.split(url).length > 2, `Falta el enlace a ${url} en pie, contacto o metadatos`);
 for (const asset of ['favicon.svg','favicon.ico','apple-touch-icon.png','atlas.js']) assert.ok((await stat(path.join(root,'dist/portal',asset))).size>100, `Falta ${asset}`);
@@ -112,6 +120,9 @@ assert.ok(portal.includes('href="https://getnodalia.com/buzon/"'), 'Buzón sin e
 const iso=await readFile(path.join(root,'dist/portal/nodalix/index.html'),'utf8');
 assert.match(iso,/id="descargas"/);
 assert.match(iso,/id="release-actions"/);
+const osSection = portal.split(' id="nodalix"').at(-1).split('</section>')[0];
+assert.match(osSection, /\/icons\/nodalix\.webp\?v=[0-9a-f]{10}"/);
+for (const width of [320, 760]) assert.ok(iso.includes(`/figures/nodalix-${width}.webp?v=`));
 assert.match(iso,/nodalix-releases\.js/);
 assert.match(iso,/Secure Boot/);
 const releases=JSON.parse(await readFile(path.join(root,'dist/portal/nodalix/releases.json'),'utf8'));
