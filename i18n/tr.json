@@ -1,5 +1,4 @@
 {
- "Edición con interfaz nativa de macOS. Incluye Liquid Glass en macOS 26 o posterior.": "Yerel macOS arayüzlü sürüm. macOS 26 ve sonrasında Liquid Glass içerir.",
  "Edición con el diseño de Nodalia, igual que en Linux.": "Linux'taki gibi Nodalia tasarımına sahip sürüm.",
  "El DMG universal funciona en Macs con Apple Silicon e Intel.": "Evrensel DMG, Apple Silicon ve Intel işlemcili Mac'lerde çalışır.",
  "Instalador MSI para Windows de 64 bits con arquitectura x64.": "x64 mimarisine sahip 64 bit Windows için MSI yükleyicisi.",
@@ -506,10 +505,10 @@
  "Apariencia: estilo, color de resaltado y fondos de Nodalix": "Görünüm: stil, vurgu rengi ve Nodalix duvar kâğıtları",
  "Apariencia: estilo, color de resaltado y fondos de Nodalix (abrir imagen completa)": "Görünüm: stil, vurgu rengi ve Nodalix duvar kâğıtları (görselin tamamını aç)",
  "Un reproductor musical nativo, hecho con Rust y GTK4 en el lenguaje de diseño de Nodalia. Tus archivos y los servicios que ya pagas, en una sola cola.": "Nodalia tasarım dilinde, Rust ve GTK4 ile yapılmış yerel bir müzik çalar. Dosyalarınız ve zaten ödediğiniz hizmetler, tek bir kuyrukta.",
- "Linux · macOS Apple Silicon (Native y Nodalia) · Apple Music en Linux x86_64 y macOS": "Linux · Apple Silicon'lu macOS (Native ve Nodalia) · Linux x86_64 ve macOS'ta Apple Music",
+ "Linux · macOS Apple Silicon · Apple Music en Linux x86_64 y macOS": "Linux · Apple Silicon'lu macOS · Linux x86_64 ve macOS'ta Apple Music",
  "Vinilo — Tu música en Linux y macOS | Nodalia": "Vinilo — Müziğiniz Linux ve macOS'ta | Nodalia",
  "Tu música en Linux y macOS": "Müziğiniz Linux ve macOS'ta",
- "Apple Music requiere suscripción y conexión continua, y funciona en Linux x86_64 y en macOS con Apple Silicon. YouTube Music está en beta y Tidal en alfa. Vinilo se descarga como AppImage, como paquete para tu distribución o como DMG para Mac con Apple Silicon, en dos ediciones: Vinilo Native, con interfaz SwiftUI, y Vinilo Nodalia, con la interfaz de Nodalia.": "Apple Music abonelik ve sürekli bağlantı gerektirir; Linux x86_64'te ve Apple Silicon'lu macOS'ta çalışır. YouTube Music beta, Tidal ise alfa aşamasındadır. Vinilo; AppImage, dağıtımınız için bir paket veya Apple Silicon'lu Mac'ler için DMG olarak indirilebilir ve iki sürümde sunulur: SwiftUI arayüzlü Vinilo Native ve Nodalia arayüzlü Vinilo Nodalia.",
+ "Apple Music requiere suscripción y conexión continua, y funciona en Linux x86_64 y en macOS con Apple Silicon. YouTube Music está en beta y Tidal en alfa. Vinilo se descarga como AppImage, como paquete para tu distribución o como DMG para Mac con Apple Silicon.": "Apple Music abonelik ve sürekli bağlantı gerektirir; Linux x86_64'te ve Apple Silicon'lu macOS'ta çalışır. YouTube Music beta, Tidal ise alfa aşamasındadır. Vinilo; AppImage, dağıtımınız için bir paket veya Apple Silicon'lu Mac'ler için DMG olarak indirilebilir.",
  "El diseño propio de Nodalia": "Nodalia'nın kendi tasarımı",
  "Islas redondeadas, títulos en Sora, iconos en negrita y controles de ventana propios. GTK4 nativo, sin libadwaita ni una web metida en una ventana.": "Yuvarlak adalar, Sora başlıklar, kalın simgeler ve kendine ait pencere denetimleri. Yerel GTK4; libadwaita yok, pencereye sıkıştırılmış bir web sitesi yok.",
  "Sin pausas entre pistas, fundido cruzado y una cola que se abre arrastrando el reproductor hacia arriba.": "Parçalar arasında boşluk yok, çapraz geçiş ve oynatıcıyı yukarı sürükleyince açılan bir kuyruk.",

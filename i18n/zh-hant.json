@@ -1,5 +1,4 @@
 {
- "Edición con interfaz nativa de macOS. Incluye Liquid Glass en macOS 26 o posterior.": "原生 macOS 介面版本。在 macOS 26 或更新版本上包含 Liquid Glass。",
  "Edición con el diseño de Nodalia, igual que en Linux.": "採用 Nodalia 設計的版本，與 Linux 上的外觀一致。",
  "El DMG universal funciona en Macs con Apple Silicon e Intel.": "通用版 DMG 可在 Apple Silicon 與 Intel 的 Mac 上執行。",
  "Instalador MSI para Windows de 64 bits con arquitectura x64.": "適用於 x64 架構 64 位元 Windows 的 MSI 安裝程式。",
@@ -506,10 +505,10 @@
  "Apariencia: estilo, color de resaltado y fondos de Nodalix": "外觀：樣式、強調色與 Nodalix 桌布",
  "Apariencia: estilo, color de resaltado y fondos de Nodalix (abrir imagen completa)": "外觀：樣式、強調色與 Nodalix 桌布（開啟完整圖片）",
  "Un reproductor musical nativo, hecho con Rust y GTK4 en el lenguaje de diseño de Nodalia. Tus archivos y los servicios que ya pagas, en una sola cola.": "以 Rust 與 GTK4 打造、採用 Nodalia 設計語言的原生音樂播放器。你的檔案與你已訂閱的服務，集中在同一個播放佇列。",
- "Linux · macOS Apple Silicon (Native y Nodalia) · Apple Music en Linux x86_64 y macOS": "Linux · macOS Apple Silicon（Native 與 Nodalia）· Linux x86_64 與 macOS 上的 Apple Music",
+ "Linux · macOS Apple Silicon · Apple Music en Linux x86_64 y macOS": "Linux · macOS Apple Silicon · Linux x86_64 與 macOS 上的 Apple Music",
  "Vinilo — Tu música en Linux y macOS | Nodalia": "Vinilo — 你在 Linux 與 macOS 上的音樂 | Nodalia",
  "Tu música en Linux y macOS": "你在 Linux 與 macOS 上的音樂",
- "Apple Music requiere suscripción y conexión continua, y funciona en Linux x86_64 y en macOS con Apple Silicon. YouTube Music está en beta y Tidal en alfa. Vinilo se descarga como AppImage, como paquete para tu distribución o como DMG para Mac con Apple Silicon, en dos ediciones: Vinilo Native, con interfaz SwiftUI, y Vinilo Nodalia, con la interfaz de Nodalia.": "Apple Music 需要訂閱與持續連線，可在 Linux x86_64 與搭載 Apple Silicon 的 macOS 上使用。YouTube Music 為 Beta 版，Tidal 為 Alpha 版。Vinilo 提供 AppImage、適用於你的發行版的套件，或適用於搭載 Apple Silicon 之 Mac 的 DMG，並有兩種版本：採用 SwiftUI 介面的 Vinilo Native，以及採用 Nodalia 介面的 Vinilo Nodalia。",
+ "Apple Music requiere suscripción y conexión continua, y funciona en Linux x86_64 y en macOS con Apple Silicon. YouTube Music está en beta y Tidal en alfa. Vinilo se descarga como AppImage, como paquete para tu distribución o como DMG para Mac con Apple Silicon.": "Apple Music 需要訂閱與持續連線，可在 Linux x86_64 與搭載 Apple Silicon 的 macOS 上使用。YouTube Music 為 Beta 版，Tidal 為 Alpha 版。Vinilo 提供 AppImage、適用於你的發行版的套件，或適用於搭載 Apple Silicon 之 Mac 的 DMG。",
  "El diseño propio de Nodalia": "Nodalia 專屬的設計",
  "Islas redondeadas, títulos en Sora, iconos en negrita y controles de ventana propios. GTK4 nativo, sin libadwaita ni una web metida en una ventana.": "圓角島嶼式版面、Sora 標題、粗體圖示與專屬的視窗控制項。原生 GTK4，沒有 libadwaita，也不是塞進視窗裡的網站。",
  "Sin pausas entre pistas, fundido cruzado y una cola que se abre arrastrando el reproductor hacia arriba.": "曲目之間無縫播放、淡入淡出，向上拖曳播放器即可展開播放佇列。",
