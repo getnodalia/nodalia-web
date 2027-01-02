@@ -20,6 +20,14 @@ const versionedCss = `styles.${hash}.css`;
 const SITES = ['portal', 'brujula', 'vortia', 'vinilo', 'lienzo', 'forja', 'pluma', 'luz', 'toma', 'anima', 'trama', 'pliego', 'pulso', 'agora', 'letra', 'celdas', 'lamina', 'papel', 'buzon', 'hito', 'codigo', 'orbe', 'relieve', 'onda', 'circuito', 'abaco', 'torno', 'launcher', 'nodalix', 'lumbre'];
 const PAGES = ['aplicaciones', 'estado'];
 const site = path.join(root, 'dist', 'portal');
+// Entra must receive the public client ID at this exact path without a redirect.
+const associationFile = 'microsoft-identity-association.json';
+const associationRules = (await readFile(path.join(site, '_redirects'), 'utf8'))
+  .split('\n').filter((rule) => rule.startsWith('/.well-known/' + associationFile + ' '));
+assert.deepEqual(associationRules, ['/.well-known/' + associationFile + ' /' + associationFile + ' 200']);
+assert.deepEqual(JSON.parse(await readFile(path.join(site, associationFile), 'utf8')), {
+  associatedApplications: [{ applicationId: 'b9c50883-0237-4c59-a181-6f472e90824e' }],
+});
 const dirOf = (id) => (id === 'portal' ? site : path.join(site, id));
 const baseOf = (id) => (id === 'portal' ? 'https://getnodalia.com' : `https://getnodalia.com/${id}`);
 const css = await readFile(path.join(site, versionedCss),'utf8');
