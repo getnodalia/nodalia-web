@@ -994,8 +994,11 @@ async function shared() {
   const images = ['logo.svg', 'nodalia-wordmark.svg', 'nodalia-wordmark-black.svg', 'nodalia-mark.svg', 'favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'platform-apple.svg', 'platform-linux.svg', 'platform-windows.svg'];
   await Promise.all([
     ...[...scripts, ...images, '_headers'].map((name) => copyAsset(name)),
+    // Actions omits hidden directories from the packaged site. Serve this JSON at
+    // Entra's exact .well-known path via a Pages 200 rewrite, never a 3xx.
+    copyAsset('microsoft-identity-association.json'),
     ...fontFiles.map((file) => copyAsset(path.join('fonts', file))),
-    writeFile(path.join(out, '_redirects'), '/dia-a-dia /sistema/ 301\n/dia-a-dia/* /sistema/:splat 301\n', 'utf8'),
+    writeFile(path.join(out, '_redirects'), '/dia-a-dia /sistema/ 301\n/dia-a-dia/* /sistema/:splat 301\n/.well-known/microsoft-identity-association.json /microsoft-identity-association.json 200\n', 'utf8'),
     ...upcomingIcons.map((file) => copyAsset(path.join('app-icons', file))),
     ...apps.map((app) => copyAsset(path.join('icons', `${app.id}.webp`))),
     ...Object.keys(cast).flatMap((id) => [320, 760].map((width) => copyAsset(path.join('figures', `${id}-${width}.webp`)))),
