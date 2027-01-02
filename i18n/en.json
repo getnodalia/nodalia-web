@@ -2508,5 +2508,13 @@
  "¿Admite plugins de otros fabricantes?": "Does it run other makers’ plug-ins?",
  "Sí, plugins CLAP, como efectos y como instrumentos, cada uno en un proceso aparte. Los formatos VST3 y AU están pendientes.": "Yes, CLAP plug-ins, as effects and as instruments, each in a process of its own. The VST3 and AU formats are still to come.",
  "Imagen, vector, fotografía, vídeo, animación, interfaces, maquetación, movimiento, 3D, juegos y audio. Aplicaciones de Nodalia, de código abierto y con el mismo diseño.": "Image, vector, photography, video, animation, interfaces, page layout, motion, 3D, games and audio. Nodalia apps, open source and sharing one design.",
- "Conocer Onda": "Meet Onda"
+ "Conocer Onda": "Meet Onda",
+ "Encuesta en un canal": "Channel poll",
+ "Encuesta en un canal (abrir imagen completa)": "Channel poll (open full image)",
+ "Cronología de tareas e hitos": "Task and milestone timeline",
+ "Cronología de tareas e hitos (abrir imagen completa)": "Task and milestone timeline (open full image)",
+ "Estadísticas del proyecto": "Project statistics",
+ "Estadísticas del proyecto (abrir imagen completa)": "Project statistics (open full image)",
+ "Vista previa de imágenes en el canal": "Image previews in the channel",
+ "Vista previa de imágenes en el canal (abrir imagen completa)": "Image previews in the channel (open full image)"
 }
