@@ -896,7 +896,7 @@
     "La misma escena en el tema claro, elegido en Preferencias"
    ],
    [
-    "/screens/anima/anima-home-light.jpg",
+    "/screens/anima/anima-home-dark.jpg",
     "Inicio de Ánima: documentos nuevos, recientes y una escena de ejemplo"
    ]
   ],
@@ -1359,24 +1359,20 @@
     "Un mensaje de voz en una conversación directa de Ágora, con el perfil de la otra persona a la derecha"
    ],
    [
-    "/screens/agora/agora-profile-light.jpg",
-    "El perfil propio en Ágora, con foto, banner, cargo, color y estado"
+    "/screens/agora/agora-light.jpg",
+    "El mismo canal en el tema claro, con los detalles del canal y sus personas"
    ],
    [
     "/screens/agora/agora-channel-dark.jpg",
-    "Ágora en el tema oscuro: un canal de diseño con una imagen que se ve en el propio mensaje, el espacio de trabajo y los canales a la izquierda y los detalles del canal a la derecha"
+    "Vista previa de imágenes en el canal"
    ],
    [
-    "/screens/agora/agora-channel-light.jpg",
-    "El mismo canal de Ágora en el tema claro"
+    "/screens/agora/agora-profile-dark.jpg",
+    "El perfil propio en Ágora, con foto, banner, cargo, color y estado"
    ],
    [
-    "/screens/agora/agora-dark.jpg",
-    "Un canal de Ágora en el tema oscuro, con un hilo abierto a la derecha"
-   ],
-   [
-    "/screens/agora/agora-light.jpg",
-    "El mismo canal en el tema claro, con los detalles del canal y sus personas"
+    "/screens/agora/agora-poll-dark.jpg",
+    "Encuesta en un canal"
    ],
    [
     "/screens/agora/agora-encryption-dark.jpg",
@@ -2252,8 +2248,16 @@
     "El mismo tablero en el tema claro, con una tarea abierta a la derecha"
    ],
    [
-    "/screens/hito/hito-home-light.jpg",
+    "/screens/hito/hito-home-dark.jpg",
     "El Inicio de Hito, con plantillas para empezar un proyecto y los proyectos recientes"
+   ],
+   [
+    "/screens/hito/hito-timeline-dark.jpg",
+    "Cronología de tareas e hitos"
+   ],
+   [
+    "/screens/hito/hito-insights-dark.jpg",
+    "Estadísticas del proyecto"
    ]
   ],
   "features": [
